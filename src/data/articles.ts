@@ -38,6 +38,40 @@ export const ARTICLE_CATEGORIES: ('All Posts' | ArticleCategory)[] = [
 
 export const ARTICLES: Article[] = [
   {
+    id: 14,
+    slug: 'dauroh-barakah-in-business',
+    title: 'DAUROH BARAKAH IN BUSINESS — Berkah Ilmu untuk Usaha yang Berkah',
+    category: 'Event Information',
+    date: '5 Desember 2026',
+    readTime: 'Info Dauroh',
+    excerpt:
+      'Bisnis semakin berkembang, tetapi apakah keberkahan sudah menjadi bagian dari perjalanan usaha kita? Bersama Ustadz Dr. Muhammad Abduh Tuasikal, M.Sc — Sabtu, 12 Desember 2026 di Sekar Kedhaton Restaurant.',
+    posterTag: 'DAUROH BARAKAH',
+    posterTheme: 'emerald',
+    image: '/images/dauroh-barakah-in-business.jpg',
+    isPosterImage: true,
+    ctaUrl: 'https://bit.ly/barakahinbusiness',
+    ctaLabel: 'Daftar Sekarang',
+    paragraphs: [
+      'Bisnis semakin berkembang, tetapi apakah keberkahan sudah menjadi bagian dari perjalanan usaha kita?',
+      'Kesibukan mengejar target, meningkatkan omzet, dan memperluas usaha terkadang membuat kita lupa bahwa bisnis bukan hanya tentang seberapa besar keuntungan yang diperoleh, tetapi juga bagaimana ilmu dan nilai-nilai Islam menjadi landasan dalam menjalankannya.',
+      'Saatnya belajar kembali, memperbaiki cara pandang, dan membangun usaha yang tidak hanya bertumbuh, tetapi juga bernilai ibadah.',
+      'Jangan lewatkan kesempatan untuk menambah ilmu dan menata kembali perjalanan usaha agar semakin dekat dengan keberkahan. Karena usaha yang baik bukan hanya tentang hasil yang besar, tetapi juga keberkahan di dalamnya.',
+    ],
+    highlights: {
+      title: 'Detail Pelaksanaan Dauroh',
+      items: [
+        '🎙️ Pemateri: Ustadz Dr. Muhammad Abduh Tuasikal, M.Sc',
+        '📅 Hari / Tanggal: Sabtu, 12 Desember 2026',
+        '⏰ Waktu: 08.00–13.00 WIB',
+        '📍 Tempat: Sekar Kedhaton Restaurant',
+        '🎁 Biaya: GRATIS',
+        '👩 Peserta: Khusus Muslimah',
+        '⚠️ Kuota terbatas, khusus peserta terdaftar.',
+      ],
+    },
+  },
+  {
     id: 13,
     slug: 'road-to-revive-webinar-series-1',
     title: 'ROAD TO REVIVE – WEBINAR SERIES #1',

@@ -24,13 +24,13 @@ function DocumentTitleUpdater() {
 
   useEffect(() => {
     if (pathname === '/') {
-      document.title = 'REVIVE #3 — Scale with Soul | Workshop Pengusaha Muslim & Muslimah'
+      document.title = 'Shafiyah Preneur'
     } else if (pathname.startsWith('/informasi')) {
-      document.title = 'REVIVE Insights & Updates | REVIVE #3 — Scale with Soul'
+      document.title = 'Informasi | Shafiyah Preneur'
     } else if (pathname === '/cara-bergabung') {
-      document.title = 'Cara Bergabung Komunitas | REVIVE #3 — Scale with Soul'
+      document.title = 'Cara Bergabung | Shafiyah Preneur'
     } else if (pathname === '/syarat-ketentuan') {
-      document.title = 'Syarat & Ketentuan | REVIVE #3 — Scale with Soul'
+      document.title = 'Syarat & Ketentuan | Shafiyah Preneur'
     }
   }, [pathname])
 

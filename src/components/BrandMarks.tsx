@@ -36,20 +36,14 @@ export function ReviveLogo({ variant = 'light', className = '' }: BrandMarkProps
 
 export function ShafiyahPreneurLogo({ className = '' }: { className?: string }) {
   return (
-    <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      <div className="w-9 h-9 rounded-xl bg-emerald-deep text-gold flex items-center justify-center shrink-0">
-        <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="currentColor" strokeWidth="1.8">
-          <path d="M12 2L15 8l6 1-4.5 4.2L17.8 20 12 16.8 6.2 20l1.3-6.8L3 9l6-1 3-6z" />
-        </svg>
-      </div>
-      <div className="text-left leading-tight">
-        <span className="block font-display text-lg font-bold text-emerald-deep tracking-tight">
-          Shafiyah Preneur
-        </span>
-        <span className="block font-body text-[10px] uppercase tracking-[0.18em] text-emerald-deep/60">
-          by Shafiyah Shalehah
-        </span>
-      </div>
+    <div
+      className={`inline-flex items-center justify-center rounded-xl bg-emerald-deep px-4 py-2 shadow-sm ${className}`}
+    >
+      <img
+        src="/images/logo-shafiyah-preneur.png"
+        alt="Shafiyah Preneur"
+        className="h-9 md:h-10 w-auto object-contain"
+      />
     </div>
   )
 }

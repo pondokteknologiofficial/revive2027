@@ -15,6 +15,7 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { ArticlePosterCard } from '../components/ArticlePosterCard'
+import { ShafiyahPreneurLogo } from '../components/BrandMarks'
 import { useCommunityAction } from '../components/CommunityModal'
 import { CountdownCard } from '../components/CountdownCard'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
@@ -734,6 +735,9 @@ export function HomePage() {
                   Shafiyah Preneur merupakan bagian dari Majelis Ta&apos;lim Shafiyah Shalehah yang
                   telah bergerak dalam bidang syiar dakwah selama delapan tahun.
                 </p>
+              </div>
+              <div className="pt-4 border-t border-border mt-6">
+                <ShafiyahPreneurLogo />
               </div>
             </div>
 

@@ -75,9 +75,7 @@ export function SpeakerProfileCard({
         <div className="p-4 md:p-5 bg-emerald-deep flex-1 flex flex-col justify-between md:min-h-[172px]">
           <div>
             <p className="font-body text-[10px] font-semibold uppercase tracking-[0.16em] text-gold mb-1.5">
-              {speaker.sessionCode === 'MC'
-                ? speaker.pillar
-                : `${speaker.sessionCode} — ${speaker.pillar}`}
+              {speaker.pillar}
             </p>
             <h3 className="font-display text-base font-bold text-cream leading-snug mb-1.5">
               {speaker.name}

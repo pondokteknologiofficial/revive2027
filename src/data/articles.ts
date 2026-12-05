@@ -16,7 +16,10 @@ export interface Article {
   posterTag: string
   posterTheme: 'emerald' | 'cream' | 'courtyard' | 'botanical'
   image: string
+  isPosterImage?: boolean
   supportingImage?: string
+  ctaUrl?: string
+  ctaLabel?: string
   paragraphs: string[]
   highlights?: {
     title: string
@@ -34,6 +37,37 @@ export const ARTICLE_CATEGORIES: ('All Posts' | ArticleCategory)[] = [
 ]
 
 export const ARTICLES: Article[] = [
+  {
+    id: 13,
+    slug: 'road-to-revive-webinar-series-1',
+    title: 'ROAD TO REVIVE – WEBINAR SERIES #1',
+    category: 'Event Information',
+    date: '5 Desember 2026',
+    readTime: 'Info Webinar',
+    excerpt:
+      'In this Economy, bisnis didatangkan oleh berbagai tantangan. Bagaimana kita harus bertahan? Bersama Coach Wulan — Minggu, 6 Desember 2026 pukul 19.00–20.30 WIB via Zoom Meeting.',
+    posterTag: 'WEBINAR SERIES #1',
+    posterTheme: 'emerald',
+    image: '/images/road-to-revive-webinar-1.jpg',
+    isPosterImage: true,
+    ctaUrl: 'https://bit.ly/DaftarWebinarRevive',
+    ctaLabel: 'Daftar Sekarang',
+    paragraphs: [
+      'In this Economy, bisnis didatangkan oleh berbagai tantangan. Bagaimana kita harus bertahan?',
+      'Kondisi ekonomi terus berubah. Pasar bergeser, persaingan semakin ketat, dan strategi bisnis terus berganti. Jika tidak memahami perubahan ini, bagaimana bisnis bisa terus bertahan?',
+      'REVIVE hadir, memberikan wadah untuk memahami realitas ekonomi dan menemukan perspektif baru bersama praktisi bisnis.',
+      'Jangan hanya bertahan karena keadaan. Pahami perubahan dan temukan cara untuk terus berkembang bersama Shafiyah Preneur.',
+    ],
+    highlights: {
+      title: 'Detail Pelaksanaan Webinar',
+      items: [
+        '🎙️ Narasumber: Coach Wulan (CEO PT Pelatih Indonesia Berlimpah)',
+        '📅 Hari / Tanggal: Minggu, 6 Desember 2026',
+        '⏰ Waktu: 19.00–20.30 WIB',
+        '💻 Tempat: Zoom Meeting (FREE)',
+      ],
+    },
+  },
   {
     id: 1,
     slug: 'introducing-revive-3-scale-with-soul',

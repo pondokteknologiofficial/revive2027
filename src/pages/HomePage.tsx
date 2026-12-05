@@ -643,13 +643,26 @@ export function HomePage() {
                   <p className="font-body text-sm text-emerald-deep/70 leading-relaxed mb-5 flex-1 line-clamp-3">
                     {article.excerpt}
                   </p>
-                  <Link
-                    to={`/informasi/${article.slug}`}
-                    className="inline-flex items-center gap-2 font-body text-sm font-semibold text-emerald-deep hover:text-gold transition-colors self-start"
-                  >
-                    Lihat Selengkapnya
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-4">
+                    {article.ctaUrl && (
+                      <a
+                        href={article.ctaUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-body font-semibold text-xs uppercase tracking-wider px-4 py-2 rounded-lg bg-[#599254] text-white hover:bg-[#4a7d46] transition-colors"
+                      >
+                        {article.ctaLabel ?? 'Daftar Sekarang'}
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    <Link
+                      to={`/informasi/${article.slug}`}
+                      className="inline-flex items-center gap-2 font-body text-sm font-semibold text-emerald-deep hover:text-gold transition-colors"
+                    >
+                      Lihat Selengkapnya
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </div>
               </motion.div>
             ))}

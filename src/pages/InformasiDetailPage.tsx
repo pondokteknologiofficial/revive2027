@@ -72,9 +72,19 @@ export function InformasiDetailPage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="mb-8 rounded-2xl overflow-hidden border border-emerald-deep/10 shadow-md bg-white"
+            className={`mb-8 rounded-2xl overflow-hidden border border-emerald-deep/10 shadow-md bg-white ${
+              article.isPosterImage ? 'max-w-xl mx-auto' : ''
+            }`}
           >
-            <ArticlePosterCard article={article} aspectClass="aspect-[16/10]" />
+            {article.isPosterImage ? (
+              <img
+                src={article.image}
+                alt={article.title}
+                className="w-full h-auto block"
+              />
+            ) : (
+              <ArticlePosterCard article={article} aspectClass="aspect-[16/10]" />
+            )}
           </motion.div>
 
           {/* Article Body */}
@@ -115,6 +125,20 @@ export function InformasiDetailPage() {
                   alt="Suasana arsitektur dan ruang kolaborasi REVIVE #3 di Yogyakarta"
                   className="w-full h-64 md:h-80 object-cover"
                 />
+              </div>
+            )}
+
+            {article.ctaUrl && (
+              <div className="mt-8 text-center">
+                <a
+                  href={article.ctaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg bg-[#599254] text-white hover:bg-[#4a7d46] transition-colors shadow-sm"
+                >
+                  {article.ctaLabel ?? 'Daftar Sekarang'}
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             )}
 

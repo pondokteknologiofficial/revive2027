@@ -11,6 +11,19 @@ export function ArticlePosterCard({
 }: ArticlePosterCardProps) {
   const isDarkTheme = article.posterTheme === 'emerald' || article.posterTheme === 'botanical'
 
+  if (article.isPosterImage) {
+    return (
+      <div className={`relative ${aspectClass} overflow-hidden bg-emerald-deep/5 group`}>
+        <img
+          src={article.image}
+          alt={article.title}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+        />
+      </div>
+    )
+  }
+
   return (
     <div className={`relative ${aspectClass} overflow-hidden bg-emerald-deep/5 group`}>
       <img

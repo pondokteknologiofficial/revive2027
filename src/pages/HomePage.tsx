@@ -1,17 +1,15 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import {
   ArrowRight,
   BookOpen,
   Briefcase,
   Calendar,
   CheckCircle2,
-  ChevronDown,
   Clock,
   Compass,
   Landmark,
   MapPin,
   Sparkles,
-  UserCheck,
   Users,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -21,6 +19,7 @@ import { ShafiyahPreneurLogo } from '../components/BrandMarks'
 import { useCommunityAction } from '../components/CommunityModal'
 import { CountdownCard } from '../components/CountdownCard'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
+import { SpeakerProfileCard } from '../components/SpeakerProfileCard'
 import { ARTICLES } from '../data/articles'
 import {
   EVENT_MC,
@@ -451,135 +450,15 @@ export function HomePage() {
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 max-w-5xl mx-auto items-start">
-            {SPEAKERS.map((speaker, idx) => {
-              const hasCredentials = Boolean(speaker.credentials && speaker.credentials.length > 0)
-              const isExpanded = Boolean(expandedSpeakers[speaker.sessionCode])
-
-              return (
-                <motion.div
-                  key={speaker.sessionCode}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.08 }}
-                  className="flex flex-col"
-                >
-                  <div
-                    role={hasCredentials ? 'button' : undefined}
-                    tabIndex={hasCredentials ? 0 : undefined}
-                    aria-expanded={hasCredentials ? isExpanded : undefined}
-                    onClick={hasCredentials ? () => toggleSpeaker(speaker.sessionCode) : undefined}
-                    onKeyDown={
-                      hasCredentials
-                        ? (e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault()
-                              toggleSpeaker(speaker.sessionCode)
-                            }
-                          }
-                        : undefined
-                    }
-                    className={`relative aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#ded7ba] bg-emerald-gradient text-cream flex flex-col justify-between p-5 shadow-sm group ${
-                      hasCredentials
-                        ? 'cursor-pointer hover:border-gold/70 hover:shadow-md transition-all'
-                        : ''
-                    }`}
-                  >
-                    {speaker.photoSrc && (
-                      <>
-                        <img
-                          src={speaker.photoSrc}
-                          alt={speaker.name}
-                          className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0d1f12] via-[#0d1f12]/55 to-black/15" />
-                      </>
-                    )}
-
-                    {/* Top session badge */}
-                    <div className="relative z-10 flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-deep/85 backdrop-blur-sm border border-gold/40 text-gold font-body text-[10px] font-semibold uppercase tracking-[0.16em]">
-                        {speaker.sessionCode} — {speaker.pillar}
-                      </span>
-                    </div>
-
-                    {/* Center Emblem / Logo Slot when no portrait photo */}
-                    {!speaker.photoSrc && (
-                      <div className="relative z-10 my-auto flex flex-col items-center justify-center py-4">
-                        {speaker.logoSrc ? (
-                          <div className="bg-cream rounded-xl px-4 py-3 shadow-md">
-                            <img
-                              src={speaker.logoSrc}
-                              alt={speaker.name}
-                              className="h-10 w-auto object-contain"
-                            />
-                          </div>
-                        ) : (
-                          <div className="w-20 h-20 rounded-full bg-cream/10 border border-gold/35 flex items-center justify-center text-gold">
-                            <UserCheck className="w-9 h-9" />
-                          </div>
-                        )}
-                        {speaker.statusNote && (
-                          <span className="mt-3 text-[10px] font-body uppercase tracking-wider text-cream/65 bg-cream/10 px-2.5 py-1 rounded-full text-center">
-                            {speaker.statusNote}
-                          </span>
-                        )}
-                      </div>
-                    )}
-
-                    {/* Bottom Name, Role & Expand Trigger */}
-                    <div className="relative z-10 mt-auto pt-3 border-t border-cream/20">
-                      <p className="font-display text-base md:text-lg font-bold text-cream leading-tight mb-1.5">
-                        {speaker.name}
-                      </p>
-                      <p className="font-body text-xs text-cream/85 leading-relaxed">
-                        {speaker.role}
-                      </p>
-
-                      {hasCredentials && (
-                        <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-body font-semibold text-gold uppercase tracking-wider">
-                          <span>{isExpanded ? 'Tutup Profil' : 'Lihat Profil'}</span>
-                          <ChevronDown
-                            className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                              isExpanded ? 'rotate-180' : ''
-                            }`}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Expandable Credentials Drawer Below Card */}
-                  <AnimatePresence initial={false}>
-                    {hasCredentials && isExpanded && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="mt-2.5 rounded-xl bg-white/80 border border-emerald-deep/15 p-4 shadow-sm">
-                          <p className="font-body text-[11px] uppercase tracking-[0.16em] text-gold font-semibold mb-2.5">
-                            Profil Narasumber
-                          </p>
-                          <ul className="space-y-2">
-                            {speaker.credentials!.map((item, cIdx) => (
-                              <li key={cIdx} className="flex items-start gap-2">
-                                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                                <span className="font-body text-xs text-emerald-deep/85 leading-relaxed">
-                                  {item}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              )
-            })}
+            {SPEAKERS.map((speaker, idx) => (
+              <SpeakerProfileCard
+                key={speaker.sessionCode}
+                speaker={speaker}
+                index={idx}
+                isExpanded={Boolean(expandedSpeakers[speaker.sessionCode])}
+                onToggle={() => toggleSpeaker(speaker.sessionCode)}
+              />
+            ))}
           </div>
 
           <p className="text-center mt-8 font-body text-xs md:text-sm text-foreground/60 italic">
@@ -592,91 +471,12 @@ export function HomePage() {
               Master of Ceremony
             </p>
             <div className="max-w-[270px] mx-auto">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-                className="flex flex-col"
-              >
-                <div
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={Boolean(expandedSpeakers[EVENT_MC.sessionCode])}
-                  onClick={() => toggleSpeaker(EVENT_MC.sessionCode)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      toggleSpeaker(EVENT_MC.sessionCode)
-                    }
-                  }}
-                  className="relative aspect-[3/4] rounded-2xl overflow-hidden border-2 border-[#ded7ba] bg-emerald-gradient text-cream flex flex-col justify-between p-5 shadow-sm group cursor-pointer hover:border-gold/70 hover:shadow-md transition-all"
-                >
-                  {EVENT_MC.photoSrc && (
-                    <>
-                      <img
-                        src={EVENT_MC.photoSrc}
-                        alt={EVENT_MC.name}
-                        className="absolute inset-0 w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#0d1f12] via-[#0d1f12]/55 to-black/15" />
-                    </>
-                  )}
-
-                  <div className="relative z-10 flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-emerald-deep/85 backdrop-blur-sm border border-gold/40 text-gold font-body text-[10px] font-semibold uppercase tracking-[0.16em]">
-                      {EVENT_MC.pillar}
-                    </span>
-                  </div>
-
-                  <div className="relative z-10 mt-auto pt-3 border-t border-cream/20">
-                    <p className="font-display text-base md:text-lg font-bold text-cream leading-tight mb-1.5">
-                      {EVENT_MC.name}
-                    </p>
-                    <p className="font-body text-xs text-cream/85 leading-relaxed">
-                      {EVENT_MC.role}
-                    </p>
-                    <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] font-body font-semibold text-gold uppercase tracking-wider">
-                      <span>
-                        {expandedSpeakers[EVENT_MC.sessionCode] ? 'Tutup Profil' : 'Lihat Profil'}
-                      </span>
-                      <ChevronDown
-                        className={`w-3.5 h-3.5 transition-transform duration-300 ${
-                          expandedSpeakers[EVENT_MC.sessionCode] ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <AnimatePresence initial={false}>
-                  {expandedSpeakers[EVENT_MC.sessionCode] && EVENT_MC.credentials && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="mt-2.5 rounded-xl bg-white/80 border border-emerald-deep/15 p-4 shadow-sm">
-                        <p className="font-body text-[11px] uppercase tracking-[0.16em] text-gold font-semibold mb-2.5">
-                          Profil MC &amp; Moderator
-                        </p>
-                        <ul className="space-y-2">
-                          {EVENT_MC.credentials.map((item, cIdx) => (
-                            <li key={cIdx} className="flex items-start gap-2">
-                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
-                              <span className="font-body text-xs text-emerald-deep/85 leading-relaxed">
-                                {item}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
+              <SpeakerProfileCard
+                speaker={EVENT_MC}
+                isExpanded={Boolean(expandedSpeakers[EVENT_MC.sessionCode])}
+                onToggle={() => toggleSpeaker(EVENT_MC.sessionCode)}
+                drawerLabel="Profil MC & Moderator"
+              />
             </div>
           </div>
         </div>

@@ -52,12 +52,18 @@ export function HomePage() {
       {/* SECTION 1 — HERO / MAIN INTRODUCTION */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img
+          <motion.img
             src="/images/hero-bg.jpg"
             alt="REVIVE #3 — Scale with Soul"
+            initial={{ scale: 1.08, opacity: 0.9 }}
+            animate={{ scale: [1.04, 1.09, 1.04], opacity: 1 }}
+            transition={{
+              opacity: { duration: 1.1, ease: 'easeOut' },
+              scale: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
+            }}
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#122618]/65 via-[#183521]/55 to-[#122618]/80" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#051121]/65 via-[#081a33]/50 to-[#051121]/80" />
         </div>
 
         <div className="relative z-10 container mx-auto px-6 pt-28 pb-20 text-center max-w-4xl">
@@ -199,7 +205,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={handleJoinCommunity}
-                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg text-primary-foreground transition-colors bg-[#599254] hover:bg-[#4a7d46] animate-wiggle cursor-pointer"
+                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg text-primary-foreground transition-colors bg-[#153661] hover:bg-[#0e2747] animate-wiggle cursor-pointer"
                 >
                   <Users className="w-4 h-4" />
                   Join Our Community
@@ -635,7 +641,7 @@ export function HomePage() {
                         href={article.ctaUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-body font-semibold text-xs uppercase tracking-wider px-4 py-2 rounded-lg bg-[#599254] text-white hover:bg-[#4a7d46] transition-colors"
+                        className="inline-flex items-center gap-1.5 font-body font-semibold text-xs uppercase tracking-wider px-4 py-2 rounded-lg bg-[#153661] text-white hover:bg-[#0e2747] transition-colors"
                       >
                         {article.ctaLabel ?? 'Daftar Sekarang'}
                         <ArrowRight className="w-3.5 h-3.5" />

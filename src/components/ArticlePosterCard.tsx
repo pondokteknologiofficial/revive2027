@@ -33,12 +33,12 @@ export function ArticlePosterCard({
         className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
       />
 
-      {/* Editorial overlay matching Shafiyah Journey dark-green & cream poster look */}
+      {/* Editorial overlay matching deep navy & gold branding */}
       <div
         className={`absolute inset-0 ${
           isDarkTheme
-            ? 'bg-gradient-to-t from-[#122618]/95 via-[#183320]/65 to-[#122618]/45'
-            : 'bg-gradient-to-t from-[#142b1b]/95 via-[#142b1b]/40 to-transparent'
+            ? 'bg-gradient-to-t from-[#061426]/95 via-[#0b223d]/65 to-[#061426]/45'
+            : 'bg-gradient-to-t from-[#061426]/95 via-[#0b223d]/40 to-transparent'
         }`}
       />
 

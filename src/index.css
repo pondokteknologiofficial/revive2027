@@ -12,25 +12,25 @@
   --color-card-foreground: hsl(30 10% 20%);
   --color-popover: hsl(40 30% 93%);
   --color-popover-foreground: hsl(30 10% 20%);
-  --color-primary: hsl(120 25% 28%);
-  --color-primary-foreground: hsl(40 30% 95%);
+  --color-primary: hsl(215 62% 22%);
+  --color-primary-foreground: hsl(40 30% 96%);
   --color-secondary: hsl(40 25% 88%);
-  --color-secondary-foreground: hsl(30 15% 18%);
+  --color-secondary-foreground: hsl(214 50% 14%);
   --color-muted: hsl(40 15% 87%);
-  --color-muted-foreground: hsl(30 8% 45%);
-  --color-accent: hsl(120 30% 32%);
-  --color-accent-foreground: hsl(40 30% 95%);
+  --color-muted-foreground: hsl(214 14% 42%);
+  --color-accent: hsl(214 58% 28%);
+  --color-accent-foreground: hsl(40 30% 96%);
   --color-border: hsl(40 15% 83%);
   --color-input: hsl(40 15% 83%);
-  --color-ring: hsl(120 25% 28%);
+  --color-ring: hsl(215 62% 22%);
 
-  --color-emerald-deep: hsl(120 30% 16%);
-  --color-emerald-dark: hsl(120 25% 28%);
-  --color-emerald-mid: hsl(120 22% 38%);
-  --color-emerald-light: hsl(120 18% 55%);
-  --color-cream: hsl(45 25% 92%);
+  --color-emerald-deep: hsl(214 66% 12%);
+  --color-emerald-dark: hsl(215 58% 22%);
+  --color-emerald-mid: hsl(214 48% 34%);
+  --color-emerald-light: hsl(214 38% 50%);
+  --color-cream: hsl(45 25% 93%);
   --color-cream-dark: hsl(45 18% 83%);
-  --color-gold: hsl(40 65% 55%);
+  --color-gold: hsl(42 68% 56%);
   --color-sand: #ded7ba;
   --color-warm-canvas: #ebe7e0;
 }
@@ -80,7 +80,7 @@
 }
 
 .bg-emerald-gradient {
-  background: linear-gradient(135deg, #143426, #224f3c, #326751);
+  background: linear-gradient(135deg, #061426, #0d2747, #163b66);
 }
 
 .bg-cream-gradient {

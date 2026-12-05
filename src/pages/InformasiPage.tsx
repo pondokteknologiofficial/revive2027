@@ -118,7 +118,7 @@ export function InformasiPage() {
                       href={article.ctaUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 font-sans font-semibold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg bg-[#599254] text-white hover:bg-[#4a7d46] transition-colors"
+                      className="inline-flex items-center gap-2 font-sans font-semibold text-xs uppercase tracking-wider px-5 py-2.5 rounded-lg bg-[#153661] text-white hover:bg-[#0e2747] transition-colors"
                     >
                       {article.ctaLabel ?? 'Daftar Sekarang'}
                       <ArrowRight className="w-3.5 h-3.5" />

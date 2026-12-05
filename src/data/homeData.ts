@@ -88,36 +88,88 @@ export interface SpeakerCard {
   role: string
   statusNote?: string
   logoSrc?: string
+  photoSrc?: string
+  credentials?: string[]
 }
 
 export const SPEAKERS: SpeakerCard[] = [
   {
     sessionCode: 'S1',
     pillar: 'SURVIVE',
-    name: 'Speakers 1',
+    name: 'Coach Wulan — Rr. Sarwi Peni Wulandaru',
     role: 'Praktisi strategi bisnis dan diagnosis usaha.',
-    statusNote: 'Profil & nama lengkap segera diumumkan',
+    photoSrc: '/images/speaker-coach-wulan.jpg',
+    credentials: [
+      'Business Coach & praktisi kewirausahaan',
+      'Owner Business Homestay PI',
+      'Direktur PT Pelatih Indonesia Berlimpah Coaching Firm',
+      'Aktif dalam KADIN Indonesia, ISMI, dan MES DIY',
+      'Berpengalaman dalam pengembangan bisnis, entrepreneurship, dan business coaching',
+    ],
   },
   {
     sessionCode: 'S2',
     pillar: 'RECTIFY',
-    name: 'Ustadz Oni',
+    name: 'Dr. H. Oni Sahroni, MA',
     role: 'Prinsip muamalah, modal, dan profit.',
+    photoSrc: '/images/speaker-oni-sahroni.jpg',
+    credentials: [
+      'Anggota Dewan Pengawas Syariah Bank Syariah Indonesia',
+      'Anggota Dewan Syariah Nasional–MUI',
+      'Pakar fikih muamalah, ekonomi syariah, dan Islamic finance',
+      'Lulusan S1, S2, dan S3 Universitas Al-Azhar, Kairo',
+      'Berpengalaman sebagai Dewan Pengawas Syariah di berbagai lembaga keuangan',
+    ],
   },
   {
     sessionCode: 'S3',
     pillar: 'THRIVE',
-    name: 'Bank Syariah Indonesia',
+    name: 'Arief Adhi Sanjaya A.Md., S.E., M.H., M.P.A., M.Sc.',
     role: 'Bedah layanan keuangan syariah untuk pelaku usaha.',
-    logoSrc: '/images/logo-bsi.png',
+    photoSrc: '/images/speaker-arief-adhi-sanjaya.jpg',
+    credentials: [
+      'Direktur Compliance & Human Capital Bank Syariah Indonesia (BSI)',
+      'Berpengalaman di bidang human capital, finance, risk management, dan governance',
+      'Pernah menjabat Direktur Human Capital Citilink Indonesia',
+      'Memiliki pengalaman kepemimpinan di berbagai institusi strategis nasional',
+      'Lulusan London School of Economics and Political Science dan Universitas Indonesia',
+    ],
   },
   {
     sessionCode: 'S4',
     pillar: 'ACTION CLASS',
-    name: 'Ustadz Muhammad Abduh Tuasikal',
+    name: 'Dr. K.H. Muhammad Abduh Tuasikal, S.T., M.Sc.',
     role: 'Muamalah dan penyusunan rencana aksi 30 hari.',
+    photoSrc: '/images/speaker-abduh-tuasikal.jpg',
+    credentials: [
+      'Pimpinan Pondok Pesantren Darush Sholihin',
+      'Pembina Yayasan Rumaysho Peduli Indonesia & Rumaysho Academy',
+      'Pembina dan Penasihat Komunitas Pengusaha Muslim Indonesia (KPMI)',
+      'Pendiri dan pengelola Rumaysho.Com',
+      'Lulusan UGM & King Saud University, serta Doktor Manajemen Pendidikan UNY',
+      'Penulis 100+ buku dan ribuan artikel dakwah edukatif',
+    ],
   },
 ]
+
+export const EVENT_MC: SpeakerCard = {
+  sessionCode: 'MC',
+  pillar: 'MASTER OF CEREMONY',
+  name: 'A.M. Iqbal Fais, SH',
+  role: 'Founder & Trainer, Redefine Public Speaking.',
+  photoSrc: '/images/mc-iqbal-fais.jpg',
+  credentials: [
+    '24+ tahun berkarier di dunia komunikasi, penyiaran, & public speaking',
+    'Lulusan Sarjana Hukum, Universitas Sebelas Maret (2008)',
+    'Penyiar Radio (2000–2011, terakhir Trijaya FM Jakarta)',
+    'Produser MNC Business (2010–2011) & Presenter Seputar Indonesia RCTI (2010–2014)',
+    'Host Cahaya Hati iNews (2014–2019)',
+    'MC / Moderator & Voice Over Talent (2004–sekarang)',
+    'Founder & Trainer, Redefine Public Speaking (2018–sekarang)',
+    'Top 20 Winner Wonder Voice of Indonesia 2024 & Head Officer Voice People Jogja',
+    'Founder Pelitakids — Film Animasi Anak Muslim (2025–sekarang)',
+  ],
+}
 
 export const WHO_SHOULD_JOIN: string[] = [
   'Pemilik UMKM yang ingin mengembangkan usahanya.',

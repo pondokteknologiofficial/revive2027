@@ -9,19 +9,11 @@ export function ReviveLogo({ variant = 'light', className = '' }: BrandMarkProps
 
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
-      <div
-        className={`w-8 h-8 rounded-lg flex items-center justify-center border ${
-          variant === 'light'
-            ? 'bg-cream/10 border-gold/50 text-gold'
-            : 'bg-emerald-deep text-cream border-emerald-deep'
-        }`}
-      >
-        <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4" stroke="currentColor" strokeWidth="1.8">
-          <path d="M12 3L19 7v10l-7 4-7-4V7l7-4z" />
-          <path d="M12 8v8" />
-          <path d="M8.5 11.5L12 8l3.5 3.5" />
-        </svg>
-      </div>
+      <img
+        src="/images/shafiyah-preneur-ig.png"
+        alt="Shafiyah Preneur"
+        className="w-8 h-8 md:w-9 md:h-9 rounded-lg object-cover border border-gold/50 shadow-sm shrink-0"
+      />
       <div className="leading-none">
         <span className={`block font-display text-base md:text-lg font-bold tracking-wide ${mainColor}`}>
           REVIVE <span className="text-gold">#3</span>

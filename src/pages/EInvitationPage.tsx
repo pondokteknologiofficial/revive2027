@@ -1,0 +1,615 @@
+import { AnimatePresence, motion } from 'framer-motion'
+import {
+  Calendar,
+  CalendarClock,
+  Clock,
+  ExternalLink,
+  HeartHandshake,
+  Home,
+  MailOpen,
+  MapPin,
+  MessageCircle,
+  Sparkles,
+} from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useParams, useSearchParams } from 'react-router-dom'
+import { ShafiyahPreneurLogo } from '../components/BrandMarks'
+import { OrnamentalDivider } from '../components/OrnamentalDivider'
+import {
+  DEFAULT_INVITATION,
+  decodeInvitationPayload,
+  formatGuestFromSlug,
+  type InvitationConfig,
+} from '../data/invitations'
+
+type SectionKey = 'opening' | 'acara' | 'maps' | 'thanks'
+
+interface TimeRemaining {
+  days: number
+  hours: number
+  minutes: number
+  seconds: number
+  done: boolean
+}
+
+function getRemaining(dateISO: string): TimeRemaining {
+  const target = new Date(dateISO).getTime()
+  if (Number.isNaN(target)) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, done: false }
+  }
+  const diff = target - Date.now()
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, done: true }
+  }
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+    done: false,
+  }
+}
+
+const pad2 = (n: number) => String(n).padStart(2, '0')
+
+export function EInvitationPage() {
+  const { guestSlug } = useParams<{ guestSlug?: string }>()
+  const [searchParams] = useSearchParams()
+  const [isOpen, setIsOpen] = useState(false)
+  const [activeTab, setActiveTab] = useState<SectionKey>('opening')
+
+  const openingRef = useRef<HTMLElement>(null)
+  const acaraRef = useRef<HTMLElement>(null)
+  const mapsRef = useRef<HTMLElement>(null)
+  const thanksRef = useRef<HTMLElement>(null)
+
+  const invitation: InvitationConfig = useMemo(() => {
+    const encoded = searchParams.get('d')
+    if (!encoded) return DEFAULT_INVITATION
+    const decoded = decodeInvitationPayload(encoded)
+    if (!decoded) return DEFAULT_INVITATION
+    return {
+      ...DEFAULT_INVITATION,
+      ...decoded,
+      activities:
+        Array.isArray(decoded.activities) && decoded.activities.length > 0
+          ? decoded.activities
+          : DEFAULT_INVITATION.activities,
+    }
+  }, [searchParams])
+
+  const guestName = useMemo(() => {
+    const queryName = searchParams.get('to')?.trim()
+    if (queryName) return queryName
+    return formatGuestFromSlug(guestSlug)
+  }, [guestSlug, searchParams])
+
+  const guestOrg = useMemo(() => {
+    return (
+      searchParams.get('org')?.trim() ||
+      searchParams.get('divisi')?.trim() ||
+      searchParams.get('instansi')?.trim() ||
+      ''
+    )
+  }, [searchParams])
+
+  const [countdown, setCountdown] = useState<TimeRemaining>(() =>
+    getRemaining(invitation.dateISO),
+  )
+
+  useEffect(() => {
+    setCountdown(getRemaining(invitation.dateISO))
+    const id = window.setInterval(() => {
+      setCountdown(getRemaining(invitation.dateISO))
+    }, 1000)
+    return () => window.clearInterval(id)
+  }, [invitation.dateISO])
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const entries: { key: SectionKey; el: HTMLElement | null }[] = [
+      { key: 'opening', el: openingRef.current },
+      { key: 'acara', el: acaraRef.current },
+      { key: 'maps', el: mapsRef.current },
+      { key: 'thanks', el: thanksRef.current },
+    ]
+
+    const observer = new IntersectionObserver(
+      (observed) => {
+        for (const entry of observed) {
+          if (entry.isIntersecting) {
+            const found = entries.find((item) => item.el === entry.target)
+            if (found) setActiveTab(found.key)
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 },
+    )
+
+    entries.forEach((item) => {
+      if (item.el) observer.observe(item.el)
+    })
+
+    return () => observer.disconnect()
+  }, [isOpen])
+
+  const scrollToSection = (key: SectionKey) => {
+    setActiveTab(key)
+    const map: Record<SectionKey, HTMLElement | null> = {
+      opening: openingRef.current,
+      acara: acaraRef.current,
+      maps: mapsRef.current,
+      thanks: thanksRef.current,
+    }
+    map[key]?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  const mapsEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
+    invitation.mapsQuery || invitation.venue,
+  )}&output=embed`
+
+  const directMapsUrl =
+    invitation.mapsLink ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      invitation.mapsQuery || invitation.venue,
+    )}`
+
+  const rsvpHref = invitation.rsvpWhatsapp
+    ? `https://wa.me/${invitation.rsvpWhatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+        `Assalamu'alaikum, saya ${guestName}${
+          guestOrg ? ` (${guestOrg})` : ''
+        } mengonfirmasi kehadiran pada acara ${invitation.title} (${invitation.dateDisplay}).`,
+      )}`
+    : ''
+
+  return (
+    <div className="min-h-screen bg-cream text-emerald-deep selection:bg-gold/30">
+      {/* COVER SCREEN (Before Buka Undangan) */}
+      <AnimatePresence mode="wait">
+        {!isOpen ? (
+          <motion.section
+            key="cover"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, y: -24 }}
+            transition={{ duration: 0.5 }}
+            className="relative min-h-screen flex items-center justify-center p-5 overflow-hidden"
+          >
+            <motion.img
+              src="/images/hero-bg.jpg"
+              alt={invitation.title}
+              initial={{ scale: 1.06 }}
+              animate={{ scale: [1.04, 1.09, 1.04] }}
+              transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#051121]/75 via-[#081a33]/65 to-[#051121]/90" />
+
+            <motion.div
+              initial={{ opacity: 0, y: 22, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.65, delay: 0.1 }}
+              className="relative z-10 w-full max-w-md rounded-3xl bg-[#07172b]/85 backdrop-blur-md border border-gold/40 p-7 sm:p-9 text-center shadow-2xl"
+            >
+              <div className="flex flex-col items-center mb-5">
+                <img
+                  src="/images/logo-shafiyah-preneur.png"
+                  alt={invitation.organizerLabel}
+                  className="h-9 w-auto object-contain mb-3"
+                />
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold/15 border border-gold/45 text-gold font-body text-[10px] font-semibold uppercase tracking-[0.2em]">
+                  <Sparkles className="w-3 h-3" />
+                  {invitation.eyebrow}
+                </span>
+              </div>
+
+              <h1 className="font-display text-2xl sm:text-3xl font-bold text-cream leading-tight mb-2">
+                {invitation.title}
+              </h1>
+              <p className="font-body text-xs text-cream/75 mb-5">
+                {invitation.dateDisplay} · {invitation.timeDisplay}
+              </p>
+
+              {/* Framed Circular Event Visual */}
+              <div className="mx-auto w-36 h-36 sm:w-40 sm:h-40 rounded-full p-1 bg-gradient-to-br from-gold/80 via-gold/30 to-gold/80 shadow-xl mb-6">
+                <div className="w-full h-full rounded-full overflow-hidden bg-emerald-deep">
+                  <img
+                    src={invitation.coverImage || '/images/hero-bg.jpg'}
+                    alt={invitation.title}
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+              </div>
+
+              {/* Guest Personalization */}
+              <div className="mb-6">
+                <p className="font-body text-xs uppercase tracking-[0.2em] text-cream/65 mb-1.5">
+                  Kepada Yth.
+                </p>
+                <p className="font-display text-2xl sm:text-3xl font-bold text-gold leading-snug">
+                  {guestName}
+                </p>
+                {guestOrg && (
+                  <p className="font-body text-xs sm:text-sm text-cream/85 mt-1.5 font-medium">
+                    {guestOrg}
+                  </p>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setIsOpen(true)}
+                className="inline-flex items-center justify-center gap-2.5 font-body font-semibold text-xs sm:text-sm uppercase tracking-wider px-8 py-3.5 rounded-full bg-gold text-emerald-deep hover:bg-gold/90 transition-all shadow-lg hover:scale-[1.02] active:scale-[0.99] cursor-pointer"
+              >
+                <MailOpen className="w-4 h-4" />
+                Buka Undangan
+              </button>
+            </motion.div>
+          </motion.section>
+        ) : (
+          /* OPENED INVITATION CONTENT + 4-BUTTON BOTTOM FOOTER BAR */
+          <motion.div
+            key="opened"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.45 }}
+            className="pb-28"
+          >
+            {/* 1. OPENING SECTION */}
+            <section
+              ref={openingRef}
+              id="opening"
+              className="relative pt-12 pb-16 px-5 overflow-hidden bg-emerald-deep text-cream"
+            >
+              <img
+                src="/images/hero-bg.jpg"
+                alt=""
+                className="absolute inset-0 w-full h-full object-cover opacity-35"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#051121]/85 via-[#07172b]/80 to-[#061426]" />
+
+              <div className="relative z-10 container mx-auto max-w-2xl text-center">
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
+                >
+                  <img
+                    src="/images/logo-shafiyah-preneur.png"
+                    alt={invitation.organizerLabel}
+                    className="h-9 w-auto object-contain mx-auto mb-4"
+                  />
+
+                  <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold font-body text-[11px] font-semibold uppercase tracking-[0.2em] mb-4">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    {invitation.eyebrow}
+                  </span>
+
+                  <h1 className="font-display text-3xl sm:text-5xl font-bold text-cream leading-tight mb-3">
+                    {invitation.title}
+                  </h1>
+
+                  <p className="font-body text-sm sm:text-base text-gold/95 font-medium mb-8">
+                    {invitation.subtitle}
+                  </p>
+
+                  {/* Personalized Guest Card */}
+                  <div className="rounded-2xl bg-cream/10 backdrop-blur-md border border-gold/30 p-6 sm:p-8 text-center mb-6">
+                    <p className="font-body text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+                      Undangan Khusus Kepada Yth.
+                    </p>
+                    <p className="font-display text-2xl sm:text-3xl font-bold text-cream">
+                      {guestName}
+                    </p>
+                    {guestOrg && (
+                      <p className="font-body text-sm text-gold/90 mt-1 font-medium">
+                        {guestOrg}
+                      </p>
+                    )}
+
+                    <div className="my-5 h-px w-24 bg-gold/35 mx-auto" />
+
+                    <p className="font-display italic text-base sm:text-lg text-gold mb-3">
+                      {invitation.openingTitle}
+                    </p>
+                    <p className="font-body text-sm sm:text-base text-cream/85 leading-relaxed">
+                      {invitation.openingText}
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
+            </section>
+
+            {/* 2. ACARA SECTION */}
+            <section ref={acaraRef} id="acara" className="py-14 px-5 bg-[#ebe7e0]">
+              <div className="container mx-auto max-w-2xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55 }}
+                  className="text-center mb-8"
+                >
+                  <p className="font-body text-xs tracking-[0.2em] uppercase text-gold font-semibold mb-2">
+                    Rangkaian Acara
+                  </p>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-emerald-deep">
+                    Waktu &amp; Kegiatan
+                  </h2>
+                </motion.div>
+
+                {/* Countdown */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                  className="rounded-2xl bg-background border-2 border-primary/20 px-4 py-6 sm:px-8 sm:py-7 mb-6 text-center"
+                >
+                  <p className="font-body text-xs uppercase tracking-[0.18em] text-primary/70 font-semibold mb-4">
+                    Menuju Acara Dimulai
+                  </p>
+                  <div className="flex items-start justify-center gap-1 sm:gap-2 md:gap-3">
+                    {[
+                      { label: 'Hari', value: countdown.days },
+                      { label: 'Jam', value: countdown.hours },
+                      { label: 'Menit', value: countdown.minutes },
+                      { label: 'Detik', value: countdown.seconds },
+                    ].map((block, idx) => (
+                      <div key={block.label} className="flex items-start">
+                        <div className="text-center w-[56px] sm:w-[70px]">
+                          <div className="rounded-xl bg-primary/10 border border-primary/15 py-2.5 sm:py-3">
+                            <span className="font-display text-2xl sm:text-3xl font-bold text-primary tabular-nums leading-none">
+                              {pad2(block.value)}
+                            </span>
+                          </div>
+                          <span className="block mt-1.5 font-body text-[10px] sm:text-xs font-semibold text-foreground/70 uppercase tracking-wider">
+                            {block.label}
+                          </span>
+                        </div>
+                        {idx < 3 && (
+                          <span className="font-display text-2xl sm:text-3xl font-bold text-primary/40 px-0.5 sm:px-1 pt-2">
+                            :
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                  {countdown.done && (
+                    <p className="mt-4 font-body text-xs sm:text-sm font-semibold text-primary">
+                      Alhamdulillah Acara Telah Berlangsung
+                    </p>
+                  )}
+                </motion.div>
+
+                {/* Date, Time, Venue Details */}
+                <motion.div
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55 }}
+                  className="bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-sm space-y-5"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-gold/25 flex items-center justify-center shrink-0">
+                      <Calendar className="w-5 h-5 text-gold" />
+                    </div>
+                    <div>
+                      <p className="font-body text-xs uppercase tracking-wider text-emerald-deep/60 font-semibold">
+                        Hari &amp; Tanggal
+                      </p>
+                      <p className="font-display text-lg font-bold text-emerald-deep">
+                        {invitation.dateDisplay}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-gold/25 flex items-center justify-center shrink-0">
+                      <Clock className="w-5 h-5 text-gold" />
+                    </div>
+                    <div>
+                      <p className="font-body text-xs uppercase tracking-wider text-emerald-deep/60 font-semibold">
+                        Waktu
+                      </p>
+                      <p className="font-display text-lg font-bold text-emerald-deep">
+                        {invitation.timeDisplay}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <div className="w-10 h-10 rounded-xl bg-gold/25 flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 text-gold" />
+                    </div>
+                    <div>
+                      <p className="font-body text-xs uppercase tracking-wider text-emerald-deep/60 font-semibold">
+                        Tempat
+                      </p>
+                      <p className="font-display text-lg font-bold text-emerald-deep">
+                        {invitation.venue}
+                        {invitation.venueRoom ? ` — ${invitation.venueRoom}` : ''}
+                      </p>
+                      <p className="font-body text-xs sm:text-sm text-emerald-deep/70 mt-0.5">
+                        {invitation.address}
+                      </p>
+                    </div>
+                  </div>
+
+                  {invitation.activities.length > 0 && (
+                    <div className="pt-4 border-t border-border">
+                      <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-3">
+                        Activities
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {invitation.activities.map((activity, idx) => (
+                          <span
+                            key={idx}
+                            className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-emerald-deep text-cream font-body text-xs font-semibold tracking-wide"
+                          >
+                            {activity}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </motion.div>
+              </div>
+            </section>
+
+            <OrnamentalDivider className="py-5 bg-cream" />
+
+            {/* 3. MAPS SECTION */}
+            <section ref={mapsRef} id="maps" className="py-10 px-5 bg-cream">
+              <div className="container mx-auto max-w-2xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55 }}
+                  className="text-center mb-7"
+                >
+                  <p className="font-body text-xs tracking-[0.2em] uppercase text-gold font-semibold mb-2">
+                    Lokasi Acara
+                  </p>
+                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-emerald-deep mb-2">
+                    Petunjuk Arah
+                  </h2>
+                  <p className="font-body text-sm text-emerald-deep/75">
+                    {invitation.venue}
+                    {invitation.venueRoom ? ` · ${invitation.venueRoom}` : ''}
+                  </p>
+                </motion.div>
+
+                <div className="bg-white/75 rounded-2xl p-4 sm:p-5 border border-emerald-deep/15 shadow-sm">
+                  <div className="rounded-xl overflow-hidden border border-border mb-4">
+                    <iframe
+                      src={mapsEmbedUrl}
+                      width="100%"
+                      height="260"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title={invitation.venue}
+                    />
+                  </div>
+                  <div className="text-center">
+                    <a
+                      href={directMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-body font-semibold text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-lg bg-emerald-deep text-cream hover:bg-emerald-dark transition-colors"
+                    >
+                      <MapPin className="w-4 h-4 text-gold" />
+                      Buka di Google Maps
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 4. THANKS SECTION */}
+            <section ref={thanksRef} id="thanks" className="py-12 px-5 bg-cream">
+              <div className="container mx-auto max-w-2xl">
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.55 }}
+                  className="rounded-2xl bg-emerald-deep text-cream p-7 sm:p-10 text-center shadow-lg border border-gold/25"
+                >
+                  <HeartHandshake className="w-9 h-9 text-gold mx-auto mb-4" />
+                  <p className="font-body text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+                    Penutup
+                  </p>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-cream mb-4">
+                    {invitation.thanksTitle}
+                  </h2>
+                  <p className="font-body text-sm sm:text-base text-cream/85 leading-relaxed max-w-lg mx-auto mb-6">
+                    {invitation.thanksText}
+                  </p>
+
+                  {rsvpHref && (
+                    <div className="mb-7">
+                      <a
+                        href={rsvpHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 font-body font-semibold text-xs sm:text-sm uppercase tracking-wider px-7 py-3 rounded-full bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-md"
+                      >
+                        <MessageCircle className="w-4 h-4" />
+                        Konfirmasi Kehadiran
+                      </a>
+                    </div>
+                  )}
+
+                  <div className="pt-6 border-t border-cream/15 space-y-4">
+                    <p className="font-body text-[11px] uppercase tracking-[0.2em] text-cream/60">
+                      Organized By &amp; Presented With
+                    </p>
+                    <div className="flex flex-wrap items-center justify-center gap-5 bg-cream rounded-xl px-5 py-4">
+                      <ShafiyahPreneurLogo className="!py-1.5 !px-3" />
+                      <img
+                        src="/images/logo-shafiyah-shalehah.png"
+                        alt="Shafiyah Shalehah"
+                        className="h-8 object-contain"
+                      />
+                      <img
+                        src="/images/logo-rumaysho.png"
+                        alt="Rumaysho.com"
+                        className="h-6 object-contain"
+                      />
+                      <img
+                        src="/images/logo-bsi.png"
+                        alt="Bank Syariah Indonesia"
+                        className="h-8 object-contain"
+                      />
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </section>
+
+            {/* FLOATING 4-BUTTON BOTTOM FOOTER BAR (Opening, Acara, Maps, Thanks) */}
+            <nav
+              aria-label="Navigasi Undangan"
+              className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-md"
+            >
+              <div className="grid grid-cols-4 gap-1 rounded-2xl bg-[#061426]/95 backdrop-blur-md border border-gold/35 p-1.5 shadow-2xl">
+                {(
+                  [
+                    { key: 'opening', label: 'Opening', icon: Home },
+                    { key: 'acara', label: 'Acara', icon: CalendarClock },
+                    { key: 'maps', label: 'Maps', icon: MapPin },
+                    { key: 'thanks', label: 'Thanks', icon: HeartHandshake },
+                  ] as const
+                ).map((item) => {
+                  const Icon = item.icon
+                  const isActive = activeTab === item.key
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => scrollToSection(item.key)}
+                      className={`flex flex-col items-center justify-center gap-1 py-2 px-1 rounded-xl font-body text-[11px] transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-gold text-emerald-deep font-semibold shadow-sm'
+                          : 'text-cream/75 hover:text-cream hover:bg-cream/5'
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{item.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}

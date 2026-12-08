@@ -15,6 +15,7 @@ import {
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArticlePosterCard } from '../components/ArticlePosterCard'
+import { BloomingCornerFloral } from '../components/BloomingBotanicals'
 import { ShafiyahPreneurLogo } from '../components/BrandMarks'
 import { useCommunityAction } from '../components/CommunityModal'
 import { CountdownCard } from '../components/CountdownCard'
@@ -65,6 +66,8 @@ export function HomePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#051121]/65 via-[#081a33]/50 to-[#051121]/80" />
         </div>
+        <BloomingCornerFloral position="top-left" tone="gold" />
+        <BloomingCornerFloral position="bottom-right" tone="gold" />
 
         <div className="relative z-10 container mx-auto px-6 pt-28 pb-20 text-center max-w-4xl">
           <motion.div
@@ -157,8 +160,15 @@ export function HomePage() {
       <CountdownCard />
 
       {/* SECTION 2 (ABOUT REVIVE) & SECTION 8 (EVENT INFORMATION / SAVE THE DATE) */}
-      <section id="tentang" className="py-20 bg-[#ebe7e0]">
-        <div className="container mx-auto px-6">
+      <section id="tentang" className="relative py-20 bg-[#ebe7e0] overflow-hidden">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
+        />
+        <BloomingCornerFloral position="bottom-left" tone="gold" />
+        <BloomingCornerFloral position="bottom-right" tone="navy" />
+        <div className="relative z-10 container mx-auto px-6">
           <div className="grid md:grid-cols-2 gap-12 max-w-6xl mx-auto items-start">
             {/* Left: About Narrative */}
             <motion.div
@@ -303,8 +313,11 @@ export function HomePage() {
       </section>
 
       {/* SECTION 3 — OUR PHILOSOPHY */}
-      <section className="py-20 bg-card">
-        <div className="container mx-auto px-6">
+      <section className="relative py-20 bg-card overflow-hidden">
+        <BloomingCornerFloral position="top-left" tone="navy" />
+        <BloomingCornerFloral position="top-right" tone="gold" />
+        <BloomingCornerFloral position="bottom-right" tone="navy" />
+        <div className="relative z-10 container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -376,8 +389,15 @@ export function HomePage() {
       <OrnamentalDivider className="py-6 bg-cream" />
 
       {/* SECTION 4 — WHAT YOU'LL LEARN */}
-      <section className="py-16 md:py-20 bg-cream">
-        <div className="container mx-auto px-6">
+      <section className="relative py-16 md:py-20 bg-cream overflow-hidden">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
+        />
+        <BloomingCornerFloral position="top-right" tone="gold" />
+        <BloomingCornerFloral position="bottom-left" tone="navy" />
+        <div className="relative z-10 container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -438,8 +458,10 @@ export function HomePage() {
       </section>
 
       {/* SECTION 5 — SPEAKERS & PARTNERS */}
-      <section id="pemateri" className="py-20 bg-card">
-        <div className="container mx-auto px-6">
+      <section id="pemateri" className="relative py-20 bg-card overflow-hidden">
+        <BloomingCornerFloral position="top-left" tone="gold" />
+        <BloomingCornerFloral position="bottom-right" tone="navy" />
+        <div className="relative z-10 container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -489,8 +511,15 @@ export function HomePage() {
       </section>
 
       {/* SECTION 6 — WHO SHOULD JOIN? */}
-      <section className="py-20 bg-[#ebe7e0]">
-        <div className="container mx-auto px-6">
+      <section className="relative py-20 bg-[#ebe7e0] overflow-hidden">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.04]"
+        />
+        <BloomingCornerFloral position="top-right" tone="navy" />
+        <BloomingCornerFloral position="bottom-left" tone="gold" />
+        <div className="relative z-10 container mx-auto px-6">
           <div className="max-w-5xl mx-auto grid md:grid-cols-12 gap-10 items-start">
             <motion.div
               initial={{ opacity: 0, x: -16 }}
@@ -543,9 +572,17 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 7 — WHAT YOU'LL TAKE HOME (Dark Emerald Showcase matching Shafiyah Expo section) */}
-      <section className="py-20 md:py-24 bg-emerald-deep text-cream">
-        <div className="container mx-auto px-6">
+      {/* SECTION 7 — WHAT YOU'LL TAKE HOME (Dark Navy Showcase with Botanical Backdrop) */}
+      <section className="relative py-20 md:py-24 bg-emerald-deep text-cream overflow-hidden">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
+        />
+        <div className="absolute inset-0 bg-[#051121]/70" />
+        <BloomingCornerFloral position="top-left" tone="gold" />
+        <BloomingCornerFloral position="bottom-right" tone="gold" />
+        <div className="relative z-10 container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -594,8 +631,10 @@ export function HomePage() {
       </section>
 
       {/* INSIGHTS & UPDATES PREVIEW (Matching "Lihat Detail Lainnya" section) */}
-      <section id="informasi" className="py-20 md:py-24 bg-cream">
-        <div className="container mx-auto px-6">
+      <section id="informasi" className="relative py-20 md:py-24 bg-cream overflow-hidden">
+        <BloomingCornerFloral position="top-left" tone="navy" />
+        <BloomingCornerFloral position="bottom-right" tone="gold" />
+        <div className="relative z-10 container mx-auto px-6">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -673,18 +712,29 @@ export function HomePage() {
       </section>
 
       {/* LANDSCAPE BOTANICAL STRIP */}
-      <div className="w-full h-[200px] md:h-[280px] overflow-hidden">
-        <img
+      <div className="relative w-full h-[200px] md:h-[280px] overflow-hidden">
+        <motion.img
           src="/images/landscape-strip.jpg"
           alt="REVIVE #3 Botanical Landscape"
+          initial={{ scale: 1.07 }}
+          whileInView={{ scale: 1 }}
+          viewport={{ once: false, amount: 0.2 }}
+          transition={{ duration: 1.2, ease: 'easeOut' }}
           className="w-full h-full object-cover"
           loading="lazy"
         />
       </div>
 
       {/* SECTION 9 — ABOUT THE ORGANIZER & PARTNERS */}
-      <section className="py-20 bg-[#ebe7e0]">
-        <div className="container mx-auto px-6 max-w-6xl">
+      <section className="relative py-20 bg-[#ebe7e0] overflow-hidden">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
+        />
+        <BloomingCornerFloral position="top-right" tone="gold" />
+        <BloomingCornerFloral position="bottom-left" tone="navy" />
+        <div className="relative z-10 container mx-auto px-6 max-w-6xl">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -784,15 +834,26 @@ export function HomePage() {
       </section>
 
       {/* SECTION 10 — FINAL CTA */}
-      <section className="px-6 py-16 bg-cream">
-        <div className="container mx-auto max-w-4xl">
+      <section className="relative px-6 py-16 bg-cream overflow-hidden">
+        <BloomingCornerFloral position="top-left" tone="navy" />
+        <BloomingCornerFloral position="bottom-right" tone="gold" />
+        <div className="relative z-10 container mx-auto max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="bg-emerald-deep text-cream rounded-2xl p-8 md:p-12 text-center shadow-lg"
+            className="relative overflow-hidden bg-emerald-deep text-cream rounded-2xl p-8 md:p-12 text-center shadow-lg border border-gold/25"
           >
+            <img
+              src="/images/hero-bg.jpg"
+              alt=""
+              className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
+            />
+            <div className="absolute inset-0 bg-[#051121]/70" />
+            <BloomingCornerFloral position="top-right" tone="gold" />
+            <BloomingCornerFloral position="bottom-left" tone="gold" />
+            <div className="relative z-10">
             <div className="inline-flex items-center gap-2 text-gold font-body text-xs uppercase tracking-[0.22em] font-semibold mb-3">
               <Compass className="w-4 h-4" />
               <span>Be Part of REVIVE</span>
@@ -826,6 +887,7 @@ export function HomePage() {
             <p className="font-body text-xs text-cream/55 mt-5">
               REVIVE #3 — Scale with Soul
             </p>
+            </div>
           </motion.div>
         </div>
       </section>

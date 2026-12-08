@@ -3,6 +3,7 @@ import { ArrowRight, Newspaper, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArticlePosterCard } from '../components/ArticlePosterCard'
+import { BloomingCornerFloral } from '../components/BloomingBotanicals'
 import { useCommunityAction } from '../components/CommunityModal'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
 import { ARTICLE_CATEGORIES, ARTICLES, type ArticleCategory } from '../data/articles'
@@ -19,7 +20,11 @@ export function InformasiPage() {
       : ARTICLES.filter((article) => article.category === selectedCategory)
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="relative min-h-screen bg-cream overflow-hidden">
+      <BloomingCornerFloral position="top-left" tone="navy" className="mt-16" />
+      <BloomingCornerFloral position="top-right" tone="gold" className="mt-16" />
+      <BloomingCornerFloral position="bottom-left" tone="gold" />
+      <BloomingCornerFloral position="bottom-right" tone="navy" />
       {/* Header (matches Shafiyah Journey Postingan Informasi header) */}
       <div className="pt-28 pb-8 px-6">
         <div className="container mx-auto max-w-3xl">

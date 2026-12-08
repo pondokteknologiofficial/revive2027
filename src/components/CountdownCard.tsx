@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 import { SITE_CONFIG } from '../data/siteConfig'
+import { BloomingCornerFloral } from './BloomingBotanicals'
 
 interface TimeRemaining {
   days: number
@@ -49,8 +50,15 @@ export function CountdownCard() {
   ]
 
   return (
-    <section className="pt-16 pb-4 bg-[#ebe7e0]">
-      <div className="container mx-auto px-4 sm:px-6">
+    <section className="relative pt-16 pb-4 bg-[#ebe7e0] overflow-hidden">
+      <img
+        src="/images/hero-bg.jpg"
+        alt=""
+        className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
+      />
+      <BloomingCornerFloral position="top-left" tone="navy" />
+      <BloomingCornerFloral position="top-right" tone="gold" />
+      <div className="relative z-10 container mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

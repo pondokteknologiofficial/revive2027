@@ -28,15 +28,11 @@ export function ReviveLogo({ variant = 'light', className = '' }: BrandMarkProps
 
 export function ShafiyahPreneurLogo({ className = '' }: { className?: string }) {
   return (
-    <div
-      className={`inline-flex items-center justify-center rounded-xl bg-emerald-deep px-4 py-2 shadow-sm ${className}`}
-    >
-      <img
-        src="/images/logo-shafiyah-preneur.png"
-        alt="Shafiyah Preneur"
-        className="h-9 md:h-10 w-auto object-contain"
-      />
-    </div>
+    <img
+      src="/images/logo-shafiyah-preneur-gold.png"
+      alt="Shafiyah Preneur"
+      className={`h-10 md:h-11 w-auto object-contain ${className}`}
+    />
   )
 }
 

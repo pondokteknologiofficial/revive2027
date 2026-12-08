@@ -1,6 +1,7 @@
 import { Calendar, Mail, MapPin, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SITE_CONFIG } from '../data/siteConfig'
+import { BloomingCornerFloral } from './BloomingBotanicals'
 import { ReviveLogo, ShafiyahPreneurLogo } from './BrandMarks'
 import { useCommunityAction } from './CommunityModal'
 import { OrnamentalDivider } from './OrnamentalDivider'
@@ -13,8 +14,10 @@ export function Footer() {
       <OrnamentalDivider className="py-10 bg-cream" variant="center-ring" />
       <footer>
         {/* Upper Partner & Organizer Strip (matches Shafiyah Journey bg-cream upper footer) */}
-        <div className="bg-cream text-emerald-deep pb-16 pt-4">
-          <div className="container mx-auto px-6">
+        <div className="relative bg-cream text-emerald-deep pb-16 pt-4 overflow-hidden">
+          <BloomingCornerFloral position="top-left" tone="navy" />
+          <BloomingCornerFloral position="bottom-right" tone="gold" />
+          <div className="relative z-10 container mx-auto px-6">
             <div className="text-center mb-12">
               <p className="font-sans text-xs md:text-sm font-semibold uppercase tracking-widest text-emerald-deep/50 mb-6">
                 Organized By
@@ -49,9 +52,17 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Lower Deep Emerald Footer */}
-        <div className="bg-emerald-deep text-cream py-14">
-          <div className="container mx-auto px-6">
+        {/* Lower Deep Navy Footer with Botanical Touch */}
+        <div className="relative bg-emerald-deep text-cream py-14 overflow-hidden">
+          <img
+            src="/images/hero-bg.jpg"
+            alt=""
+            className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15"
+          />
+          <div className="absolute inset-0 bg-[#051121]/75" />
+          <BloomingCornerFloral position="top-right" tone="gold" />
+          <BloomingCornerFloral position="bottom-left" tone="gold" />
+          <div className="relative z-10 container mx-auto px-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               {/* Column 1: Event Identity */}
               <div>

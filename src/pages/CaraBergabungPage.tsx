@@ -11,6 +11,7 @@ import {
   Newspaper,
   Users,
 } from 'lucide-react'
+import { BloomingCornerFloral } from '../components/BloomingBotanicals'
 import { useCommunityAction } from '../components/CommunityModal'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
 import { COMMUNITY_BENEFITS, JOIN_STEPS } from '../data/joinData'
@@ -28,7 +29,11 @@ export function CaraBergabungPage() {
   })
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="relative min-h-screen bg-cream overflow-hidden">
+      <BloomingCornerFloral position="top-left" tone="navy" className="mt-16" />
+      <BloomingCornerFloral position="top-right" tone="gold" className="mt-16" />
+      <BloomingCornerFloral position="bottom-left" tone="gold" />
+      <BloomingCornerFloral position="bottom-right" tone="navy" />
       {/* Header (mirrors Cara Pesan screenshot) */}
       <div className="pt-28 pb-8 px-6">
         <div className="container mx-auto max-w-3xl">

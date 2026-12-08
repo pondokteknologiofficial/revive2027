@@ -18,6 +18,8 @@ export interface InvitationConfig {
   thanksText: string
   rsvpWhatsapp?: string
   coverImage?: string
+  venueImage?: string
+  revivePosterImage?: string
 }
 
 /**
@@ -35,10 +37,11 @@ export const DEFAULT_INVITATION: InvitationConfig = {
   timeDisplay: '15.00–17.30 WIB',
   venue: 'Sekar Kedhaton Yogyakarta',
   venueRoom: 'Ballroom',
-  address: 'Jl. Tegal Gendu No.28, Prenggan, Kotagede, Kota Yogyakarta',
+  address:
+    'Jl. Tegal Gendu No.28, Prenggan, Kec. Kotagede, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55173',
   mapsQuery: 'Sekar Kedhaton Restaurant Yogyakarta',
   mapsLink: 'https://maps.google.com/?q=Sekar+Kedhaton+Restaurant+Yogyakarta',
-  activities: ['Lunch', 'Sharing Session', 'Financing Insight', 'Networking'],
+  activities: ['Early Dinner', 'Sharing Session', 'Financing Insight', 'Networking'],
   openingTitle: 'Assalamu’alaikum Warahmatullahi Wabarakatuh',
   openingText:
     'Dengan memohon rahmat dan ridha Allah Subhanahu wa Ta’ala, kami mengundang Bapak/Ibu/Saudara/i untuk berkenan hadir dalam rangkaian acara Road to REVIVE: Exclusive Entrepreneur Gathering. Sebuah ruang silaturahmi hangat untuk mempererat ukhuwah, berbagi wawasan bisnis, dan bertumbuh bersama ekosistem pengusaha Muslim.',
@@ -47,6 +50,8 @@ export const DEFAULT_INVITATION: InvitationConfig = {
     'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu berkenan meluangkan waktu untuk hadir dan menjadi bagian dari pertemuan penuh keberkahan ini. Atas perhatian dan kehadirannya, kami ucapkan jazakumullahu khairan katsiran.',
   rsvpWhatsapp: '',
   coverImage: '/images/gathering-sekar-kedhaton.jpg',
+  venueImage: '/images/sekar-kedhaton-venue.jpg',
+  revivePosterImage: '/images/poster-revive-utama.jpg',
 }
 
 export function formatGuestFromSlug(slug?: string): string {

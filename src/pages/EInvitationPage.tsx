@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  ArrowRight,
   Calendar,
   CalendarClock,
   Clock,
@@ -13,8 +14,8 @@ import {
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
+import { BloomingCornerFloral, BloomingFlowerDivider } from '../components/BloomingBotanicals'
 import { ShafiyahPreneurLogo } from '../components/BrandMarks'
-import { OrnamentalDivider } from '../components/OrnamentalDivider'
 import {
   DEFAULT_INVITATION,
   decodeInvitationPayload,
@@ -108,30 +109,37 @@ export function EInvitationPage() {
   useEffect(() => {
     if (!isOpen) return
 
-    const entries: { key: SectionKey; el: HTMLElement | null }[] = [
-      { key: 'opening', el: openingRef.current },
-      { key: 'acara', el: acaraRef.current },
-      { key: 'maps', el: mapsRef.current },
-      { key: 'thanks', el: thanksRef.current },
-    ]
+    const handleScroll = () => {
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80
+      if (nearBottom) {
+        setActiveTab('thanks')
+        return
+      }
 
-    const observer = new IntersectionObserver(
-      (observed) => {
-        for (const entry of observed) {
-          if (entry.isIntersecting) {
-            const found = entries.find((item) => item.el === entry.target)
-            if (found) setActiveTab(found.key)
+      const sections: { key: SectionKey; el: HTMLElement | null }[] = [
+        { key: 'opening', el: openingRef.current },
+        { key: 'acara', el: acaraRef.current },
+        { key: 'maps', el: mapsRef.current },
+        { key: 'thanks', el: thanksRef.current },
+      ]
+
+      const triggerY = window.innerHeight * 0.42
+      let current: SectionKey = 'opening'
+      for (const section of sections) {
+        if (section.el) {
+          const top = section.el.getBoundingClientRect().top
+          if (top <= triggerY) {
+            current = section.key
           }
         }
-      },
-      { rootMargin: '-35% 0px -45% 0px', threshold: 0.05 },
-    )
+      }
+      setActiveTab(current)
+    }
 
-    entries.forEach((item) => {
-      if (item.el) observer.observe(item.el)
-    })
-
-    return () => observer.disconnect()
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [isOpen])
 
   const scrollToSection = (key: SectionKey) => {
@@ -185,6 +193,9 @@ export function EInvitationPage() {
               className="absolute inset-0 w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-b from-[#051121]/75 via-[#081a33]/65 to-[#051121]/90" />
+
+            <BloomingCornerFloral position="top-left" tone="gold" />
+            <BloomingCornerFloral position="bottom-right" tone="gold" />
 
             <motion.div
               initial={{ opacity: 0, y: 22, scale: 0.97 }}
@@ -262,12 +273,19 @@ export function EInvitationPage() {
               id="opening"
               className="relative pt-12 pb-16 px-5 overflow-hidden bg-emerald-deep text-cream"
             >
-              <img
+              <motion.img
                 src="/images/hero-bg.jpg"
                 alt=""
+                initial={{ scale: 1.02 }}
+                animate={{ scale: [1.02, 1.07, 1.02] }}
+                transition={{ duration: 24, repeat: Infinity, ease: 'easeInOut' }}
                 className="absolute inset-0 w-full h-full object-cover opacity-35"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#051121]/85 via-[#07172b]/80 to-[#061426]" />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#051121]/80 via-[#07172b]/80 to-[#061426]" />
+
+              <BloomingCornerFloral position="top-left" tone="gold" />
+              <BloomingCornerFloral position="top-right" tone="gold" />
+              <BloomingCornerFloral position="bottom-right" tone="gold" />
 
               <div className="relative z-10 container mx-auto max-w-2xl text-center">
                 <motion.div
@@ -295,7 +313,7 @@ export function EInvitationPage() {
                   </p>
 
                   {/* Personalized Guest Card */}
-                  <div className="rounded-2xl bg-cream/10 backdrop-blur-md border border-gold/30 p-6 sm:p-8 text-center mb-6">
+                  <div className="rounded-2xl bg-cream/10 backdrop-blur-md border border-gold/30 p-6 sm:p-8 text-center mb-10">
                     <p className="font-body text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-2">
                       Undangan Khusus Kepada Yth.
                     </p>
@@ -318,16 +336,80 @@ export function EInvitationPage() {
                     </p>
                   </div>
                 </motion.div>
+
+                {/* INTI PERTEMUAN: POSTER UTAMA REVIVE #3 */}
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{ duration: 0.7 }}
+                  className="pt-4"
+                >
+                  <BloomingFlowerDivider className="pb-6" />
+
+                  <p className="font-body text-xs tracking-[0.2em] uppercase text-gold font-semibold mb-2">
+                    Inti Pertemuan · Road to REVIVE
+                  </p>
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-cream mb-3">
+                    Menuju REVIVE #3 — Scale with Soul
+                  </h2>
+                  <p className="font-body text-xs sm:text-sm text-cream/80 max-w-lg mx-auto leading-relaxed mb-7">
+                    Pertemuan ini merupakan bagian dari rangkaian persiapan dan silaturahmi menuju
+                    puncak agenda{' '}
+                    <strong className="text-gold">REVIVE #3 — Workshop Pengusaha Muslim &amp; Muslimah</strong>{' '}
+                    pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta.
+                  </p>
+
+                  {/* Main REVIVE Poster Image */}
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.3 }}
+                    className="max-w-sm mx-auto rounded-2xl overflow-hidden border-2 border-gold/55 shadow-2xl bg-[#051121]"
+                  >
+                    <img
+                      src={invitation.revivePosterImage || '/images/poster-revive-utama.jpg'}
+                      alt="Poster Utama REVIVE — Bertahan, Berbenah, Bertumbuh"
+                      className="w-full h-auto block"
+                    />
+                  </motion.div>
+
+                  <div className="mt-6">
+                    <a
+                      href="/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-body font-semibold text-xs uppercase tracking-wider px-6 py-2.5 rounded-full border border-gold/45 text-gold hover:bg-gold/10 transition-colors"
+                    >
+                      Lihat Informasi Lengkap REVIVE #3
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </motion.div>
               </div>
             </section>
 
-            {/* 2. ACARA SECTION */}
-            <section ref={acaraRef} id="acara" className="py-14 px-5 bg-[#ebe7e0]">
-              <div className="container mx-auto max-w-2xl">
+            {/* 2. ACARA SECTION (With Living Botanical Florals on Scroll) */}
+            <section
+              ref={acaraRef}
+              id="acara"
+              className="relative py-16 px-5 bg-[#ebe7e0] overflow-hidden"
+            >
+              {/* Subtle floral pattern & blooming corner ornaments */}
+              <img
+                src="/images/hero-bg.jpg"
+                alt=""
+                className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.045]"
+              />
+              <BloomingCornerFloral position="top-left" tone="navy" />
+              <BloomingCornerFloral position="top-right" tone="gold" />
+              <BloomingCornerFloral position="bottom-left" tone="gold" />
+              <BloomingCornerFloral position="bottom-right" tone="navy" />
+
+              <div className="relative z-10 container mx-auto max-w-2xl">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{ duration: 0.55 }}
                   className="text-center mb-8"
                 >
@@ -343,9 +425,9 @@ export function EInvitationPage() {
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{ duration: 0.5 }}
-                  className="rounded-2xl bg-background border-2 border-primary/20 px-4 py-6 sm:px-8 sm:py-7 mb-6 text-center"
+                  className="rounded-2xl bg-background/95 backdrop-blur-sm border-2 border-primary/20 px-4 py-6 sm:px-8 sm:py-7 mb-6 text-center shadow-sm"
                 >
                   <p className="font-body text-xs uppercase tracking-[0.18em] text-primary/70 font-semibold mb-4">
                     Menuju Acara Dimulai
@@ -387,9 +469,9 @@ export function EInvitationPage() {
                 <motion.div
                   initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{ duration: 0.55 }}
-                  className="bg-card rounded-2xl p-6 sm:p-8 border border-border shadow-sm space-y-5"
+                  className="bg-card/95 backdrop-blur-sm rounded-2xl p-6 sm:p-8 border border-border shadow-sm space-y-5"
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl bg-gold/25 flex items-center justify-center shrink-0">
@@ -431,7 +513,7 @@ export function EInvitationPage() {
                         {invitation.venue}
                         {invitation.venueRoom ? ` — ${invitation.venueRoom}` : ''}
                       </p>
-                      <p className="font-body text-xs sm:text-sm text-emerald-deep/70 mt-0.5">
+                      <p className="font-body text-xs sm:text-sm text-emerald-deep/70 mt-0.5 leading-relaxed">
                         {invitation.address}
                       </p>
                     </div>
@@ -458,15 +540,36 @@ export function EInvitationPage() {
               </div>
             </section>
 
-            <OrnamentalDivider className="py-5 bg-cream" />
+            {/* Botanical Landscape Floral Strip */}
+            <div className="relative w-full h-36 sm:h-48 overflow-hidden">
+              <motion.img
+                src="/images/landscape-strip.jpg"
+                alt="Botanical Floral Accent"
+                initial={{ scale: 1.08 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 1.2, ease: 'easeOut' }}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#ebe7e0]/20 via-transparent to-cream/30" />
+            </div>
 
-            {/* 3. MAPS SECTION */}
-            <section ref={mapsRef} id="maps" className="py-10 px-5 bg-cream">
-              <div className="container mx-auto max-w-2xl">
+            <BloomingFlowerDivider className="py-6 bg-cream" />
+
+            {/* 3. MAPS & VENUE PHOTO SECTION */}
+            <section
+              ref={mapsRef}
+              id="maps"
+              className="relative py-10 px-5 bg-cream overflow-hidden"
+            >
+              <BloomingCornerFloral position="top-left" tone="gold" />
+              <BloomingCornerFloral position="bottom-right" tone="navy" />
+
+              <div className="relative z-10 container mx-auto max-w-2xl">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{ duration: 0.55 }}
                   className="text-center mb-7"
                 >
@@ -482,7 +585,62 @@ export function EInvitationPage() {
                   </p>
                 </motion.div>
 
-                <div className="bg-white/75 rounded-2xl p-4 sm:p-5 border border-emerald-deep/15 shadow-sm">
+                {/* Venue Building Photo Card */}
+                {invitation.venueImage && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{ duration: 0.6 }}
+                    className="mb-6 rounded-2xl overflow-hidden border-2 border-gold/40 bg-emerald-deep text-cream shadow-md"
+                  >
+                    <div className="overflow-hidden">
+                      <img
+                        src={invitation.venueImage}
+                        alt={invitation.venue}
+                        className="w-full h-auto block hover:scale-[1.02] transition-transform duration-700"
+                      />
+                    </div>
+                    <div className="p-4 sm:p-5 text-center border-t border-gold/25">
+                      <p className="font-display text-xl sm:text-2xl font-bold text-gold">
+                        Sekar Kedhaton Yogyakarta
+                      </p>
+                      {invitation.venueRoom && (
+                        <p className="font-body text-xs uppercase tracking-[0.18em] text-cream/75 mt-1">
+                          {invitation.venueRoom}
+                        </p>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+
+                {/* Address + Google Maps Card */}
+                <motion.div
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ duration: 0.6 }}
+                  className="bg-white/85 backdrop-blur-sm rounded-2xl p-4 sm:p-6 border border-emerald-deep/15 shadow-sm"
+                >
+                  {/* Full Address Box */}
+                  <div className="flex items-start gap-3.5 rounded-xl bg-emerald-deep/[0.04] border border-emerald-deep/10 p-4 mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-gold/25 flex items-center justify-center shrink-0 mt-0.5">
+                      <MapPin className="w-4 h-4 text-gold" />
+                    </div>
+                    <div>
+                      <p className="font-body text-[11px] uppercase tracking-[0.16em] text-gold font-semibold mb-1">
+                        Alamat Lengkap
+                      </p>
+                      <p className="font-display text-base font-bold text-emerald-deep">
+                        {invitation.venue}
+                        {invitation.venueRoom ? ` (${invitation.venueRoom})` : ''}
+                      </p>
+                      <p className="font-body text-xs sm:text-sm text-emerald-deep/80 leading-relaxed mt-0.5">
+                        {invitation.address}
+                      </p>
+                    </div>
+                  </div>
+
                   <div className="rounded-xl overflow-hidden border border-border mb-4">
                     <iframe
                       src={mapsEmbedUrl}
@@ -507,66 +665,83 @@ export function EInvitationPage() {
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
-                </div>
+                </motion.div>
               </div>
             </section>
 
+            <BloomingFlowerDivider className="py-5 bg-cream" />
+
             {/* 4. THANKS SECTION */}
-            <section ref={thanksRef} id="thanks" className="py-12 px-5 bg-cream">
+            <section
+              ref={thanksRef}
+              id="thanks"
+              className="relative py-8 px-5 bg-cream overflow-hidden"
+            >
               <div className="container mx-auto max-w-2xl">
                 <motion.div
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
+                  viewport={{ once: false, amount: 0.2 }}
                   transition={{ duration: 0.55 }}
-                  className="rounded-2xl bg-emerald-deep text-cream p-7 sm:p-10 text-center shadow-lg border border-gold/25"
+                  className="relative overflow-hidden rounded-2xl bg-emerald-deep text-cream p-7 sm:p-10 text-center shadow-lg border border-gold/30"
                 >
-                  <HeartHandshake className="w-9 h-9 text-gold mx-auto mb-4" />
-                  <p className="font-body text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-2">
-                    Penutup
-                  </p>
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-cream mb-4">
-                    {invitation.thanksTitle}
-                  </h2>
-                  <p className="font-body text-sm sm:text-base text-cream/85 leading-relaxed max-w-lg mx-auto mb-6">
-                    {invitation.thanksText}
-                  </p>
+                  <img
+                    src="/images/hero-bg.jpg"
+                    alt=""
+                    className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
+                  />
+                  <div className="absolute inset-0 bg-[#061426]/75" />
+                  <BloomingCornerFloral position="top-left" tone="gold" />
+                  <BloomingCornerFloral position="bottom-right" tone="gold" />
 
-                  {rsvpHref && (
-                    <div className="mb-7">
-                      <a
-                        href={rsvpHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 font-body font-semibold text-xs sm:text-sm uppercase tracking-wider px-7 py-3 rounded-full bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-md"
-                      >
-                        <MessageCircle className="w-4 h-4" />
-                        Konfirmasi Kehadiran
-                      </a>
-                    </div>
-                  )}
-
-                  <div className="pt-6 border-t border-cream/15 space-y-4">
-                    <p className="font-body text-[11px] uppercase tracking-[0.2em] text-cream/60">
-                      Organized By &amp; Presented With
+                  <div className="relative z-10">
+                    <HeartHandshake className="w-9 h-9 text-gold mx-auto mb-4" />
+                    <p className="font-body text-[11px] uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+                      Penutup
                     </p>
-                    <div className="flex flex-wrap items-center justify-center gap-5 bg-cream rounded-xl px-5 py-4">
-                      <ShafiyahPreneurLogo className="!py-1.5 !px-3" />
-                      <img
-                        src="/images/logo-shafiyah-shalehah.png"
-                        alt="Shafiyah Shalehah"
-                        className="h-8 object-contain"
-                      />
-                      <img
-                        src="/images/logo-rumaysho.png"
-                        alt="Rumaysho.com"
-                        className="h-6 object-contain"
-                      />
-                      <img
-                        src="/images/logo-bsi.png"
-                        alt="Bank Syariah Indonesia"
-                        className="h-8 object-contain"
-                      />
+                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-cream mb-4">
+                      {invitation.thanksTitle}
+                    </h2>
+                    <p className="font-body text-sm sm:text-base text-cream/85 leading-relaxed max-w-lg mx-auto mb-6">
+                      {invitation.thanksText}
+                    </p>
+
+                    {rsvpHref && (
+                      <div className="mb-7">
+                        <a
+                          href={rsvpHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 font-body font-semibold text-xs sm:text-sm uppercase tracking-wider px-7 py-3 rounded-full bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-md"
+                        >
+                          <MessageCircle className="w-4 h-4" />
+                          Konfirmasi Kehadiran
+                        </a>
+                      </div>
+                    )}
+
+                    <div className="pt-6 border-t border-cream/15 space-y-4">
+                      <p className="font-body text-[11px] uppercase tracking-[0.2em] text-cream/60">
+                        Organized By &amp; Presented With
+                      </p>
+                      <div className="flex flex-wrap items-center justify-center gap-5 bg-cream rounded-xl px-5 py-4">
+                        <ShafiyahPreneurLogo className="!py-1.5 !px-3" />
+                        <img
+                          src="/images/logo-shafiyah-shalehah.png"
+                          alt="Shafiyah Shalehah"
+                          className="h-8 object-contain"
+                        />
+                        <img
+                          src="/images/logo-rumaysho.png"
+                          alt="Rumaysho.com"
+                          className="h-6 object-contain"
+                        />
+                        <img
+                          src="/images/logo-bsi.png"
+                          alt="Bank Syariah Indonesia"
+                          className="h-8 object-contain"
+                        />
+                      </div>
                     </div>
                   </div>
                 </motion.div>

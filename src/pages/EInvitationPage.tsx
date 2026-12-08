@@ -3,14 +3,18 @@ import {
   ArrowRight,
   Calendar,
   CalendarClock,
+  CheckCircle2,
   Clock,
   ExternalLink,
   HeartHandshake,
   Home,
+  Loader2,
   MailOpen,
   MapPin,
   MessageCircle,
+  Send,
   Sparkles,
+  XCircle,
 } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
@@ -57,6 +61,16 @@ export function EInvitationPage() {
   const [searchParams] = useSearchParams()
   const [isOpen, setIsOpen] = useState(false)
   const [activeTab, setActiveTab] = useState<SectionKey>('opening')
+
+  const [rsvpStatus, setRsvpStatus] = useState<'Hadir' | 'Tidak Hadir' | null>(null)
+  const [rsvpNote, setRsvpNote] = useState('')
+  const [rsvpSubmitting, setRsvpSubmitting] = useState(false)
+  const [rsvpSubmitted, setRsvpSubmitted] = useState<{
+    status: 'Hadir' | 'Tidak Hadir'
+    note: string
+    mode: 'sheets' | 'local'
+  } | null>(null)
+  const [rsvpError, setRsvpError] = useState('')
 
   const openingRef = useRef<HTMLElement>(null)
   const acaraRef = useRef<HTMLElement>(null)
@@ -161,6 +175,72 @@ export function EInvitationPage() {
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
       invitation.mapsQuery || invitation.venue,
     )}`
+
+  const rsvpStorageKey = `revive-rsvp:${invitation.title}:${guestName}`.toLowerCase()
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(rsvpStorageKey)
+      if (saved) {
+        const parsed = JSON.parse(saved) as {
+          status: 'Hadir' | 'Tidak Hadir'
+          note: string
+          mode: 'sheets' | 'local'
+        }
+        if (parsed && (parsed.status === 'Hadir' || parsed.status === 'Tidak Hadir')) {
+          setRsvpStatus(parsed.status)
+          setRsvpNote(parsed.note || '')
+          setRsvpSubmitted(parsed)
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [rsvpStorageKey])
+
+  const handleRsvpSubmit = async () => {
+    if (!rsvpStatus || rsvpSubmitting) return
+    setRsvpSubmitting(true)
+    setRsvpError('')
+
+    const payload = {
+      timestamp: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
+      guestName,
+      guestOrg: guestOrg || '-',
+      status: rsvpStatus,
+      note: rsvpNote.trim() || '-',
+      eventTitle: `${invitation.eyebrow} — ${invitation.title}`,
+      eventDate: invitation.dateDisplay,
+    }
+
+    const endpoint = invitation.rsvpEndpoint?.trim()
+    try {
+      if (endpoint) {
+        await fetch(endpoint, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+        })
+      }
+
+      const savedState = {
+        status: rsvpStatus,
+        note: rsvpNote.trim(),
+        mode: (endpoint ? 'sheets' : 'local') as 'sheets' | 'local',
+      }
+      setRsvpSubmitted(savedState)
+      try {
+        window.localStorage.setItem(rsvpStorageKey, JSON.stringify(savedState))
+      } catch {
+        // ignore storage errors
+      }
+    } catch {
+      setRsvpError('Gagal mengirim konfirmasi. Silakan coba lagi.')
+    } finally {
+      setRsvpSubmitting(false)
+    }
+  }
 
   const rsvpHref = invitation.rsvpWhatsapp
     ? `https://wa.me/${invitation.rsvpWhatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
@@ -701,9 +781,121 @@ export function EInvitationPage() {
                     <h2 className="font-display text-2xl sm:text-3xl font-bold text-cream mb-4">
                       {invitation.thanksTitle}
                     </h2>
-                    <p className="font-body text-sm sm:text-base text-cream/85 leading-relaxed max-w-lg mx-auto mb-6">
+                    <p className="font-body text-sm sm:text-base text-cream/85 leading-relaxed max-w-lg mx-auto mb-7">
                       {invitation.thanksText}
                     </p>
+
+                    {/* RSVP Form (Hadir / Tidak Hadir -> Google Sheets) */}
+                    <div className="rounded-2xl bg-cream/10 backdrop-blur-md border border-gold/30 p-5 sm:p-6 max-w-lg mx-auto mb-7 text-left">
+                      <p className="font-body text-[11px] uppercase tracking-[0.2em] text-gold font-semibold text-center mb-1">
+                        Konfirmasi Kehadiran (RSVP)
+                      </p>
+                      <p className="font-body text-xs text-cream/75 text-center mb-4">
+                        Atas nama <strong className="text-cream">{guestName}</strong>
+                        {guestOrg ? ` · ${guestOrg}` : ''}
+                      </p>
+
+                      {rsvpSubmitted ? (
+                        <div className="rounded-xl bg-[#07172b]/80 border border-gold/40 p-4 text-center">
+                          <div className="inline-flex items-center gap-2 text-gold font-display text-base font-bold mb-1.5">
+                            {rsvpSubmitted.status === 'Hadir' ? (
+                              <CheckCircle2 className="w-5 h-5" />
+                            ) : (
+                              <XCircle className="w-5 h-5" />
+                            )}
+                            <span>
+                              {rsvpSubmitted.status === 'Hadir'
+                                ? 'InsyaAllah Hadir'
+                                : 'Belum Bisa Hadir'}
+                            </span>
+                          </div>
+                          <p className="font-body text-xs sm:text-sm text-cream/85 leading-relaxed mb-3">
+                            Jazakumullahu khairan, konfirmasi kehadiran Anda sudah tercatat.
+                          </p>
+                          {rsvpSubmitted.note && (
+                            <p className="font-body text-xs text-cream/70 italic mb-3">
+                              Catatan: &ldquo;{rsvpSubmitted.note}&rdquo;
+                            </p>
+                          )}
+                          {rsvpSubmitted.mode === 'local' && (
+                            <p className="font-body text-[11px] text-gold/80 bg-gold/10 rounded-lg px-3 py-1.5 mb-3">
+                              Mode Uji Lokal: tersimpan di browser ini. Tempel URL Google Apps Script
+                              di <code className="font-mono">invitations.ts</code> untuk kirim
+                              otomatis ke Google Sheets.
+                            </p>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setRsvpSubmitted(null)}
+                            className="font-body text-xs font-semibold text-gold underline underline-offset-4 hover:text-gold/80 cursor-pointer"
+                          >
+                            Ubah Konfirmasi
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="space-y-3.5">
+                          <div className="grid grid-cols-2 gap-2.5">
+                            <button
+                              type="button"
+                              onClick={() => setRsvpStatus('Hadir')}
+                              className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 font-body text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                                rsvpStatus === 'Hadir'
+                                  ? 'bg-gold text-emerald-deep border-gold shadow-md'
+                                  : 'bg-cream/5 text-cream border-cream/20 hover:bg-cream/10'
+                              }`}
+                            >
+                              <CheckCircle2 className="w-4 h-4 shrink-0" />
+                              <span>Hadir</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setRsvpStatus('Tidak Hadir')}
+                              className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 font-body text-xs sm:text-sm font-semibold border transition-all cursor-pointer ${
+                                rsvpStatus === 'Tidak Hadir'
+                                  ? 'bg-gold text-emerald-deep border-gold shadow-md'
+                                  : 'bg-cream/5 text-cream border-cream/20 hover:bg-cream/10'
+                              }`}
+                            >
+                              <XCircle className="w-4 h-4 shrink-0" />
+                              <span>Tidak Hadir</span>
+                            </button>
+                          </div>
+
+                          <input
+                            type="text"
+                            value={rsvpNote}
+                            onChange={(e) => setRsvpNote(e.target.value)}
+                            placeholder="Catatan / ucapan (opsional, misal: hadir tepat waktu)"
+                            className="w-full rounded-xl bg-cream/10 border border-cream/20 px-3.5 py-2.5 font-body text-xs sm:text-sm text-cream placeholder:text-cream/45 focus:outline-none focus:border-gold"
+                          />
+
+                          {rsvpError && (
+                            <p className="font-body text-xs text-red-300 text-center">
+                              {rsvpError}
+                            </p>
+                          )}
+
+                          <button
+                            type="button"
+                            disabled={!rsvpStatus || rsvpSubmitting}
+                            onClick={handleRsvpSubmit}
+                            className="w-full inline-flex items-center justify-center gap-2 font-body font-semibold text-xs sm:text-sm uppercase tracking-wider px-6 py-3 rounded-xl bg-gold text-emerald-deep hover:bg-gold/90 disabled:opacity-45 disabled:cursor-not-allowed transition-all cursor-pointer"
+                          >
+                            {rsvpSubmitting ? (
+                              <>
+                                <Loader2 className="w-4 h-4 animate-spin" />
+                                Menyimpan Konfirmasi...
+                              </>
+                            ) : (
+                              <>
+                                <Send className="w-4 h-4" />
+                                Kirim Konfirmasi
+                              </>
+                            )}
+                          </button>
+                        </div>
+                      )}
+                    </div>
 
                     {rsvpHref && (
                       <div className="mb-7">
@@ -711,10 +903,10 @@ export function EInvitationPage() {
                           href={rsvpHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 font-body font-semibold text-xs sm:text-sm uppercase tracking-wider px-7 py-3 rounded-full bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-md"
+                          className="inline-flex items-center gap-2 font-body font-semibold text-xs uppercase tracking-wider px-6 py-2.5 rounded-full border border-gold/45 text-gold hover:bg-gold/10 transition-colors"
                         >
                           <MessageCircle className="w-4 h-4" />
-                          Konfirmasi Kehadiran
+                          Hubungi Panitia via WhatsApp
                         </a>
                       </div>
                     )}

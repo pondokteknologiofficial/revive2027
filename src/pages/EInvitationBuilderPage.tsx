@@ -385,13 +385,25 @@ export function EInvitationBuilderPage() {
               </div>
               <div className="sm:col-span-2">
                 <label className="block text-xs font-semibold text-emerald-deep/75 mb-1">
-                  Nomor WA Konfirmasi Kehadiran / RSVP (Opsional, contoh: 6281234567890)
+                  Link Google Apps Script (RSVP Spreadsheet — Opsional)
+                </label>
+                <input
+                  type="text"
+                  value={config.rsvpEndpoint || ''}
+                  onChange={(e) => setConfig({ ...config, rsvpEndpoint: e.target.value })}
+                  placeholder="https://script.google.com/macros/s/.../exec"
+                  className="w-full rounded-lg border border-emerald-deep/20 bg-white px-3 py-2 text-sm font-mono text-xs"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-xs font-semibold text-emerald-deep/75 mb-1">
+                  Nomor WA Panitia (Opsional, contoh: 6281234567890)
                 </label>
                 <input
                   type="text"
                   value={config.rsvpWhatsapp || ''}
                   onChange={(e) => setConfig({ ...config, rsvpWhatsapp: e.target.value })}
-                  placeholder="Kosongkan jika tidak perlu tombol RSVP"
+                  placeholder="Kosongkan jika tidak perlu tombol WA panitia"
                   className="w-full rounded-lg border border-emerald-deep/20 bg-white px-3 py-2 text-sm"
                 />
               </div>

@@ -17,6 +17,7 @@ export interface InvitationConfig {
   thanksTitle: string
   thanksText: string
   rsvpWhatsapp?: string
+  rsvpEndpoint?: string
   coverImage?: string
   venueImage?: string
   revivePosterImage?: string
@@ -49,6 +50,12 @@ export const DEFAULT_INVITATION: InvitationConfig = {
   thanksText:
     'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu berkenan meluangkan waktu untuk hadir dan menjadi bagian dari pertemuan penuh keberkahan ini. Atas perhatian dan kehadirannya, kami ucapkan jazakumullahu khairan katsiran.',
   rsvpWhatsapp: '',
+  /**
+   * Tempel URL Web App Google Apps Script di sini agar seluruh konfirmasi Hadir / Tidak Hadir
+   * masuk otomatis ke Google Sheets Anda.
+   */
+  rsvpEndpoint:
+    'https://script.google.com/macros/s/AKfycbzYjAdRdE5AHhtoIKBuFOXygdy60X9tCJXPhzZEGwHaul2zM7spcXhyijMsghZppqM4/exec',
   coverImage: '/images/gathering-sekar-kedhaton.jpg',
   venueImage: '/images/sekar-kedhaton-venue.jpg',
   revivePosterImage: '/images/poster-revive-utama.jpg',

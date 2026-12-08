@@ -12,7 +12,6 @@ import {
   Upload,
 } from 'lucide-react'
 import { useMemo, useState, type ChangeEvent } from 'react'
-import { ShafiyahPreneurLogo } from '../components/BrandMarks'
 import {
   DEFAULT_INVITATION,
   encodeInvitationPayload,
@@ -191,7 +190,11 @@ export function EInvitationBuilderPage() {
         {/* Header */}
         <div className="text-center mb-10">
           <div className="mb-4 flex justify-center">
-            <ShafiyahPreneurLogo />
+            <img
+              src="/images/logo-shafiyah-preneur-gold.png"
+              alt="Shafiyah Preneur"
+              className="h-11 w-auto object-contain"
+            />
           </div>
           <div className="inline-flex items-center gap-2 bg-emerald-deep/10 text-emerald-deep px-4 py-1.5 rounded-full mb-3">
             <Sparkles className="w-3.5 h-3.5 text-gold" />

@@ -15,7 +15,6 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { BloomingCornerFloral, BloomingFlowerDivider } from '../components/BloomingBotanicals'
-import { ShafiyahPreneurLogo } from '../components/BrandMarks'
 import {
   DEFAULT_INVITATION,
   decodeInvitationPayload,
@@ -724,8 +723,12 @@ export function EInvitationPage() {
                       <p className="font-body text-[11px] uppercase tracking-[0.2em] text-cream/60">
                         Organized By &amp; Presented With
                       </p>
-                      <div className="flex flex-wrap items-center justify-center gap-5 bg-cream rounded-xl px-5 py-4">
-                        <ShafiyahPreneurLogo className="!py-1.5 !px-3" />
+                      <div className="flex flex-wrap items-center justify-center gap-6 bg-cream rounded-xl px-5 py-4">
+                        <img
+                          src="/images/logo-shafiyah-preneur-gold.png"
+                          alt="Shafiyah Preneur"
+                          className="h-9 object-contain"
+                        />
                         <img
                           src="/images/logo-shafiyah-shalehah.png"
                           alt="Shafiyah Shalehah"

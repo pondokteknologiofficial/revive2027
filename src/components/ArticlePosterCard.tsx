@@ -1,3 +1,4 @@
+import { Layers } from 'lucide-react'
 import type { Article } from '../data/articles'
 
 interface ArticlePosterCardProps {
@@ -10,6 +11,7 @@ export function ArticlePosterCard({
   aspectClass = 'aspect-[4/5]',
 }: ArticlePosterCardProps) {
   const isDarkTheme = article.posterTheme === 'emerald' || article.posterTheme === 'botanical'
+  const slideCount = article.images?.length ?? 1
 
   if (article.isPosterImage) {
     return (
@@ -20,6 +22,12 @@ export function ArticlePosterCard({
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
         />
+        {slideCount > 1 && (
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-deep/85 backdrop-blur-sm border border-gold/40 text-cream font-body text-[11px] font-semibold shadow-sm">
+            <Layers className="w-3.5 h-3.5 text-gold" />
+            1/{slideCount}
+          </span>
+        )}
       </div>
     )
   }

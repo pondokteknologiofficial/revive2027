@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Calendar, Share2, Users } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Calendar, ChevronLeft, ChevronRight, Share2, Users } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArticlePosterCard } from '../components/ArticlePosterCard'
 import { useCommunityAction } from '../components/CommunityModal'
@@ -9,9 +10,26 @@ export function InformasiDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const article = getArticleBySlug(slug)
   const { handleJoinCommunity } = useCommunityAction()
+  const [activeSlide, setActiveSlide] = useState(0)
+
+  useEffect(() => {
+    setActiveSlide(0)
+  }, [slug])
 
   if (!article) {
     return <Navigate to="/informasi" replace />
+  }
+
+  const galleryImages = article.images && article.images.length > 0 ? article.images : [article.image]
+  const hasCarousel = galleryImages.length > 1
+  const currentImage = galleryImages[activeSlide] ?? article.image
+
+  const goToPrevSlide = () => {
+    setActiveSlide((prev) => (prev - 1 + galleryImages.length) % galleryImages.length)
+  }
+
+  const goToNextSlide = () => {
+    setActiveSlide((prev) => (prev + 1) % galleryImages.length)
   }
 
   const relatedArticles = getRelatedArticles(article, 3)
@@ -67,23 +85,71 @@ export function InformasiDetailPage() {
             </div>
           </motion.div>
 
-          {/* Main Image */}
+          {/* Main Image / Carousel */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className={`mb-8 rounded-2xl overflow-hidden border border-emerald-deep/10 shadow-md bg-white ${
-              article.isPosterImage ? 'max-w-xl mx-auto' : ''
-            }`}
+            className={`mb-8 ${article.isPosterImage ? 'max-w-xl mx-auto' : ''}`}
           >
-            {article.isPosterImage ? (
-              <img
-                src={article.image}
-                alt={article.title}
-                className="w-full h-auto block"
-              />
-            ) : (
-              <ArticlePosterCard article={article} aspectClass="aspect-[16/10]" />
+            <div className="relative rounded-2xl overflow-hidden border border-emerald-deep/10 shadow-md bg-white">
+              {article.isPosterImage ? (
+                <img
+                  src={currentImage}
+                  alt={`${article.title}${hasCarousel ? ` — Slide ${activeSlide + 1}` : ''}`}
+                  className="w-full h-auto block"
+                />
+              ) : (
+                <ArticlePosterCard article={article} aspectClass="aspect-[16/10]" />
+              )}
+
+              {hasCarousel && (
+                <>
+                  <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-emerald-deep/85 backdrop-blur-sm border border-gold/40 text-cream font-body text-xs font-semibold">
+                    {activeSlide + 1} / {galleryImages.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={goToPrevSlide}
+                    aria-label="Slide sebelumnya"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-emerald-deep/80 hover:bg-emerald-deep text-cream border border-gold/40 flex items-center justify-center transition-colors cursor-pointer shadow-md"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={goToNextSlide}
+                    aria-label="Slide berikutnya"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-emerald-deep/80 hover:bg-emerald-deep text-cream border border-gold/40 flex items-center justify-center transition-colors cursor-pointer shadow-md"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {hasCarousel && (
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                {galleryImages.map((imgSrc, idx) => (
+                  <button
+                    key={imgSrc}
+                    type="button"
+                    onClick={() => setActiveSlide(idx)}
+                    aria-label={`Lihat slide ${idx + 1}`}
+                    className={`w-16 h-20 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                      activeSlide === idx
+                        ? 'border-gold ring-2 ring-gold/30 scale-[1.03]'
+                        : 'border-emerald-deep/15 opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={imgSrc}
+                      alt={`Thumbnail slide ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
             )}
           </motion.div>
 

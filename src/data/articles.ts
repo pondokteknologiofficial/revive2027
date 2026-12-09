@@ -16,6 +16,7 @@ export interface Article {
   posterTag: string
   posterTheme: 'emerald' | 'cream' | 'courtyard' | 'botanical'
   image: string
+  images?: string[]
   isPosterImage?: boolean
   supportingImage?: string
   ctaUrl?: string
@@ -37,6 +38,47 @@ export const ARTICLE_CATEGORIES: ('All Posts' | ArticleCategory)[] = [
 ]
 
 export const ARTICLES: Article[] = [
+  {
+    id: 15,
+    slug: 'open-call-association-community-partner',
+    title: 'Connected to Grow: Open Call for Association & Community Partner',
+    category: 'REVIVE Updates',
+    date: '9 Desember 2026',
+    readTime: 'Open Call Partner',
+    excerpt:
+      'REVIVE membuka pintu sinergi melalui Open Call for Association & Community Partner! Dapatkan harga khusus Reguler Rp749.000 & VIP Rp899.000 beserta benefit eksklusif untuk komunitas dan asosiasi Anda.',
+    posterTag: 'COMMUNITY PARTNER',
+    posterTheme: 'emerald',
+    image: '/images/open-call-partner-1.jpg',
+    images: [
+      '/images/open-call-partner-1.jpg',
+      '/images/open-call-partner-2.jpg',
+      '/images/open-call-partner-3.jpg',
+      '/images/open-call-partner-4.jpg',
+    ],
+    isPosterImage: true,
+    ctaUrl:
+      'https://wa.me/6285725226455?text=Assalamu%27alaikum%20Admin%20REVIVE%2C%20kami%20dari%20asosiasi%2Fkomunitas%20tertarik%20menjadi%20Community%20Partner%20REVIVE%20%233%20(Connected%20to%20Grow).',
+    ctaLabel: 'Daftar Community Partner',
+    paragraphs: [
+      'Connected to Grow: Saatnya Asosiasi dan Komunitasmu Melangkah Lebih Jauh!',
+      'Dalam perjalanan Bertahan, Berbenah, dan Bertumbuh, kolaborasi adalah kepingan puzzle yang menyempurnakan langkah kita.',
+      'REVIVE membuka pintu sinergi seluas-luasnya melalui Open Call for Association & Community Partner! Kami mengundang komunitas bisnis, asosiasi profesi, himpunan pengusaha, maupun komunitas muslimah untuk bertumbuh bersama dan memperluas kebermanfaatan ekosistem usaha.',
+      'Mari jadikan komunitas Anda bagian dari gerakan kebangkitan dan pertumbuhan bisnis yang berkah bersama REVIVE #3 — Scale with Soul.',
+    ],
+    highlights: {
+      title: 'Benefit & Harga Khusus Partner',
+      items: [
+        '1. Special Ticket Price — Reguler Rp749.000 (harga normal Rp950.000) & VIP Rp899.000 (harga normal Rp1.100.000)',
+        '2. Exclusive Member Quota untuk anggota komunitas / asosiasi mitra',
+        '3. Free Webinar Access (Road to REVIVE) untuk anggota terdaftar',
+        '4. Notulensi Webinar sebagai rangkuman pembelajaran praktis',
+        '5. Buku Panduan & Konsultasi Praktisi bisnis',
+        '6. Community Exposure di kanal publikasi resmi REVIVE #3',
+        '📱 Tertarik menjadi Community Partner? Hubungi Admin: 0857-2522-6455',
+      ],
+    },
+  },
   {
     id: 14,
     slug: 'dauroh-barakah-in-business',

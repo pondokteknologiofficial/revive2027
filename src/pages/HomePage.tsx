@@ -830,6 +830,69 @@ export function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* Open Call for Association & Community Partner Highlight */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="mt-8 bg-card rounded-2xl p-6 md:p-8 border border-gold/30 shadow-sm grid md:grid-cols-[200px_1fr] gap-6 md:gap-8 items-center"
+          >
+            <Link
+              to="/informasi/open-call-association-community-partner"
+              className="block rounded-xl overflow-hidden border border-emerald-deep/10 shadow-sm aspect-[4/5] max-w-[220px] mx-auto w-full group"
+            >
+              <img
+                src="/images/open-call-partner-1.jpg"
+                alt="Open Call for Association & Community Partner — Connected to Grow"
+                loading="lazy"
+                className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+              />
+            </Link>
+
+            <div>
+              <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1.5">
+                Open Call Partnership · Connected to Grow
+              </p>
+              <h3 className="font-display text-2xl md:text-3xl font-bold text-emerald-deep mb-3 leading-snug">
+                Saatnya Asosiasi &amp; Komunitas Anda Melangkah Lebih Jauh
+              </h3>
+              <p className="font-body text-sm text-emerald-deep/75 leading-relaxed mb-4">
+                REVIVE membuka pintu sinergi bagi komunitas bisnis, asosiasi profesi, himpunan
+                pengusaha, maupun komunitas muslimah untuk bertumbuh bersama dengan kuota dan benefit
+                eksklusif.
+              </p>
+
+              <div className="flex flex-wrap gap-2.5 mb-6">
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-emerald-deep/[0.06] border border-emerald-deep/15 font-body text-xs md:text-sm font-semibold text-emerald-deep">
+                  Reguler Special Price: Rp749.000
+                </span>
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-gold/20 border border-gold/40 font-body text-xs md:text-sm font-semibold text-emerald-deep">
+                  VIP Special Price: Rp899.000
+                </span>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href="https://wa.me/6285725226455?text=Assalamu%27alaikum%20Admin%20REVIVE%2C%20kami%20dari%20asosiasi%2Fkomunitas%20tertarik%20menjadi%20Community%20Partner%20REVIVE%20%233%20(Connected%20to%20Grow)."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-body font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-lg bg-[#153661] text-white hover:bg-[#0e2747] transition-colors"
+                >
+                  Daftar Community Partner
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <Link
+                  to="/informasi/open-call-association-community-partner"
+                  className="inline-flex items-center gap-2 font-body text-sm font-semibold text-emerald-deep hover:text-gold transition-colors"
+                >
+                  Lihat Benefit &amp; Detail (4 Slide)
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

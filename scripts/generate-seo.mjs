@@ -88,8 +88,103 @@ function replaceOrInsertHeadMeta(html, { title, description, canonicalUrl, ogTyp
   return out
 }
 
+const PRERENDER_CSS = `<style id="revive-prerender-style">
+      .revive-ssr-shell, .revive-ssr-shell * { box-sizing: border-box; }
+      .revive-ssr-shell { background: #f4f1ea; color: #0a1b33; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+      .revive-ssr-hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 5.5rem 1.5rem 4rem;
+        color: #f4f1ea;
+        background:
+          linear-gradient(to bottom, rgba(5, 17, 33, 0.72), rgba(8, 26, 51, 0.58), rgba(5, 17, 33, 0.88)),
+          url('/images/hero-bg.jpg') center/cover no-repeat,
+          #0a1b33;
+      }
+      .revive-ssr-hero .eyebrow {
+        font-size: 0.75rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: #ddb042;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .revive-ssr-hero h1 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: clamp(2.4rem, 6vw, 4.5rem);
+        font-weight: 700;
+        line-height: 1.08;
+        margin: 0 0 0.75rem;
+        color: #f4f1ea;
+      }
+      .revive-ssr-hero .tagline {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-style: italic;
+        font-size: clamp(1.35rem, 3vw, 2.25rem);
+        color: #ddb042;
+        margin: 0 0 1.25rem;
+      }
+      .revive-ssr-hero .meta {
+        max-width: 38rem;
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: rgba(244, 241, 234, 0.85);
+        margin: 0 auto 1.5rem;
+      }
+      .revive-ssr-hero .pill {
+        display: inline-block;
+        padding: 0.65rem 1.5rem;
+        border-radius: 0.5rem;
+        background: #ddb042;
+        color: #0a1b33;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .revive-ssr-page {
+        min-height: 100vh;
+        max-width: 52rem;
+        margin: 0 auto;
+        padding: 6.5rem 1.5rem 4rem;
+        line-height: 1.7;
+      }
+      .revive-ssr-section {
+        max-width: 56rem;
+        margin: 0 auto;
+        padding: 2.5rem 1.5rem;
+        line-height: 1.7;
+      }
+      .revive-ssr-shell h2 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: 1.55rem;
+        font-weight: 700;
+        color: #0a1b33;
+        margin: 0 0 0.75rem;
+      }
+      .revive-ssr-page h1 {
+        font-family: 'Fraunces', Georgia, serif;
+        font-size: clamp(1.8rem, 4vw, 2.75rem);
+        font-weight: 700;
+        color: #0a1b33;
+        margin: 0.5rem 0 1rem;
+        line-height: 1.2;
+      }
+      .revive-ssr-shell ul, .revive-ssr-shell ol { padding-left: 1.25rem; margin: 0.75rem 0; }
+      .revive-ssr-shell li { margin-bottom: 0.45rem; }
+      .revive-ssr-shell p { margin: 0 0 0.85rem; }
+      .revive-ssr-shell nav { font-size: 0.85rem; opacity: 0.75; margin-bottom: 1rem; }
+      .revive-ssr-shell nav a { color: inherit; text-decoration: none; }
+    </style>`
+
 function injectRootSnapshot(html, bodyHtml) {
-  return html.replace(/<div id="root"><\/div>/i, `<div id="root">${bodyHtml}</div>`)
+  const withStyle = html.replace('</head>', `    ${PRERENDER_CSS}\n  </head>`)
+  return withStyle.replace(/<div id="root"><\/div>/i, `<div id="root"><div class="revive-ssr-shell">${bodyHtml}</div></div>`)
 }
 
 async function writeRouteHtml(routePath, htmlContent) {
@@ -274,35 +369,37 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     // 4. Generate static semantic HTML snapshots for each public route inside dist/
     const templateHtml = await readFile(path.join(distDir, 'index.html'), 'utf8')
 
-    // Home page snapshot
+    // Home page snapshot (styled Hero above-the-fold + clean semantic sections below for crawlers)
     const homeBody = `<main>
-      <header>
-        <p>${escapeHtml(SITE_CONFIG.pillarsLine)}</p>
-        <h1>${escapeHtml(SITE_CONFIG.eventName)} — ${escapeHtml(SITE_CONFIG.tagline)}</h1>
-        <p>${escapeHtml(SITE_CONFIG.subtitle)}. ${escapeHtml(SITE_CONFIG.dayDisplay)}, ${escapeHtml(SITE_CONFIG.dateDisplay)} (${escapeHtml(SITE_CONFIG.timeDisplay)}) di ${escapeHtml(SITE_CONFIG.fullVenue)}.</p>
-        <p>${escapeHtml(SITE_CONFIG.organizer)} | ${escapeHtml(SITE_CONFIG.partnersLine)}</p>
-        <nav><a href="/informasi">Informasi</a> | <a href="/cara-bergabung">Cara Bergabung</a> | <a href="/syarat-ketentuan">Syarat &amp; Ketentuan</a></nav>
+      <header class="revive-ssr-hero">
+        <p class="eyebrow">${escapeHtml(SITE_CONFIG.pillarsLine)}</p>
+        <h1>${escapeHtml(SITE_CONFIG.eventName)}</h1>
+        <p class="tagline">${escapeHtml(SITE_CONFIG.tagline)}</p>
+        <p class="meta">${escapeHtml(SITE_CONFIG.subtitle)} · ${escapeHtml(SITE_CONFIG.dayDisplay)}, ${escapeHtml(SITE_CONFIG.dateDisplay)} (${escapeHtml(SITE_CONFIG.timeDisplay)}) · ${escapeHtml(SITE_CONFIG.fullVenue)}</p>
+        <a class="pill" href="${escapeHtml(SITE_CONFIG.communityUrl)}">Join Our Community</a>
       </header>
-      <section>
-        <h2>Bertahan. Berbenah. Bertumbuh.</h2>
-        <ul>${PHILOSOPHY_PILLARS.map((p) => `<li><strong>${escapeHtml(p.english)} — ${escapeHtml(p.indonesian)}:</strong> ${escapeHtml(p.description)}</li>`).join('')}</ul>
-      </section>
-      <section>
-        <h2>Empat Tahap Pembelajaran REVIVE</h2>
-        <ul>${LEARNING_SESSIONS.map((s) => `<li><strong>${escapeHtml(s.pillar)}: ${escapeHtml(s.title)}</strong> — ${escapeHtml(s.subtitle)}</li>`).join('')}</ul>
-      </section>
-      <section>
-        <h2>Narasumber &amp; MC</h2>
-        <ul>${SPEAKERS.map((sp) => `<li><strong>${escapeHtml(sp.name)}</strong> (${escapeHtml(sp.pillar)}): ${escapeHtml(sp.role)}</li>`).join('')}<li><strong>${escapeHtml(EVENT_MC.name)}</strong> (${escapeHtml(EVENT_MC.pillar)}): ${escapeHtml(EVENT_MC.role)}</li></ul>
-      </section>
-      <section>
-        <h2>Untuk Siapa REVIVE Dihadirkan?</h2>
-        <ul>${WHO_SHOULD_JOIN.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul>
-      </section>
-      <section>
-        <h2>Pertanyaan Seputar REVIVE #3</h2>
-        ${FAQ_ITEMS.map((faq) => `<article><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></article>`).join('')}
-      </section>
+      <div class="revive-ssr-section">
+        <section>
+          <h2>Bertahan. Berbenah. Bertumbuh.</h2>
+          <ul>${PHILOSOPHY_PILLARS.map((p) => `<li><strong>${escapeHtml(p.english)} — ${escapeHtml(p.indonesian)}:</strong> ${escapeHtml(p.description)}</li>`).join('')}</ul>
+        </section>
+        <section>
+          <h2>Empat Tahap Pembelajaran REVIVE</h2>
+          <ul>${LEARNING_SESSIONS.map((s) => `<li><strong>${escapeHtml(s.pillar)}: ${escapeHtml(s.title)}</strong> — ${escapeHtml(s.subtitle)}</li>`).join('')}</ul>
+        </section>
+        <section>
+          <h2>Narasumber &amp; MC</h2>
+          <ul>${SPEAKERS.map((sp) => `<li><strong>${escapeHtml(sp.name)}</strong> (${escapeHtml(sp.pillar)}): ${escapeHtml(sp.role)}</li>`).join('')}<li><strong>${escapeHtml(EVENT_MC.name)}</strong> (${escapeHtml(EVENT_MC.pillar)}): ${escapeHtml(EVENT_MC.role)}</li></ul>
+        </section>
+        <section>
+          <h2>Untuk Siapa REVIVE Dihadirkan?</h2>
+          <ul>${WHO_SHOULD_JOIN.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul>
+        </section>
+        <section>
+          <h2>Pertanyaan Seputar REVIVE #3</h2>
+          ${FAQ_ITEMS.map((faq) => `<article><h3>${escapeHtml(faq.question)}</h3><p>${escapeHtml(faq.answer)}</p></article>`).join('')}
+        </section>
+      </div>
     </main>`
 
     const homeHtml = injectRootSnapshot(
@@ -325,7 +422,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     await writeRouteHtml('/', homeHtml)
 
     // Informasi list page snapshot
-    const infoBody = `<main>
+    const infoBody = `<main class="revive-ssr-page">
       <h1>REVIVE Insights &amp; Updates</h1>
       <p>Kumpulan artikel edukasi bisnis, prinsip muamalah, keuangan syariah, serta pengumuman resmi menjelang REVIVE #3 — Scale with Soul.</p>
       <ul>${ARTICLES.map((a) => `<li><a href="/informasi/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a> — ${escapeHtml(a.category)} (${escapeHtml(a.date)}): ${escapeHtml(a.excerpt)}</li>`).join('')}</ul>
@@ -352,7 +449,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     await writeRouteHtml('/informasi', infoHtml)
 
     // Cara Bergabung page snapshot
-    const joinBody = `<main>
+    const joinBody = `<main class="revive-ssr-page">
       <h1>Join the REVIVE Community</h1>
       <p>Panduan resmi bergabung ke WhatsApp Channel Komunitas REVIVE #3 — Scale with Soul.</p>
       <h2>Apa yang Akan Anda Dapatkan?</h2>
@@ -382,7 +479,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     await writeRouteHtml('/cara-bergabung', joinHtml)
 
     // Syarat & Ketentuan page snapshot
-    const termsBody = `<main>
+    const termsBody = `<main class="revive-ssr-page">
       <h1>Syarat &amp; Ketentuan REVIVE Community</h1>
       <p>Ketentuan penggunaan website resmi dan interaksi komunitas REVIVE #3 — Scale with Soul oleh Shafiyah Preneur.</p>
       ${TERMS_SECTIONS.map((sec) => `<section><h2>${escapeHtml(sec.title)}</h2><ul>${sec.items.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ul></section>`).join('')}
@@ -409,7 +506,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
 
     // Individual article detail snapshots
     for (const article of ARTICLES) {
-      const articleBody = `<main>
+      const articleBody = `<main class="revive-ssr-page">
         <nav><a href="/">Beranda</a> / <a href="/informasi">Informasi</a></nav>
         <article>
           <p>${escapeHtml(article.category)} • ${escapeHtml(article.date)}</p>

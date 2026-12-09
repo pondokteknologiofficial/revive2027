@@ -6,7 +6,9 @@ import { ArticlePosterCard } from '../components/ArticlePosterCard'
 import { BloomingCornerFloral } from '../components/BloomingBotanicals'
 import { useCommunityAction } from '../components/CommunityModal'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
+import { SeoHead } from '../components/SeoHead'
 import { ARTICLE_CATEGORIES, ARTICLES, type ArticleCategory } from '../data/articles'
+import { buildArticleListSchema, buildBreadcrumbSchema } from '../data/seoSchemas'
 
 export function InformasiPage() {
   const [selectedCategory, setSelectedCategory] = useState<'All Posts' | ArticleCategory>(
@@ -21,6 +23,19 @@ export function InformasiPage() {
 
   return (
     <div className="relative min-h-screen bg-cream overflow-hidden">
+      <SeoHead
+        title="Informasi & Edukasi — REVIVE #3 | Shafiyah Preneur"
+        description="Kumpulan artikel edukasi bisnis, prinsip muamalah, keuangan syariah, open call partner, serta pengumuman resmi menjelang REVIVE #3 — Scale with Soul."
+        path="/informasi"
+        image={ARTICLES[0]?.image ?? '/images/hero-bg.jpg'}
+        structuredData={[
+          buildArticleListSchema(),
+          buildBreadcrumbSchema([
+            { name: 'Beranda', path: '/' },
+            { name: 'Informasi', path: '/informasi' },
+          ]),
+        ]}
+      />
       <BloomingCornerFloral position="top-left" tone="navy" className="mt-16" />
       <BloomingCornerFloral position="top-right" tone="gold" className="mt-16" />
       <BloomingCornerFloral position="bottom-left" tone="gold" />

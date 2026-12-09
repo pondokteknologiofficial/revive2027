@@ -4,7 +4,9 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArticlePosterCard } from '../components/ArticlePosterCard'
 import { useCommunityAction } from '../components/CommunityModal'
+import { SeoHead } from '../components/SeoHead'
 import { getArticleBySlug, getRelatedArticles } from '../data/articles'
+import { buildArticleSchema, buildBreadcrumbSchema } from '../data/seoSchemas'
 
 export function InformasiDetailPage() {
   const { slug } = useParams<{ slug: string }>()
@@ -40,6 +42,21 @@ export function InformasiDetailPage() {
 
   return (
     <div className="min-h-screen bg-cream">
+      <SeoHead
+        title={`${article.title} — REVIVE #3 | Shafiyah Preneur`}
+        description={article.excerpt}
+        path={`/informasi/${article.slug}`}
+        image={article.image}
+        type="article"
+        structuredData={[
+          buildArticleSchema(article),
+          buildBreadcrumbSchema([
+            { name: 'Beranda', path: '/' },
+            { name: 'Informasi', path: '/informasi' },
+            { name: article.title, path: `/informasi/${article.slug}` },
+          ]),
+        ]}
+      />
       <div className="pt-28 pb-12 px-6">
         <div className="container mx-auto max-w-3xl">
           {/* Back Link */}

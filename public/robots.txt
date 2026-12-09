@@ -1,0 +1,47 @@
+# Official robots.txt for https://shafiyahpreneur.com
+User-agent: *
+Allow: /
+Disallow: /e-invitation
+Disallow: /e-invitation/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /e-invitation
+Disallow: /e-invitation/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /e-invitation
+Disallow: /e-invitation/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /e-invitation
+Disallow: /e-invitation/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /e-invitation
+Disallow: /e-invitation/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /e-invitation
+Disallow: /e-invitation/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /e-invitation
+Disallow: /e-invitation/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /e-invitation
+Disallow: /e-invitation/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /e-invitation
+Disallow: /e-invitation/
+
+Sitemap: https://shafiyahpreneur.com/sitemap.xml

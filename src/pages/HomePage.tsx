@@ -5,8 +5,10 @@ import {
   Briefcase,
   Calendar,
   CheckCircle2,
+  ChevronDown,
   Clock,
   Compass,
+  HelpCircle,
   Landmark,
   MapPin,
   Sparkles,
@@ -20,8 +22,10 @@ import { ShafiyahPreneurLogo } from '../components/BrandMarks'
 import { useCommunityAction } from '../components/CommunityModal'
 import { CountdownCard } from '../components/CountdownCard'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
+import { SeoHead } from '../components/SeoHead'
 import { SpeakerProfileCard } from '../components/SpeakerProfileCard'
 import { ARTICLES } from '../data/articles'
+import { FAQ_ITEMS } from '../data/faq'
 import {
   EVENT_MC,
   LEARNING_SESSIONS,
@@ -30,6 +34,12 @@ import {
   TAKE_HOME_ITEMS,
   WHO_SHOULD_JOIN,
 } from '../data/homeData'
+import {
+  buildEventSchema,
+  buildFaqSchema,
+  buildOrganizationSchema,
+  buildWebsiteSchema,
+} from '../data/seoSchemas'
 import { SITE_CONFIG } from '../data/siteConfig'
 
 const MARQUEE_SEGMENT =
@@ -38,6 +48,7 @@ const MARQUEE_SEGMENT =
 export function HomePage() {
   const { handleJoinCommunity } = useCommunityAction()
   const [expandedSpeakers, setExpandedSpeakers] = useState<Record<string, boolean>>({})
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0)
   const marqueeText = Array(8).fill(MARQUEE_SEGMENT).join('')
   const featuredArticles = ARTICLES.slice(0, 3)
 
@@ -50,6 +61,18 @@ export function HomePage() {
 
   return (
     <div className="min-h-screen bg-cream">
+      <SeoHead
+        title="REVIVE #3 — Scale with Soul | Shafiyah Preneur"
+        description="REVIVE #3 — Scale with Soul: Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Rumaysho.com & Bank Syariah Indonesia."
+        path="/"
+        image="/images/hero-bg.jpg"
+        structuredData={[
+          buildOrganizationSchema(),
+          buildWebsiteSchema(),
+          buildEventSchema(),
+          buildFaqSchema(),
+        ]}
+      />
       {/* SECTION 1 — HERO / MAIN INTRODUCTION */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
@@ -893,6 +916,72 @@ export function HomePage() {
               </div>
             </div>
           </motion.div>
+        </div>
+      </section>
+
+      {/* SECTION 9B — FAQ */}
+      <section id="faq" className="relative py-20 px-6 bg-cream overflow-hidden">
+        <BloomingCornerFloral position="top-right" tone="gold" />
+        <BloomingCornerFloral position="bottom-left" tone="navy" />
+        <div className="relative z-10 container mx-auto max-w-4xl">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="text-center mb-10"
+          >
+            <div className="inline-flex items-center gap-2 text-gold font-body text-xs uppercase tracking-[0.2em] font-semibold mb-3">
+              <HelpCircle className="w-4 h-4" />
+              <span>Frequently Asked Questions</span>
+            </div>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-emerald-deep">
+              Pertanyaan Seputar REVIVE #3
+            </h2>
+            <p className="font-body text-sm md:text-base text-emerald-deep/70 max-w-xl mx-auto mt-3">
+              Ringkasan jawaban penting mengenai konsep acara, jadwal, narasumber, komunitas, dan
+              peluang kemitraan REVIVE #3 — Scale with Soul.
+            </p>
+          </motion.div>
+
+          <div className="space-y-3">
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaqIdx === idx
+              return (
+                <div
+                  key={item.question}
+                  className={`rounded-2xl border transition-colors bg-white/75 backdrop-blur-sm ${
+                    isOpen
+                      ? 'border-gold/50 shadow-sm'
+                      : 'border-emerald-deep/10 hover:border-emerald-deep/25'
+                  }`}
+                >
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                    className="w-full px-5 md:px-6 py-4 md:py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
+                  >
+                    <span className="font-display text-base md:text-lg font-bold text-emerald-deep leading-snug">
+                      {item.question}
+                    </span>
+                    <ChevronDown
+                      className={`w-5 h-5 shrink-0 text-gold transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                    />
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 md:px-6 pb-5 pt-0 border-t border-emerald-deep/10">
+                      <p className="pt-3.5 font-body text-sm md:text-base text-emerald-deep/80 leading-relaxed">
+                        {item.answer}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )
+            })}
+          </div>
         </div>
       </section>
 

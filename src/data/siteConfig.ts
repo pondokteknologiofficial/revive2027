@@ -1,4 +1,5 @@
 export const SITE_CONFIG = {
+  siteUrl: 'https://shafiyahpreneur.com',
   eventName: 'REVIVE #3',
   tagline: 'SCALE WITH SOUL',
   pillarsLine: 'Bertahan, Berbenah, Bertumbuh',

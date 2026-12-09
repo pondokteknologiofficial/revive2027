@@ -2,6 +2,8 @@ import { motion } from 'framer-motion'
 import { FileText, HeartHandshake, Lock, Megaphone, Shield, Users } from 'lucide-react'
 import { BloomingCornerFloral } from '../components/BloomingBotanicals'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
+import { SeoHead } from '../components/SeoHead'
+import { buildBreadcrumbSchema } from '../data/seoSchemas'
 import { SITE_CONFIG } from '../data/siteConfig'
 import { TERMS_SECTIONS, type TermSection } from '../data/termsData'
 
@@ -16,6 +18,15 @@ const ICON_MAP: Record<TermSection['iconKey'], typeof FileText> = {
 export function SyaratKetentuanPage() {
   return (
     <div className="relative min-h-screen bg-cream overflow-hidden">
+      <SeoHead
+        title="Syarat & Ketentuan — REVIVE #3 | Shafiyah Preneur"
+        description="Syarat dan ketentuan penggunaan website resmi serta aturan interaksi komunitas REVIVE #3 — Scale with Soul oleh Shafiyah Preneur."
+        path="/syarat-ketentuan"
+        structuredData={buildBreadcrumbSchema([
+          { name: 'Beranda', path: '/' },
+          { name: 'Syarat & Ketentuan', path: '/syarat-ketentuan' },
+        ])}
+      />
       <BloomingCornerFloral position="top-left" tone="navy" className="mt-16" />
       <BloomingCornerFloral position="top-right" tone="gold" className="mt-16" />
       <BloomingCornerFloral position="bottom-left" tone="gold" />

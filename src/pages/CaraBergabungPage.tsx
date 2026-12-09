@@ -14,7 +14,9 @@ import {
 import { BloomingCornerFloral } from '../components/BloomingBotanicals'
 import { useCommunityAction } from '../components/CommunityModal'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
+import { SeoHead } from '../components/SeoHead'
 import { COMMUNITY_BENEFITS, JOIN_STEPS } from '../data/joinData'
+import { buildBreadcrumbSchema } from '../data/seoSchemas'
 
 const BENEFIT_ICONS = [Newspaper, Lightbulb, CalendarCheck, Bell, Users]
 const STEP_ICONS = [MousePointerClick, MessageCircle, CheckCircle2, BookOpen]
@@ -30,6 +32,15 @@ export function CaraBergabungPage() {
 
   return (
     <div className="relative min-h-screen bg-cream overflow-hidden">
+      <SeoHead
+        title="Cara Bergabung Komunitas — REVIVE #3 | Shafiyah Preneur"
+        description="Panduan resmi bergabung ke WhatsApp Channel komunitas REVIVE #3 — Scale with Soul untuk mendapatkan edukasi bisnis, update narasumber, dan info pembukaan pendaftaran."
+        path="/cara-bergabung"
+        structuredData={buildBreadcrumbSchema([
+          { name: 'Beranda', path: '/' },
+          { name: 'Cara Bergabung', path: '/cara-bergabung' },
+        ])}
+      />
       <BloomingCornerFloral position="top-left" tone="navy" className="mt-16" />
       <BloomingCornerFloral position="top-right" tone="gold" className="mt-16" />
       <BloomingCornerFloral position="bottom-left" tone="gold" />

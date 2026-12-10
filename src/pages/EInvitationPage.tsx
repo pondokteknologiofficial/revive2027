@@ -198,8 +198,32 @@ export function EInvitationPage() {
     }
   }, [rsvpStorageKey])
 
+  useEffect(() => {
+    if (!invitation.rsvpEndpoint) return
+    const origins = ['https://script.google.com', 'https://script.googleusercontent.com']
+    const links: HTMLLinkElement[] = []
+    origins.forEach((origin) => {
+      if (!document.head.querySelector(`link[rel="preconnect"][href="${origin}"]`)) {
+        const link = document.createElement('link')
+        link.rel = 'preconnect'
+        link.href = origin
+        link.crossOrigin = 'anonymous'
+        document.head.appendChild(link)
+        links.push(link)
+      }
+    })
+    return () => {
+      links.forEach((l) => l.remove())
+    }
+  }, [invitation.rsvpEndpoint])
+
   const handleRsvpSubmit = async () => {
     if (!rsvpStatus || rsvpSubmitting) return
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      setRsvpError('Koneksi internet terputus. Periksa jaringan Anda lalu coba lagi.')
+      return
+    }
+
     setRsvpSubmitting(true)
     setRsvpError('')
 
@@ -216,12 +240,28 @@ export function EInvitationPage() {
     const endpoint = invitation.rsvpEndpoint?.trim()
     try {
       if (endpoint) {
-        await fetch(endpoint, {
+        const bodyText = JSON.stringify(payload)
+        const sendPromise = fetch(endpoint, {
           method: 'POST',
           mode: 'no-cors',
+          keepalive: true,
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
+          body: bodyText,
         })
+
+        // Prevent unhandled rejection if background request fails after UI resolves early
+        sendPromise.catch(() => {
+          if (typeof navigator !== 'undefined' && typeof navigator.sendBeacon === 'function') {
+            navigator.sendBeacon(endpoint, bodyText)
+          }
+        })
+
+        // Cap UI wait at 350ms so Google Apps Script cold starts never block guest confirmation;
+        // keepalive: true ensures the browser completes writing to Google Sheets in the background.
+        await Promise.race([
+          sendPromise,
+          new Promise<void>((resolve) => window.setTimeout(resolve, 350)),
+        ])
       }
 
       const savedState = {

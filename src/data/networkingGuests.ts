@@ -274,6 +274,48 @@ export const NETWORKING_GUESTS: NetworkingGuest[] = [
     org: 'Kuliner',
     whatsapp: '08976239312',
   },
+  {
+    id: 'ng-f-23',
+    gender: 'female',
+    name: 'Ibu Wikan',
+    org: 'Transportasi : Kak Jemput',
+    whatsapp: '08112633035',
+  },
+  {
+    id: 'ng-f-24',
+    gender: 'female',
+    name: 'Ibu Diana',
+    org: 'Kayi Glamping',
+    whatsapp: '',
+  },
+  {
+    id: 'ng-f-25',
+    gender: 'female',
+    name: 'Ibu Zulfina',
+    org: 'Camilan Danesh',
+    whatsapp: '',
+  },
+  {
+    id: 'ng-f-26',
+    gender: 'female',
+    name: 'Ibu Annisa',
+    org: 'Camilan Danesh',
+    whatsapp: '',
+  },
+  {
+    id: 'ng-f-27',
+    gender: 'female',
+    name: 'Ibu Sari',
+    org: 'Yukitako',
+    whatsapp: '',
+  },
+  {
+    id: 'ng-f-28',
+    gender: 'female',
+    name: 'Ibu Yuniati Anida',
+    org: 'Bisnis Kecombrang',
+    whatsapp: '',
+  },
 ]
 
 /**

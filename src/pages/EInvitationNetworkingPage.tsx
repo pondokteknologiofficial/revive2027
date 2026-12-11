@@ -35,9 +35,11 @@ function getInitials(name: string): string {
 function GuestDirectoryCard({
   guest,
   isHighlighted,
+  onCompleteProfile,
 }: {
   guest: NetworkingGuest
   isHighlighted: boolean
+  onCompleteProfile: (guest: NetworkingGuest) => void
 }) {
   const waHref = buildNetworkingWhatsappHref(guest)
   return (
@@ -74,9 +76,17 @@ function GuestDirectoryCard({
           Chat WhatsApp untuk Berelasi
         </a>
       ) : (
-        <div className="w-full rounded-xl bg-emerald-deep/5 text-emerald-deep/45 font-body text-xs text-center py-2.5">
-          Nomor WhatsApp belum tersedia
-        </div>
+        <button
+          type="button"
+          onClick={() => onCompleteProfile(guest)}
+          className="w-full rounded-xl bg-emerald-deep/[0.06] hover:bg-gold/15 border border-dashed border-gold/45 text-emerald-deep/75 hover:text-emerald-deep font-body text-xs text-center px-3 py-2.5 leading-relaxed transition-colors cursor-pointer"
+        >
+          No. WA belum terdata · Silakan lengkapi data di tombol{' '}
+          <strong className="text-emerald-deep underline underline-offset-2">
+            &ldquo;Tambah Data Saya&rdquo;
+          </strong>{' '}
+          di atas
+        </button>
       )}
     </div>
   )
@@ -116,7 +126,7 @@ export function EInvitationNetworkingPage() {
     const seenKeys = new Set<string>()
 
     ;[...localAdded, ...NETWORKING_GUESTS].forEach((guest) => {
-      const key = `${guest.name.trim().toLowerCase()}|${guest.whatsapp.replace(/\D/g, '')}`
+      const key = `${guest.name.trim().toLowerCase()}|${guest.org.trim().toLowerCase()}`
       if (!seenKeys.has(key)) {
         seenKeys.add(key)
         merged.push(guest)
@@ -124,6 +134,15 @@ export function EInvitationNetworkingPage() {
     })
     return merged
   }, [localAdded])
+
+  const openPrefilledForm = (guest: NetworkingGuest) => {
+    setFormError('')
+    setNewGender(guest.gender)
+    setNewName(guest.name.replace(/^(bapak|bpk\.?|ibu)\s+/i, '').trim())
+    setNewOrg(guest.org)
+    setNewWa(guest.whatsapp)
+    setShowAddForm(true)
+  }
 
   const filteredGuests = useMemo(() => {
     const q = searchQuery.trim().toLowerCase()
@@ -298,6 +317,10 @@ export function EInvitationNetworkingPage() {
             type="button"
             onClick={() => {
               setFormError('')
+              setNewGender('male')
+              setNewName('')
+              setNewOrg('')
+              setNewWa('')
               setShowAddForm(true)
             }}
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-gold text-emerald-deep font-body text-xs sm:text-sm font-bold uppercase tracking-wider px-5 py-3 hover:bg-gold/90 transition-colors cursor-pointer shrink-0 shadow-sm"
@@ -362,6 +385,7 @@ export function EInvitationNetworkingPage() {
                       key={guest.id}
                       guest={guest}
                       isHighlighted={guest.id === justAddedId}
+                      onCompleteProfile={openPrefilledForm}
                     />
                   ))}
                 </div>
@@ -387,6 +411,7 @@ export function EInvitationNetworkingPage() {
                       key={guest.id}
                       guest={guest}
                       isHighlighted={guest.id === justAddedId}
+                      onCompleteProfile={openPrefilledForm}
                     />
                   ))}
                 </div>

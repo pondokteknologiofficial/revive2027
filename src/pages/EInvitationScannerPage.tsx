@@ -197,18 +197,20 @@ export function EInvitationScannerPage() {
     return () => window.removeEventListener('focus', onWindowFocus)
   }, [panelOpen, pendingScan, focusScannerInput])
 
-  // Auto-focus Organisasi if empty, otherwise auto-focus No. WA when QR form opens
+  const isPendingOpen = Boolean(pendingScan)
+
+  // Auto-focus Organisasi if empty, otherwise auto-focus No. WA only once when QR form opens
   useEffect(() => {
-    if (!pendingScan) return
+    if (!isPendingOpen) return
     const timer = window.setTimeout(() => {
-      if (!pendingScan.org.trim()) {
+      if (!pendingOrgInputRef.current?.value.trim()) {
         pendingOrgInputRef.current?.focus()
       } else {
         pendingWaInputRef.current?.focus()
       }
     }, 60)
     return () => window.clearTimeout(timer)
-  }, [pendingScan])
+  }, [isPendingOpen])
 
   const sendCheckinToSheets = useCallback(
     (entry: { code: string; name: string; org: string; wa: string; timestamp: string; source: string }) => {

@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { CommunityModalProvider } from './components/CommunityModal'
+import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { CaraBergabungPage } from './pages/CaraBergabungPage'
@@ -97,6 +98,7 @@ function AppLayout() {
         </Routes>
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </div>
   )
 }

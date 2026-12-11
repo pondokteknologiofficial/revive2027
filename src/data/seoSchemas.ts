@@ -48,13 +48,31 @@ export function buildEventSchema() {
     name: 'REVIVE #3 — Scale with Soul (Bertahan, Berbenah, Bertumbuh)',
     description:
       'Workshop Pengusaha Muslim & Muslimah: Strategi Pengusaha Muslim Menghadapi Tekanan Ekonomi dan Menguatkan Usaha melalui evaluasi kondisi usaha, prinsip muamalah, literasi keuangan syariah, dan penyusunan 30-Day Action Plan.',
-    startDate: '2027-01-30T07:00:00+07:00',
+    startDate: '2027-01-30T08:00:00+07:00',
     endDate: '2027-01-30T17:00:00+07:00',
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     inLanguage: 'id-ID',
     image: [absoluteUrl('/images/hero-bg.jpg')],
     url: SITE_CONFIG.siteUrl,
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'Tiket Reguler REVIVE #3',
+        price: '749000',
+        priceCurrency: 'IDR',
+        availability: 'https://schema.org/InStock',
+        url: SITE_CONFIG.ticketRegulerUrl,
+      },
+      {
+        '@type': 'Offer',
+        name: 'Tiket VIP REVIVE #3',
+        price: '899000',
+        priceCurrency: 'IDR',
+        availability: 'https://schema.org/InStock',
+        url: SITE_CONFIG.ticketVipUrl,
+      },
+    ],
     location: {
       '@type': 'Place',
       name: SITE_CONFIG.venue,

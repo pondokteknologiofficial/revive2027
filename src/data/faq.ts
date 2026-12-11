@@ -12,22 +12,27 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Kapan dan di mana REVIVE #3 dilaksanakan?',
     answer:
-      'REVIVE #3 insyaAllah dilaksanakan pada hari Sabtu, 30 Januari 2027, pukul 07.00–17.00 WIB, bertempat di Royal Ambarrukmo Hotel, Yogyakarta, dengan target peserta sebanyak 300 orang.',
+      'REVIVE #3 insyaAllah dilaksanakan pada hari Sabtu, 30 Januari 2027, pukul 08.00–17.00 WIB, bertempat di Hotel Royal Ambarrukmo, Yogyakarta, dengan target peserta sebanyak 300 orang.',
   },
   {
     question: 'Siapa saja narasumber dan penyelenggara REVIVE #3?',
     answer:
-      'Acara ini diselenggarakan oleh Shafiyah Preneur, by Shafiyah Shalehah, dan dipresentasikan bersama Rumaysho.com serta Bank Syariah Indonesia (BSI). Para narasumber terdiri atas Dr. K.H. Muhammad Abduh Tuasikal, S.T., M.Sc., Dr. H. Oni Sahroni, MA, Arief Adhi Sanjaya A.Md., S.E., M.H., M.P.A., M.Sc. (Direktur Compliance & Human Capital BSI), serta Coach Wulan (Rr. Sarwi Peni Wulandaru), dengan MC A.M. Iqbal Fais, SH.',
+      'Acara ini diselenggarakan oleh Shafiyah Preneur, by Shafiyah Shalehah, dan dipresentasikan bersama Rumaysho.com serta Bank Syariah Indonesia (BSI). Para narasumber terdiri atas Dr. K.H. Muhammad Abduh Tuasikal, S.T., M.Sc., Dr. H. Oni Sahroni, MA, Arief Adhi Sanjaya, A.Md., S.E., M.H., M.P.A., M.Sc. (Direktur Compliance & Human Capital BSI), serta Coach Wulan (Rr. Sarwi Peni Wulandaru), dengan MC A.M. Iqbal Fais, SH.',
   },
   {
     question: 'Siapa yang cocok mengikuti workshop REVIVE #3?',
     answer:
-      'REVIVE #3 ditujukan bagi pengusaha Muslim dan Muslimah yang sudah memiliki usaha berjalan dan ingin mengembangkan skalanya—termasuk pemilik UMKM, pedagang yang menghadapi tantangan penjualan, penyedia jasa yang ingin memperbaiki tata kelola, pelaku usaha dengan kendala arus kas, stok, dan piutang, serta pengusaha yang ingin memahami prinsip muamalah dan layanan keuangan syariah.',
+      'REVIVE #3 ditujukan bagi pengusaha Muslim dan Muslimah yang telah memiliki usaha berjalan dan ingin bertumbuh dengan prinsip muamalah yang benar—termasuk pemilik UMKM, pedagang yang menghadapi tantangan penjualan, penyedia jasa yang ingin memperbaiki tata kelola, serta pelaku usaha dengan kendala arus kas, stok, dan piutang.',
   },
   {
-    question: 'Bagaimana cara mendaftar atau mendapatkan informasi pembukaan tiket?',
+    question: 'Bagaimana cara mendaftar dan membeli tiket REVIVE #3?',
     answer:
-      'Website saat ini berada pada fase Pre-Launch (Community Building). Pengunjung diajak bergabung ke WhatsApp Channel resmi komunitas REVIVE melalui tombol "Join Our Community" untuk menerima edukasi bisnis, perkembangan acara, dan pengumuman resmi saat pendaftaran dibuka.',
+      'Penjualan tiket REVIVE #3 telah resmi dibuka! Anda dapat langsung mengamankan kursi Reguler (Rp749.000 dari harga normal Rp950.000) atau VIP (Rp899.000 dari harga normal Rp1.100.000) melalui tautan pembelian resmi di halaman utama website, atau menghubungi Admin melalui WhatsApp (0857-2522-6455).',
+  },
+  {
+    question: 'Apa saja benefit dan fasilitas yang didapat peserta?',
+    answer:
+      'Peserta mendapatkan Buku Panduan, 3 Webinar & 3 Sharing Session Praktisi, akses mentoring eksklusif selama 30 hari, Rencana Aksi Bisnis (Action Plan) 30 hari, materi pembicara & notulensi lengkap (Pre, Event, Post), sesi jejaring pengusaha, potensi kolaborasi bisnis, seminar kit & goodie bag merchandise, promo/cashback mitra bisnis, sertifikat resmi kepesertaan, serta Coffee Break & Lunch di Hotel Bintang 5.',
   },
   {
     question: 'Apakah komunitas atau asosiasi bisnis bisa bermitra dengan REVIVE #3?',

@@ -324,8 +324,11 @@ ${[...staticUrls, ...articleUrls]
 - **Lokasi:** ${SITE_CONFIG.fullVenue}
 - **Target Peserta:** ${SITE_CONFIG.targetParticipants}
 - **Status Website:** ${SITE_CONFIG.phase}
+- **Link Pembelian Tiket Reguler (Rp749.000):** ${SITE_CONFIG.ticketRegulerUrl}
+- **Link Pembelian Tiket VIP (Rp899.000):** ${SITE_CONFIG.ticketVipUrl}
 - **WhatsApp Channel Resmi Komunitas:** ${SITE_CONFIG.communityUrl}
-- **Instagram:** ${SITE_CONFIG.instagramUrl} (${SITE_CONFIG.instagramHandle})
+- **Kontak Reservasi & Admin:** ${SITE_CONFIG.contactPhoneDisplay}
+- **Instagram & Facebook:** ${SITE_CONFIG.instagramUrl} (${SITE_CONFIG.instagramHandle}) / FB: ${SITE_CONFIG.facebookHandle}
 - **Program Community Partner:** Open Call for Association & Community Partner (Connected to Grow) — Reguler Special Price Rp749.000, VIP Special Price Rp899.000 (Admin WhatsApp: +62 857-2522-6455)
 
 ## Tiga Pilar Filosofi REVIVE

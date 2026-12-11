@@ -217,3 +217,52 @@ export const TAKE_HOME_ITEMS: TakeHomeItem[] = [
   },
 ]
 
+export const EVENT_BENEFITS: string[] = [
+  'Buku Panduan, 3 Webinar & 3 Sharing Session Praktisi',
+  'Akses Mentoring Eksklusif Selama 30 Hari',
+  'Rencana Aksi Bisnis (Action Plan) 30 Hari',
+  'Materi Pembicara & Notulensi Lengkap (Pre, Event, Post)',
+  'Sesi Jejaring & Workshop Pengusaha (Networking & Scale-Up)',
+  'Potensi Kemitraan & Kolaborasi Bisnis Strategis',
+  'Seminar Kit Eksklusif & Goodie Bag Merchandise',
+  'Promo, Diskon Khusus & Cashback dari Business Partners',
+  'Sertifikat Resmi Kepesertaan (Certificate of Attendance)',
+  'Coffee Break & Lunch di Hotel Bintang 5',
+]
+
+export interface TicketTier {
+  id: 'reguler' | 'vip'
+  name: string
+  badge: string
+  normalPrice: string
+  specialPrice: string
+  purchaseUrl: string
+  note: string
+  featured?: boolean
+}
+
+export const TICKET_TIERS: TicketTier[] = [
+  {
+    id: 'reguler',
+    name: 'REGULER',
+    badge: 'Special Offer',
+    normalPrice: 'Rp950.000',
+    specialPrice: 'Rp749.000',
+    purchaseUrl:
+      'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=fb34bdfb-1036-4618-967c-e6828959b2f7',
+    note: 'Akses penuh seminar & workshop 1 hari di Hotel Royal Ambarrukmo Yogyakarta beserta seluruh 10 benefit dan fasilitas peserta.',
+  },
+  {
+    id: 'vip',
+    name: 'VIP',
+    badge: 'Exclusive Value',
+    normalPrice: 'Rp1.100.000',
+    specialPrice: 'Rp899.000',
+    purchaseUrl:
+      'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=4748baad-719f-48d0-9e97-6a181ecce67e',
+    note: 'Pengalaman VIP REVIVE #3 dengan keseluruhan rangkaian pembelajaran, fasilitas hotel bintang 5, dan pendampingan eksklusif 30 hari.',
+    featured: true,
+  },
+]
+
+

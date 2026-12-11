@@ -8,10 +8,12 @@ import {
   ChevronDown,
   Clock,
   Compass,
+  Crown,
   HelpCircle,
   Landmark,
   MapPin,
   Sparkles,
+  Ticket,
   Users,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -27,11 +29,13 @@ import { SpeakerProfileCard } from '../components/SpeakerProfileCard'
 import { ARTICLES } from '../data/articles'
 import { FAQ_ITEMS } from '../data/faq'
 import {
+  EVENT_BENEFITS,
   EVENT_MC,
   LEARNING_SESSIONS,
   PHILOSOPHY_PILLARS,
   SPEAKERS,
   TAKE_HOME_ITEMS,
+  TICKET_TIERS,
   WHO_SHOULD_JOIN,
 } from '../data/homeData'
 import {
@@ -141,20 +145,29 @@ export function HomePage() {
             </div>
 
             {/* Primary CTA */}
-            <div className="flex flex-wrap items-center justify-center gap-4 mb-10">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4 mb-10">
+              <a
+                href={SITE_CONFIG.ticketSalesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 font-body font-semibold text-sm uppercase tracking-wider px-8 py-4 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-xl"
+              >
+                <Ticket className="w-4 h-4" />
+                Beli Tiket Sekarang
+              </a>
               <button
                 type="button"
                 onClick={handleJoinCommunity}
-                className="inline-flex items-center gap-2.5 font-body font-semibold text-sm uppercase tracking-wider px-8 py-4 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-xl cursor-pointer"
+                className="inline-flex items-center gap-2.5 font-body font-semibold text-sm uppercase tracking-wider px-7 py-4 rounded-lg border border-cream/35 bg-emerald-deep/55 backdrop-blur-sm text-cream hover:bg-cream/10 transition-colors cursor-pointer"
               >
-                <Users className="w-4 h-4" />
+                <Users className="w-4 h-4 text-gold" />
                 Join Our Community
               </button>
               <a
-                href="#tentang"
-                className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-7 py-4 rounded-lg border border-cream/30 text-cream hover:bg-cream/10 transition-colors"
+                href="#tiket"
+                className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-6 py-4 rounded-lg border border-gold/40 text-gold hover:bg-gold/10 transition-colors"
               >
-                Pelajari Konsep
+                Lihat Benefit &amp; Harga
                 <ArrowRight className="w-4 h-4" />
               </a>
             </div>
@@ -234,21 +247,24 @@ export function HomePage() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3.5">
+                <a
+                  href={SITE_CONFIG.ticketSalesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-7 py-3.5 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-sm"
+                >
+                  <Ticket className="w-4 h-4" />
+                  Beli Tiket Sekarang
+                </a>
                 <button
                   type="button"
                   onClick={handleJoinCommunity}
-                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg text-primary-foreground transition-colors bg-[#153661] hover:bg-[#0e2747] animate-wiggle cursor-pointer"
+                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg text-primary-foreground transition-colors bg-[#153661] hover:bg-[#0e2747] cursor-pointer"
                 >
                   <Users className="w-4 h-4" />
                   Join Our Community
                 </button>
-                <Link
-                  to="/cara-bergabung"
-                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg border border-emerald-deep/20 text-emerald-deep hover:bg-emerald-deep/5 transition-colors"
-                >
-                  Cara Bergabung
-                </Link>
               </div>
             </motion.div>
 
@@ -329,6 +345,19 @@ export function HomePage() {
                   referrerPolicy="no-referrer-when-downgrade"
                   title="Royal Ambarrukmo Hotel Yogyakarta"
                 />
+              </div>
+
+              <div className="mt-5">
+                <a
+                  href={SITE_CONFIG.ticketSalesUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-6 py-3.5 rounded-xl bg-[#153661] text-white hover:bg-[#0e2747] transition-colors shadow-sm"
+                >
+                  <Ticket className="w-4 h-4 text-gold" />
+                  Amankan Kursi Anda Sekarang
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             </motion.div>
           </div>
@@ -647,6 +676,195 @@ export function HomePage() {
                 <p className="font-body text-xs md:text-sm text-cream/75 leading-relaxed">
                   {item.description}
                 </p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7B — BENEFIT, FASILITAS & INVESTASI TIKET */}
+      <section id="tiket" className="relative py-20 md:py-24 bg-[#ebe7e0] overflow-hidden">
+        <img
+          src="/images/hero-bg.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
+        />
+        <BloomingCornerFloral position="top-left" tone="navy" />
+        <BloomingCornerFloral position="bottom-right" tone="gold" />
+        <div className="relative z-10 container mx-auto px-6 max-w-6xl">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-3xl mx-auto mb-12"
+          >
+            <div className="inline-flex items-center gap-2 bg-emerald-deep/10 text-emerald-deep px-4 py-1.5 rounded-full mb-4">
+              <Ticket className="w-3.5 h-3.5 text-gold" />
+              <span className="font-body text-xs uppercase tracking-[0.2em] font-semibold">
+                Pendaftaran Resmi Dibuka · Special Offer
+              </span>
+            </div>
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-emerald-deep mb-4 leading-tight">
+              Investasi Kepesertaan &amp; Fasilitas Lengkap
+            </h2>
+            <p className="font-body text-sm md:text-base text-emerald-deep/75 leading-relaxed">
+              Satu hari penuh pembelajaran strategis di hotel bintang 5 beserta pendampingan 30 hari—untuk
+              menguatkan fondasi usaha sekaligus menumbuhkan bisnis sesuai prinsip muamalah.
+            </p>
+          </motion.div>
+
+          {/* 10 Benefit & Fasilitas Peserta — Deep Navy Jewel Frame */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55 }}
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071529] via-[#0c2240] to-[#051121] text-cream p-6 sm:p-8 md:p-12 border border-gold/45 shadow-[0_24px_65px_rgba(10,27,51,0.22)] mb-10"
+          >
+            <img
+              src="/images/hero-bg.jpg"
+              alt=""
+              className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15"
+            />
+            <div className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/20" />
+            <BloomingCornerFloral position="top-left" tone="gold" />
+            <BloomingCornerFloral position="bottom-right" tone="gold" />
+
+            <div className="relative z-10">
+              <div className="text-center mb-8">
+                <p className="font-body text-xs uppercase tracking-[0.26em] text-gold font-semibold mb-2">
+                  Greater Value for Participants
+                </p>
+                <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-cream mb-3">
+                  Benefit &amp; Fasilitas Peserta
+                </h3>
+                <div className="flex items-center justify-center gap-3 text-gold/75">
+                  <span className="h-px w-12 bg-gold/40" />
+                  <span className="text-xs">✦</span>
+                  <span className="h-px w-12 bg-gold/40" />
+                </div>
+              </div>
+
+              <div className="grid sm:grid-cols-2 gap-3.5 md:gap-4">
+                {EVENT_BENEFITS.map((benefit, idx) => (
+                  <div
+                    key={benefit}
+                    className="flex items-start gap-3.5 rounded-xl bg-cream/[0.06] backdrop-blur-sm border border-gold/25 px-4 py-3.5 hover:border-gold/55 transition-colors"
+                  >
+                    <div className="w-7 h-7 rounded-lg bg-gold/15 border border-gold/45 text-gold font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      {String(idx + 1).padStart(2, '0')}
+                    </div>
+                    <span className="font-body text-sm md:text-[15px] text-cream/92 font-medium leading-snug">
+                      {benefit}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* 2 Luxury Ticket Passes: REGULER & VIP */}
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
+            {TICKET_TIERS.map((tier, idx) => (
+              <motion.div
+                key={tier.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+                className={`relative overflow-hidden rounded-3xl p-7 md:p-9 flex flex-col justify-between transition-transform duration-300 hover:-translate-y-1 ${
+                  tier.featured
+                    ? 'bg-gradient-to-br from-[#061427] via-[#0e2747] to-[#051121] text-cream border-2 border-gold/75 shadow-[0_24px_60px_rgba(10,27,51,0.28)]'
+                    : 'bg-gradient-to-b from-white via-[#fcfaf6] to-[#f4efe4] text-emerald-deep border border-emerald-deep/20 shadow-[0_18px_45px_rgba(10,27,51,0.08)]'
+                }`}
+              >
+                {tier.featured && (
+                  <>
+                    <div
+                      className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full"
+                      style={{
+                        background:
+                          'radial-gradient(circle, rgba(221,176,66,0.22) 0%, rgba(221,176,66,0) 70%)',
+                      }}
+                    />
+                    <div className="pointer-events-none absolute inset-2.5 rounded-2xl border border-gold/20" />
+                  </>
+                )}
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-2 mb-5">
+                    <div className="inline-flex items-center gap-2">
+                      {tier.featured && <Crown className="w-5 h-5 text-gold" />}
+                      <span
+                        className={`font-display text-2xl md:text-3xl font-bold tracking-wide ${
+                          tier.featured ? 'text-gold' : 'text-emerald-deep'
+                        }`}
+                      >
+                        {tier.name}
+                      </span>
+                    </div>
+                    <span
+                      className={`px-3.5 py-1 rounded-full font-body text-[11px] font-semibold uppercase tracking-wider ${
+                        tier.featured
+                          ? 'bg-gold text-emerald-deep shadow-sm'
+                          : 'bg-emerald-deep/10 text-emerald-deep border border-emerald-deep/15'
+                      }`}
+                    >
+                      {tier.badge}
+                    </span>
+                  </div>
+
+                  {/* Subtle architectural ticket divider */}
+                  <div
+                    className={`border-t border-dashed mb-5 ${
+                      tier.featured ? 'border-gold/30' : 'border-emerald-deep/15'
+                    }`}
+                  />
+
+                  <p
+                    className={`font-body text-sm line-through mb-1 ${
+                      tier.featured ? 'text-cream/50' : 'text-emerald-deep/45'
+                    }`}
+                  >
+                    Harga Normal {tier.normalPrice}
+                  </p>
+                  <div className="flex items-baseline gap-2 mb-4">
+                    <span
+                      className={`font-display text-4xl md:text-5xl font-bold tracking-tight ${
+                        tier.featured ? 'text-cream' : 'text-emerald-deep'
+                      }`}
+                    >
+                      {tier.specialPrice}
+                    </span>
+                    <span className="font-body text-xs font-semibold uppercase tracking-wider text-gold">
+                      / Peserta
+                    </span>
+                  </div>
+
+                  <p
+                    className={`font-body text-sm leading-relaxed mb-8 ${
+                      tier.featured ? 'text-cream/80' : 'text-emerald-deep/75'
+                    }`}
+                  >
+                    {tier.note}
+                  </p>
+                </div>
+
+                <a
+                  href={tier.purchaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`relative z-10 w-full inline-flex items-center justify-center gap-2 font-body font-bold text-sm uppercase tracking-wider px-6 py-4 rounded-xl transition-all shadow-md ${
+                    tier.featured
+                      ? 'bg-gradient-to-r from-[#ddb042] via-[#ebd074] to-[#d4a437] text-[#071529] hover:brightness-105'
+                      : 'bg-[#153661] text-white hover:bg-[#0e2747]'
+                  }`}
+                >
+                  <Ticket className="w-4 h-4" />
+                  Beli Tiket {tier.name}
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </motion.div>
             ))}
           </div>
@@ -1027,14 +1245,25 @@ export function HomePage() {
               BERTAHAN • BERBENAH • BERTUMBUH
             </p>
 
-            <button
-              type="button"
-              onClick={handleJoinCommunity}
-              className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors cursor-pointer"
-            >
-              <Users className="w-5 h-5" />
-              Join Our Community
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href={SITE_CONFIG.ticketSalesUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors"
+              >
+                <Ticket className="w-5 h-5" />
+                Beli Tiket Sekarang
+              </a>
+              <button
+                type="button"
+                onClick={handleJoinCommunity}
+                className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-7 py-3.5 rounded-lg border border-cream/35 text-cream hover:bg-cream/10 transition-colors cursor-pointer"
+              >
+                <Users className="w-5 h-5 text-gold" />
+                Join Our Community
+              </button>
+            </div>
 
             <p className="font-body text-xs text-cream/55 mt-5">
               REVIVE #3 — Scale with Soul

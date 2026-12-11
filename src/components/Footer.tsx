@@ -1,4 +1,4 @@
-import { Calendar, Mail, MapPin, Users } from 'lucide-react'
+import { Calendar, Mail, MapPin, Phone, Ticket, Users } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SITE_CONFIG } from '../data/siteConfig'
 import { BloomingCornerFloral } from './BloomingBotanicals'
@@ -116,26 +116,44 @@ export function Footer() {
                 </div>
               </div>
 
-              {/* Column 3: Join Our Community & Contact */}
+              {/* Column 3: Registration, Community & Contact */}
               <div className="md:text-right">
                 <p className="font-sans text-sm font-semibold text-cream mb-3 uppercase tracking-wider">
-                  Join Our Community
+                  Pendaftaran &amp; Komunitas
                 </p>
                 <p className="font-sans text-cream/70 text-sm leading-relaxed mb-5 md:ml-auto max-w-xs">
-                  Terhubung dan dapatkan informasi terbaru mengenai REVIVE #3.
+                  Amankan kursi REVIVE #3 sekarang atau terhubung bersama komunitas pengusaha Muslim.
                 </p>
-                <div className="mb-6">
+                <div className="flex flex-wrap md:justify-end gap-2.5 mb-6">
+                  <a
+                    href={SITE_CONFIG.ticketSalesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-body font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors"
+                  >
+                    <Ticket className="w-4 h-4" />
+                    Beli Tiket
+                  </a>
                   <button
                     type="button"
                     onClick={handleJoinCommunity}
-                    className="inline-flex items-center gap-2 font-body font-semibold text-xs uppercase tracking-wider px-6 py-3 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 font-body font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-lg border border-cream/30 text-cream hover:bg-cream/10 transition-colors cursor-pointer"
                   >
-                    <Users className="w-4 h-4" />
-                    Join Our Community
+                    <Users className="w-4 h-4 text-gold" />
+                    Community
                   </button>
                 </div>
 
-                <div className="font-sans text-cream/60 text-xs space-y-2">
+                <div className="font-sans text-cream/65 text-xs space-y-2">
+                  <a
+                    href={SITE_CONFIG.contactWhatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 md:justify-end hover:text-cream transition-colors"
+                  >
+                    <Phone className="w-3.5 h-3.5 shrink-0 text-gold" />
+                    <span>{SITE_CONFIG.contactPhoneDisplay}</span>
+                  </a>
                   <a
                     href={`mailto:${SITE_CONFIG.contactEmail}`}
                     className="flex items-center gap-2 md:justify-end hover:text-cream transition-colors"
@@ -162,7 +180,7 @@ export function Footer() {
                       <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                       <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                     </svg>
-                    <span>{SITE_CONFIG.instagramHandle}</span>
+                    <span>IG: {SITE_CONFIG.instagramHandle} · FB: {SITE_CONFIG.facebookHandle}</span>
                   </a>
                 </div>
               </div>

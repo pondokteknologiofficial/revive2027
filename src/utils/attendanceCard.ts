@@ -12,6 +12,7 @@ export interface ParsedScanGuest {
   code: string
   name: string
   org: string
+  wa?: string
   raw: string
 }
 
@@ -43,8 +44,9 @@ export function parseScannedQrInput(rawInput: string): ParsedScanGuest | null {
     const code = (parts[1] || 'TAMU').trim()
     const name = (parts[2] || '').trim()
     const org = (parts[3] || '').trim()
+    const wa = (parts[4] || '').trim()
     if (name) {
-      return { code, name, org, raw: trimmed }
+      return { code, name, org, wa, raw: trimmed }
     }
   }
 

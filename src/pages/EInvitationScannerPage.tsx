@@ -1,13 +1,16 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   AlertCircle,
+  Building2,
   CheckCircle2,
   ClipboardList,
   Download,
   Keyboard,
+  Phone,
   QrCode,
   RotateCcw,
   Settings2,
+  User,
   UserPlus,
   Volume2,
   VolumeX,
@@ -23,9 +26,17 @@ interface CheckinLogEntry {
   code: string
   name: string
   org: string
+  wa: string
   timeDisplay: string
   timestamp: string
   synced: 'sent' | 'offline'
+}
+
+interface PendingScanGuest {
+  code: string
+  name: string
+  org: string
+  wa: string
 }
 
 interface ActiveScanResult {
@@ -33,6 +44,7 @@ interface ActiveScanResult {
   code: string
   name: string
   org: string
+  wa?: string
   timeDisplay: string
   originalTime?: string
 }
@@ -41,7 +53,7 @@ const LOGS_STORAGE_KEY = 'revive-scanner-logs-v1'
 const ENDPOINT_STORAGE_KEY = 'revive-scanner-endpoint-v1'
 const DUPLICATE_GUARD_KEY = 'revive-scanner-dedup-v1'
 
-function playChime(type: 'success' | 'duplicate') {
+function playChime(type: 'success' | 'duplicate' | 'prompt') {
   try {
     const AudioCtx =
       window.AudioContext ||
@@ -49,7 +61,12 @@ function playChime(type: 'success' | 'duplicate') {
     if (!AudioCtx) return
     const ctx = new AudioCtx()
     const now = ctx.currentTime
-    const notes = type === 'success' ? [523.25, 659.25, 783.99] : [440, 440]
+    const notes =
+      type === 'success'
+        ? [523.25, 659.25, 783.99]
+        : type === 'prompt'
+          ? [587.33, 783.99]
+          : [440, 440]
 
     notes.forEach((freq, idx) => {
       const osc = ctx.createOscillator()
@@ -76,6 +93,8 @@ function playChime(type: 'success' | 'duplicate') {
 export function EInvitationScannerPage() {
   const [now, setNow] = useState(() => new Date())
   const [scanBuffer, setScanBuffer] = useState('')
+  const [pendingScan, setPendingScan] = useState<PendingScanGuest | null>(null)
+  const [pendingError, setPendingError] = useState('')
   const [scanResult, setScanResult] = useState<ActiveScanResult | null>(null)
   const [soundEnabled, setSoundEnabled] = useState(true)
   const [preventDuplicate, setPreventDuplicate] = useState(() => {
@@ -105,9 +124,13 @@ export function EInvitationScannerPage() {
   const [panelOpen, setPanelOpen] = useState(false)
   const [manualName, setManualName] = useState('')
   const [manualOrg, setManualOrg] = useState('')
+  const [manualWa, setManualWa] = useState('')
+  const [manualError, setManualError] = useState('')
   const [inputFocused, setInputFocused] = useState(true)
 
   const scanInputRef = useRef<HTMLInputElement | null>(null)
+  const pendingOrgInputRef = useRef<HTMLInputElement | null>(null)
+  const pendingWaInputRef = useRef<HTMLInputElement | null>(null)
   const resetTimerRef = useRef<number | null>(null)
 
   // Live digital clock
@@ -154,36 +177,51 @@ export function EInvitationScannerPage() {
   }, [preventDuplicate])
 
   const focusScannerInput = useCallback(() => {
-    if (panelOpen) return
+    if (panelOpen || pendingScan) return
     window.setTimeout(() => {
       scanInputRef.current?.focus({ preventScroll: true })
     }, 15)
-  }, [panelOpen])
+  }, [panelOpen, pendingScan])
 
   useEffect(() => {
-    if (!panelOpen) {
+    if (!panelOpen && !pendingScan) {
       focusScannerInput()
     }
-  }, [panelOpen, focusScannerInput])
+  }, [panelOpen, pendingScan, focusScannerInput])
 
   useEffect(() => {
     const onWindowFocus = () => {
-      if (!panelOpen) focusScannerInput()
+      if (!panelOpen && !pendingScan) focusScannerInput()
     }
     window.addEventListener('focus', onWindowFocus)
     return () => window.removeEventListener('focus', onWindowFocus)
-  }, [panelOpen, focusScannerInput])
+  }, [panelOpen, pendingScan, focusScannerInput])
+
+  // Auto-focus Organisasi if empty, otherwise auto-focus No. WA when QR form opens
+  useEffect(() => {
+    if (!pendingScan) return
+    const timer = window.setTimeout(() => {
+      if (!pendingScan.org.trim()) {
+        pendingOrgInputRef.current?.focus()
+      } else {
+        pendingWaInputRef.current?.focus()
+      }
+    }, 60)
+    return () => window.clearTimeout(timer)
+  }, [pendingScan])
 
   const sendCheckinToSheets = useCallback(
-    (entry: { code: string; name: string; org: string; timestamp: string }) => {
+    (entry: { code: string; name: string; org: string; wa: string; timestamp: string; source: string }) => {
       const target = endpoint.trim()
       if (!target) return false
+      const cleanWa = entry.wa.trim() || '-'
       const payload = JSON.stringify({
         timestamp: entry.timestamp,
         guestName: entry.name,
         guestOrg: entry.org || '-',
+        guestWhatsapp: cleanWa,
         status: 'Hadir (Scan QR Lokasi)',
-        note: `Check-In Meja Among Tamu (${entry.code})`,
+        note: `WA: ${cleanWa} · ${entry.source} (${entry.code})`,
         eventTitle: `${DEFAULT_INVITATION.eyebrow} — ${DEFAULT_INVITATION.title}`,
         eventDate: DEFAULT_INVITATION.dateDisplay,
       })
@@ -215,7 +253,7 @@ export function EInvitationScannerPage() {
     }
     resetTimerRef.current = window.setTimeout(() => {
       setScanResult(null)
-    }, 4500)
+    }, 4000)
   }, [])
 
   useEffect(() => {
@@ -224,11 +262,8 @@ export function EInvitationScannerPage() {
     }
   }, [])
 
-  const processCheckin = useCallback(
-    (rawValue: string, bypassDuplicate = false) => {
-      const parsed = parseScannedQrInput(rawValue)
-      if (!parsed) return
-
+  const finalizeCheckin = useCallback(
+    (guest: { code: string; name: string; org: string; wa: string; source: string }) => {
       const currentTime = new Date()
       const timeDisplay = currentTime.toLocaleTimeString('id-ID', {
         hour: '2-digit',
@@ -237,6 +272,55 @@ export function EInvitationScannerPage() {
         timeZone: 'Asia/Jakarta',
       })
       const timestamp = currentTime.toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' })
+
+      const sent = sendCheckinToSheets({
+        code: guest.code,
+        name: guest.name,
+        org: guest.org,
+        wa: guest.wa,
+        timestamp,
+        source: guest.source,
+      })
+
+      if (soundEnabled) playChime('success')
+
+      const newLog: CheckinLogEntry = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        code: guest.code,
+        name: guest.name,
+        org: guest.org,
+        wa: guest.wa,
+        timeDisplay,
+        timestamp,
+        synced: sent ? 'sent' : 'offline',
+      }
+      setLogs((prev) => [newLog, ...prev])
+      setPendingScan(null)
+      setPendingError('')
+      setScanResult({
+        kind: 'checked-in',
+        code: guest.code,
+        name: guest.name,
+        org: guest.org,
+        wa: guest.wa,
+        timeDisplay,
+      })
+      scheduleResetToIdle()
+      window.setTimeout(() => {
+        scanInputRef.current?.focus({ preventScroll: true })
+      }, 40)
+    },
+    [soundEnabled, sendCheckinToSheets, scheduleResetToIdle],
+  )
+
+  const handleBarcodeScanned = useCallback(
+    (rawValue: string, bypassDuplicate = false) => {
+      const parsed = parseScannedQrInput(rawValue)
+      if (!parsed) return
+
+      if (resetTimerRef.current) {
+        window.clearTimeout(resetTimerRef.current)
+      }
 
       const existing = logs.find(
         (item) =>
@@ -248,12 +332,19 @@ export function EInvitationScannerPage() {
 
       if (preventDuplicate && existing && !bypassDuplicate) {
         if (soundEnabled) playChime('duplicate')
+        setPendingScan(null)
         setScanResult({
           kind: 'duplicate',
           code: existing.code,
           name: existing.name,
           org: existing.org,
-          timeDisplay,
+          wa: existing.wa,
+          timeDisplay: new Date().toLocaleTimeString('id-ID', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            timeZone: 'Asia/Jakarta',
+          }),
           originalTime: existing.timeDisplay,
         })
         scheduleResetToIdle()
@@ -261,43 +352,17 @@ export function EInvitationScannerPage() {
         return
       }
 
-      const sent = sendCheckinToSheets({
+      if (soundEnabled) playChime('prompt')
+      setScanResult(null)
+      setPendingError('')
+      setPendingScan({
         code: parsed.code,
         name: parsed.name,
         org: parsed.org,
-        timestamp,
+        wa: parsed.wa || '',
       })
-
-      if (soundEnabled) playChime('success')
-
-      const newLog: CheckinLogEntry = {
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        code: parsed.code,
-        name: parsed.name,
-        org: parsed.org,
-        timeDisplay,
-        timestamp,
-        synced: sent ? 'sent' : 'offline',
-      }
-      setLogs((prev) => [newLog, ...prev])
-      setScanResult({
-        kind: 'checked-in',
-        code: parsed.code,
-        name: parsed.name,
-        org: parsed.org,
-        timeDisplay,
-      })
-      scheduleResetToIdle()
-      focusScannerInput()
     },
-    [
-      logs,
-      preventDuplicate,
-      soundEnabled,
-      sendCheckinToSheets,
-      scheduleResetToIdle,
-      focusScannerInput,
-    ],
+    [logs, preventDuplicate, soundEnabled, scheduleResetToIdle, focusScannerInput],
   )
 
   const handleScanSubmit = (e: FormEvent) => {
@@ -305,26 +370,60 @@ export function EInvitationScannerPage() {
     if (!scanBuffer.trim()) return
     const val = scanBuffer
     setScanBuffer('')
-    processCheckin(val)
+    handleBarcodeScanned(val)
+  }
+
+  const handlePendingConfirm = (e: FormEvent) => {
+    e.preventDefault()
+    if (!pendingScan) return
+    const cleanName = pendingScan.name.trim()
+    const cleanOrg = pendingScan.org.trim()
+    const cleanWa = pendingScan.wa.trim()
+    if (!cleanName || !cleanOrg || !cleanWa) {
+      setPendingError('Mohon lengkapi Nama, Organisasi / Bisnis, dan No. WhatsApp terlebih dahulu.')
+      return
+    }
+    finalizeCheckin({
+      code: pendingScan.code,
+      name: cleanName,
+      org: cleanOrg,
+      wa: cleanWa,
+      source: 'Scan QR Meja Among Tamu',
+    })
   }
 
   const handleManualSubmit = (e: FormEvent) => {
     e.preventDefault()
-    if (!manualName.trim()) return
-    const payload = manualOrg.trim()
-      ? `RV|MANUAL|${manualName.trim()}|${manualOrg.trim()}`
-      : `RV|MANUAL|${manualName.trim()}`
-    processCheckin(payload, true)
+    const cleanName = manualName.trim()
+    const cleanOrg = manualOrg.trim()
+    const cleanWa = manualWa.trim()
+    if (!cleanName || !cleanOrg || !cleanWa) {
+      setManualError('Nama, Organisasi/Bisnis, dan No. WhatsApp wajib diisi.')
+      return
+    }
+    setManualError('')
+    finalizeCheckin({
+      code: 'MANUAL',
+      name: cleanName,
+      org: cleanOrg,
+      wa: cleanWa,
+      source: 'Check-In Manual Lokasi',
+    })
     setManualName('')
     setManualOrg('')
+    setManualWa('')
     setPanelOpen(false)
   }
 
   const downloadLogsCsv = () => {
     const esc = (v: string) => `"${v.replace(/"/g, '""')}"`
-    const header = ['Waktu Scan', 'Kode', 'Nama Tamu', 'Organisasi/Divisi', 'Status'].map(esc).join(',')
+    const header = ['Waktu Scan', 'Kode', 'Nama Tamu', 'Organisasi/Bisnis', 'No. WhatsApp', 'Status']
+      .map(esc)
+      .join(',')
     const rows = logs.map((l) =>
-      [l.timestamp, l.code, l.name, l.org || '-', 'Hadir (Scan QR Lokasi)'].map(esc).join(','),
+      [l.timestamp, l.code, l.name, l.org || '-', l.wa || '-', 'Hadir (Scan QR Lokasi)']
+        .map(esc)
+        .join(','),
     )
     const csv = `\uFEFF${[header, ...rows].join('\r\n')}`
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
@@ -406,7 +505,11 @@ export function EInvitationScannerPage() {
               }`}
             />
             <span className="font-body text-xs font-semibold text-cream/90">
-              {inputFocused ? 'Scanner USB 2D Aktif' : 'Klik Layar untuk Fokus Scanner'}
+              {pendingScan
+                ? 'Lengkapi Data Tamu untuk Konfirmasi'
+                : inputFocused
+                  ? 'Scanner USB 2D Aktif'
+                  : 'Klik Layar untuk Fokus Scanner'}
             </span>
             <span className="text-gold/50">•</span>
             <span className="font-body text-xs font-bold text-gold">
@@ -490,7 +593,115 @@ export function EInvitationScannerPage() {
         {/* Center Glass Scanner Card */}
         <div className="w-full max-w-2xl">
           <AnimatePresence mode="wait">
-            {!scanResult ? (
+            {pendingScan ? (
+              <motion.form
+                key={`pending-${pendingScan.code}-${pendingScan.name}`}
+                onSubmit={handlePendingConfirm}
+                onClick={(e) => e.stopPropagation()}
+                initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.25 }}
+                className="rounded-3xl border-2 border-gold/60 bg-[#081a33]/95 backdrop-blur-xl px-6 sm:px-10 py-8 sm:py-10 text-left shadow-[0_24px_80px_rgba(221,176,66,0.2)] select-text"
+              >
+                <div className="flex items-start justify-between gap-4 mb-5">
+                  <div>
+                    <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-1">
+                      QR Terdeteksi · Lengkapi Data Tamu
+                    </p>
+                    <h1 className="font-display text-2xl sm:text-3xl font-bold text-cream">
+                      Konfirmasi Data Kehadiran
+                    </h1>
+                  </div>
+                  {pendingScan.code && pendingScan.code !== 'TAMU' && (
+                    <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-gold text-emerald-deep shrink-0">
+                      ID: {pendingScan.code}
+                    </span>
+                  )}
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <label className="flex items-center gap-1.5 font-body text-xs font-semibold uppercase tracking-wider text-cream/80 mb-1.5">
+                      <User className="w-3.5 h-3.5 text-gold" />
+                      Nama Lengkap Tamu
+                    </label>
+                    <input
+                      type="text"
+                      value={pendingScan.name}
+                      onChange={(e) =>
+                        setPendingScan((prev) => (prev ? { ...prev, name: e.target.value } : prev))
+                      }
+                      required
+                      className="w-full rounded-xl bg-cream/[0.08] border border-gold/35 px-4 py-3 font-display text-lg font-semibold text-cream placeholder:text-cream/40 focus:outline-none focus:border-gold"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="flex items-center gap-1.5 font-body text-xs font-semibold uppercase tracking-wider text-cream/80 mb-1.5">
+                      <Building2 className="w-3.5 h-3.5 text-gold" />
+                      Organisasi / Nama Bisnis <span className="text-gold">*</span>
+                    </label>
+                    <input
+                      ref={pendingOrgInputRef}
+                      type="text"
+                      value={pendingScan.org}
+                      onChange={(e) =>
+                        setPendingScan((prev) => (prev ? { ...prev, org: e.target.value } : prev))
+                      }
+                      placeholder="Masukkan nama usaha, komunitas, atau instansi..."
+                      required
+                      className="w-full rounded-xl bg-cream/[0.08] border border-gold/35 px-4 py-3 font-body text-sm sm:text-base text-cream placeholder:text-cream/45 focus:outline-none focus:border-gold"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="flex items-center gap-1.5 font-body text-xs font-semibold uppercase tracking-wider text-cream/80 mb-1.5">
+                      <Phone className="w-3.5 h-3.5 text-gold" />
+                      No. WhatsApp <span className="text-gold">*</span>
+                    </label>
+                    <input
+                      ref={pendingWaInputRef}
+                      type="tel"
+                      value={pendingScan.wa}
+                      onChange={(e) =>
+                        setPendingScan((prev) => (prev ? { ...prev, wa: e.target.value } : prev))
+                      }
+                      placeholder="Contoh: 081234567890"
+                      required
+                      className="w-full rounded-xl bg-cream/[0.08] border border-gold/35 px-4 py-3 font-body text-sm sm:text-base text-cream placeholder:text-cream/45 focus:outline-none focus:border-gold"
+                    />
+                  </div>
+
+                  {pendingError && (
+                    <p className="font-body text-xs text-red-300 bg-red-500/15 border border-red-400/30 rounded-lg px-3.5 py-2">
+                      {pendingError}
+                    </p>
+                  )}
+
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
+                    <button
+                      type="submit"
+                      className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-gold text-emerald-deep font-body text-sm font-bold uppercase tracking-wider px-6 py-3.5 hover:bg-gold/90 transition-colors cursor-pointer shadow-lg"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      Konfirmasi &amp; Catat Kehadiran
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPendingScan(null)
+                        setPendingError('')
+                        window.setTimeout(() => scanInputRef.current?.focus(), 30)
+                      }}
+                      className="rounded-xl border border-cream/25 px-5 py-3.5 font-body text-xs font-semibold uppercase tracking-wider text-cream/80 hover:bg-cream/10 transition-colors cursor-pointer"
+                    >
+                      Batal
+                    </button>
+                  </div>
+                </div>
+              </motion.form>
+            ) : !scanResult ? (
               <motion.div
                 key="idle"
                 initial={{ opacity: 0, scale: 0.98 }}
@@ -576,6 +787,11 @@ export function EInvitationScannerPage() {
                   {scanResult.org && (
                     <p className="font-body text-sm sm:text-base font-semibold text-gold mt-1.5">
                       {scanResult.org}
+                    </p>
+                  )}
+                  {scanResult.wa && (
+                    <p className="font-body text-xs sm:text-sm text-cream/75 mt-1">
+                      WA: {scanResult.wa}
                     </p>
                   )}
                 </div>
@@ -682,16 +898,29 @@ export function EInvitationScannerPage() {
                 type="text"
                 value={manualName}
                 onChange={(e) => setManualName(e.target.value)}
-                placeholder="Nama Tamu (misal: Bpk. Ahmad)"
+                placeholder="Nama Tamu (wajib, misal: Bpk. Ahmad)"
+                required
                 className="w-full rounded-lg border border-emerald-deep/20 px-3 py-2 text-sm font-body"
               />
               <input
                 type="text"
                 value={manualOrg}
                 onChange={(e) => setManualOrg(e.target.value)}
-                placeholder="Organisasi / Divisi (opsional)"
+                placeholder="Organisasi / Nama Bisnis (wajib)"
+                required
                 className="w-full rounded-lg border border-emerald-deep/20 px-3 py-2 text-sm font-body"
               />
+              <input
+                type="tel"
+                value={manualWa}
+                onChange={(e) => setManualWa(e.target.value)}
+                placeholder="No. WhatsApp (wajib, misal: 081234567890)"
+                required
+                className="w-full rounded-lg border border-emerald-deep/20 px-3 py-2 text-sm font-body"
+              />
+              {manualError && (
+                <p className="font-body text-xs text-red-600">{manualError}</p>
+              )}
               <button
                 type="submit"
                 className="w-full rounded-lg bg-emerald-deep text-cream font-body text-xs font-semibold uppercase tracking-wider py-2.5 hover:bg-emerald-dark transition-colors cursor-pointer"
@@ -711,7 +940,7 @@ export function EInvitationScannerPage() {
                   type="button"
                   onClick={() => {
                     setPanelOpen(false)
-                    processCheckin('RV|RV001|Bpk. Ryan Firmansyah|Pondok Teknologi', true)
+                    handleBarcodeScanned('RV|RV001|Bpk. Ryan Firmansyah|', true)
                   }}
                   className="text-xs font-body font-semibold text-gold hover:underline cursor-pointer"
                 >
@@ -804,7 +1033,8 @@ export function EInvitationScannerPage() {
                           {item.name}
                         </p>
                         <p className="font-body text-[11px] text-emerald-deep/65 truncate">
-                          {item.code} {item.org ? `· ${item.org}` : ''}
+                          {item.code} {item.org ? `· ${item.org}` : ''}{' '}
+                          {item.wa ? `· ${item.wa}` : ''}
                         </p>
                       </div>
                       <span className="font-mono text-[11px] font-semibold text-emerald-700 bg-emerald-500/10 px-2 py-0.5 rounded shrink-0">

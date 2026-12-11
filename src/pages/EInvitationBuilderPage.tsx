@@ -1,27 +1,78 @@
+import JSZip from 'jszip'
 import {
   Check,
   Copy,
   Download,
   ExternalLink,
   Link2,
+  Loader2,
   MessageCircle,
   Plus,
+  QrCode,
+  ScanLine,
   Send,
   Sparkles,
   Trash2,
   Upload,
 } from 'lucide-react'
-import { useMemo, useState, type ChangeEvent } from 'react'
+import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
+import { Link } from 'react-router-dom'
 import {
   DEFAULT_INVITATION,
   encodeInvitationPayload,
   type InvitationConfig,
 } from '../data/invitations'
+import {
+  renderAttendanceCardBlob,
+  renderAttendanceCardDataUrl,
+  type AttendanceGuest,
+} from '../utils/attendanceCard'
 
 interface GuestRow {
   id: string
   name: string
   org: string
+}
+
+function AttendanceCardPreview({
+  guest,
+  invitation,
+}: {
+  guest: AttendanceGuest
+  invitation: InvitationConfig
+}) {
+  const [dataUrl, setDataUrl] = useState<string>('')
+
+  useEffect(() => {
+    let active = true
+    void renderAttendanceCardDataUrl(guest, invitation)
+      .then((url) => {
+        if (active) setDataUrl(url)
+      })
+      .catch(() => {
+        // ignore render error
+      })
+    return () => {
+      active = false
+    }
+  }, [guest, invitation])
+
+  if (!dataUrl) {
+    return (
+      <div className="aspect-[3/4] w-full rounded-xl bg-emerald-deep flex flex-col items-center justify-center text-gold/80 gap-2 border border-gold/25">
+        <Loader2 className="w-6 h-6 animate-spin" />
+        <span className="font-body text-xs">Membuat Kartu...</span>
+      </div>
+    )
+  }
+
+  return (
+    <img
+      src={dataUrl}
+      alt={`Kartu Kehadiran ${guest.name}`}
+      className="w-full aspect-[3/4] object-cover rounded-xl border border-gold/30 shadow-md"
+    />
+  )
 }
 
 function toSlug(name: string): string {
@@ -34,9 +85,12 @@ function toSlug(name: string): string {
 }
 
 export function EInvitationBuilderPage() {
+  const [builderMode, setBuilderMode] = useState<'cards' | 'links'>('cards')
   const [useCustomEvent, setUseCustomEvent] = useState(false)
   const [config, setConfig] = useState<InvitationConfig>({ ...DEFAULT_INVITATION })
   const [activitiesText, setActivitiesText] = useState(DEFAULT_INVITATION.activities.join(', '))
+  const [codePrefix, setCodePrefix] = useState('RV')
+  const [zippingProgress, setZippingProgress] = useState<string | null>(null)
 
   const [singleName, setSingleName] = useState('')
   const [singleOrg, setSingleOrg] = useState('')
@@ -89,6 +143,67 @@ export function EInvitationBuilderPage() {
     const url = buildGuestUrl(guest)
     const orgLine = guest.org.trim() ? `\n${guest.org.trim()}` : ''
     return `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nKepada Yth.\n*${guest.name.trim()}*${orgLine}\n\nDengan hormat kami mengundang Bapak/Ibu untuk hadir pada acara:\n*${config.eyebrow} — ${config.title}*\n📅 ${config.dateDisplay}\n⏰ ${config.timeDisplay}\n📍 ${config.venue}${config.venueRoom ? ` (${config.venueRoom})` : ''}\n\nSilakan buka tautan e-invitation berikut:\n${url}\n\nAtas perhatian dan kehadirannya, kami ucapkan terima kasih.`
+  }
+
+  const activeInvitation: InvitationConfig = useMemo(() => {
+    if (!useCustomEvent) return DEFAULT_INVITATION
+    const parsedActivities = activitiesText
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean)
+    return { ...config, activities: parsedActivities }
+  }, [useCustomEvent, config, activitiesText])
+
+  const attendanceGuests: AttendanceGuest[] = useMemo(() => {
+    const cleanPrefix = codePrefix.trim().toUpperCase() || 'RV'
+    return guests.map((g, idx) => ({
+      id: g.id,
+      code: `${cleanPrefix}${String(idx + 1).padStart(3, '0')}`,
+      name: g.name,
+      org: g.org,
+    }))
+  }, [guests, codePrefix])
+
+  const buildCardWhatsAppMessage = (guest: AttendanceGuest) => {
+    const orgLine = guest.org.trim() ? `\n${guest.org.trim()}` : ''
+    return `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nTerima kasih atas konfirmasi kehadirannya, Bapak/Ibu *${guest.name.trim()}*${orgLine}.\n\nTerlampir *Kartu Tanda Kehadiran (QR Code · ID: ${guest.code})* untuk acara:\n*${activeInvitation.eyebrow} — ${activeInvitation.title}*\n📅 ${activeInvitation.dateDisplay}\n⏰ ${activeInvitation.timeDisplay}\n📍 ${activeInvitation.venue}\n\nMohon tunjukkan QR Code pada kartu tersebut di *Meja Among Tamu* saat tiba di lokasi untuk scan kehadiran.\n\nJazakumullahu khairan katsiran.`
+  }
+
+  const downloadSingleCardPng = async (guest: AttendanceGuest) => {
+    const blob = await renderAttendanceCardBlob(guest, activeInvitation)
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `Kartu-Hadir-${guest.code}-${toSlug(guest.name) || 'tamu'}.png`
+    document.body.appendChild(a)
+    a.click()
+    document.body.removeChild(a)
+    URL.revokeObjectURL(url)
+  }
+
+  const downloadAllCardsZip = async () => {
+    if (!attendanceGuests.length || zippingProgress) return
+    const zip = new JSZip()
+    try {
+      for (let i = 0; i < attendanceGuests.length; i++) {
+        const guest = attendanceGuests[i]
+        setZippingProgress(`Membuat kartu ${i + 1} / ${attendanceGuests.length}...`)
+        const blob = await renderAttendanceCardBlob(guest, activeInvitation)
+        zip.file(`Kartu-Hadir-${guest.code}-${toSlug(guest.name) || 'tamu'}.png`, blob)
+      }
+      setZippingProgress('Mengompres ZIP...')
+      const zipBlob = await zip.generateAsync({ type: 'blob' })
+      const url = URL.createObjectURL(zipBlob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `kartu-kehadiran-revive-${attendanceGuests.length}-tamu.zip`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+    } finally {
+      setZippingProgress(null)
+    }
   }
 
   const handleCopy = async (id: string, text: string) => {
@@ -203,12 +318,49 @@ export function EInvitationBuilderPage() {
             </span>
           </div>
           <h1 className="font-display text-3xl sm:text-4xl font-bold text-emerald-deep mb-2">
-            E-Invitation Template &amp; Link Builder
+            E-Invitation &amp; Kartu Kehadiran Builder
           </h1>
-          <p className="font-body text-sm text-emerald-deep/70 max-w-xl mx-auto">
-            Buat link undangan personal beserta nama tamu &amp; organisasi/divisi (opsional),
-            atau ubah detail acara untuk gathering berikutnya tanpa perlu menyentuh kode.
+          <p className="font-body text-sm text-emerald-deep/70 max-w-xl mx-auto mb-6">
+            Kelola link e-invitation personal atau buat Kartu Tanda Kehadiran ber-QR Code eksklusif
+            untuk di-scan dengan scanner kasir 2D di meja among tamu.
           </p>
+
+          {/* Mode Tabs + Scanner Station Link */}
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setBuilderMode('cards')}
+              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-body text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                builderMode === 'cards'
+                  ? 'bg-emerald-deep text-cream shadow-md border border-gold/50'
+                  : 'bg-white/80 text-emerald-deep border border-emerald-deep/15 hover:bg-white'
+              }`}
+            >
+              <QrCode className="w-4 h-4 text-gold" />
+              Kartu Kehadiran (QR Pass)
+            </button>
+            <button
+              type="button"
+              onClick={() => setBuilderMode('links')}
+              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-body text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                builderMode === 'links'
+                  ? 'bg-emerald-deep text-cream shadow-md border border-gold/50'
+                  : 'bg-white/80 text-emerald-deep border border-emerald-deep/15 hover:bg-white'
+              }`}
+            >
+              <Link2 className="w-4 h-4 text-gold" />
+              Link E-Invitation
+            </button>
+            <Link
+              to="/e-invitation/scanner"
+              target="_blank"
+              className="inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-body text-xs sm:text-sm font-semibold bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-sm"
+            >
+              <ScanLine className="w-4 h-4" />
+              Buka Halaman Scanner Among Tamu
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+          </div>
         </div>
 
         {/* Step 1: Event Mode & Details */}
@@ -499,7 +651,119 @@ export function EInvitationBuilderPage() {
           </div>
         </div>
 
-        {/* Step 3: Generated Links */}
+        {/* Step 3: Generated Output (Kartu Kehadiran QR or Link E-Invitation) */}
+        {builderMode === 'cards' ? (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 className="font-display text-xl font-bold text-emerald-deep">
+                  3. Kartu Tanda Kehadiran QR ({attendanceGuests.length} Tamu)
+                </h2>
+                <p className="font-body text-xs text-emerald-deep/65">
+                  Download kartu PNG lalu kirim ke WhatsApp tamu untuk di-scan di meja among tamu.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <label className="inline-flex items-center gap-2 rounded-lg border border-emerald-deep/20 bg-white px-3 py-2 font-body text-xs font-semibold text-emerald-deep">
+                  <span>Prefix Kode:</span>
+                  <input
+                    type="text"
+                    value={codePrefix}
+                    maxLength={6}
+                    onChange={(e) => setCodePrefix(e.target.value.replace(/[^a-zA-Z0-9]/g, ''))}
+                    className="w-14 font-mono uppercase bg-emerald-deep/5 rounded px-1.5 py-0.5 text-center border border-emerald-deep/15"
+                  />
+                </label>
+                {attendanceGuests.length > 0 && (
+                  <button
+                    type="button"
+                    disabled={Boolean(zippingProgress)}
+                    onClick={downloadAllCardsZip}
+                    className="inline-flex items-center gap-2 rounded-lg bg-emerald-deep text-cream px-4 py-2.5 font-body text-xs font-semibold hover:bg-emerald-dark disabled:opacity-60 transition-colors cursor-pointer shadow-sm"
+                  >
+                    {zippingProgress ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 text-gold animate-spin" />
+                        {zippingProgress}
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-3.5 h-3.5 text-gold" />
+                        Download Semua Kartu (.ZIP)
+                      </>
+                    )}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {attendanceGuests.map((guest) => {
+                const waCardMsg = buildCardWhatsAppMessage(guest)
+                return (
+                  <div
+                    key={guest.id}
+                    className="bg-white/85 border border-emerald-deep/15 rounded-2xl p-4 shadow-sm flex flex-col"
+                  >
+                    <div className="flex items-start justify-between gap-2 mb-3">
+                      <div className="min-w-0">
+                        <span className="inline-block font-mono text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-deep/10 text-emerald-deep mb-1">
+                          {guest.code}
+                        </span>
+                        <p className="font-display text-base font-bold text-emerald-deep truncate">
+                          {guest.name}
+                        </p>
+                        {guest.org && (
+                          <p className="font-body text-xs text-gold font-semibold truncate">
+                            {guest.org}
+                          </p>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setGuests((prev) => prev.filter((g) => g.id !== guest.id))}
+                        aria-label="Hapus"
+                        className="text-emerald-deep/45 hover:text-red-600 transition-colors p-1 cursor-pointer shrink-0"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <AttendanceCardPreview guest={guest} invitation={activeInvitation} />
+
+                    <div className="mt-3.5 flex flex-col gap-2">
+                      <button
+                        type="button"
+                        onClick={() => downloadSingleCardPng(guest)}
+                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-deep text-cream font-body text-xs font-semibold px-3.5 py-2.5 hover:bg-emerald-dark transition-colors cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5 text-gold" />
+                        Download PNG Kartu
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(`wa-card-${guest.id}`, waCardMsg)}
+                        className="w-full inline-flex items-center justify-center gap-1.5 rounded-lg bg-gold text-emerald-deep font-body text-xs font-semibold px-3.5 py-2 hover:bg-gold/90 transition-colors cursor-pointer"
+                      >
+                        {copiedId === `wa-card-${guest.id}` ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" />
+                            Pesan WA Tersalin!
+                          </>
+                        ) : (
+                          <>
+                            <MessageCircle className="w-3.5 h-3.5" />
+                            Copy Pesan Pengantar WA
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+        ) : (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-xl font-bold text-emerald-deep">
@@ -629,6 +893,7 @@ export function EInvitationBuilderPage() {
             )
           })}
         </div>
+        )}
       </div>
     </div>
   )

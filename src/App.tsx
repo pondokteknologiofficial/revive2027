@@ -1,15 +1,21 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { CommunityModalProvider } from './components/CommunityModal'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
 import { CaraBergabungPage } from './pages/CaraBergabungPage'
-import { EInvitationBuilderPage } from './pages/EInvitationBuilderPage'
 import { EInvitationPage } from './pages/EInvitationPage'
 import { HomePage } from './pages/HomePage'
 import { InformasiDetailPage } from './pages/InformasiDetailPage'
 import { InformasiPage } from './pages/InformasiPage'
 import { SyaratKetentuanPage } from './pages/SyaratKetentuanPage'
+
+const EInvitationBuilderPage = lazy(() =>
+  import('./pages/EInvitationBuilderPage').then((m) => ({ default: m.EInvitationBuilderPage })),
+)
+const EInvitationScannerPage = lazy(() =>
+  import('./pages/EInvitationScannerPage').then((m) => ({ default: m.EInvitationScannerPage })),
+)
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -36,7 +42,9 @@ function DocumentMetaUpdater() {
     } else if (pathname === '/syarat-ketentuan') {
       document.title = 'Syarat & Ketentuan | Shafiyah Preneur'
     } else if (pathname === '/e-invitation/builder') {
-      document.title = 'E-Invitation Builder | Shafiyah Preneur'
+      document.title = 'E-Invitation & Kartu Kehadiran Builder | Shafiyah Preneur'
+    } else if (pathname === '/e-invitation/scanner') {
+      document.title = 'Scanner Kehadiran Among Tamu | Shafiyah Preneur'
     } else if (isInvitationRoute) {
       document.title = 'Undangan | Shafiyah Preneur'
     }
@@ -63,12 +71,15 @@ function AppLayout() {
 
   if (isStandaloneInvitation) {
     return (
-      <Routes>
-        <Route path="/e-invitation/builder" element={<EInvitationBuilderPage />} />
-        <Route path="/e-invitation" element={<EInvitationPage />} />
-        <Route path="/e-invitation/:guestSlug" element={<EInvitationPage />} />
-        <Route path="*" element={<Navigate to="/e-invitation" replace />} />
-      </Routes>
+      <Suspense fallback={<div className="min-h-screen bg-[#0a1b33]" />}>
+        <Routes>
+          <Route path="/e-invitation/builder" element={<EInvitationBuilderPage />} />
+          <Route path="/e-invitation/scanner" element={<EInvitationScannerPage />} />
+          <Route path="/e-invitation" element={<EInvitationPage />} />
+          <Route path="/e-invitation/:guestSlug" element={<EInvitationPage />} />
+          <Route path="*" element={<Navigate to="/e-invitation" replace />} />
+        </Routes>
+      </Suspense>
     )
   }
 

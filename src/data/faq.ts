@@ -30,9 +30,14 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Penjualan tiket REVIVE #3 telah resmi dibuka! Anda dapat langsung mengamankan kursi Reguler (Rp749.000 dari harga normal Rp950.000) atau VIP (Rp899.000 dari harga normal Rp1.100.000) melalui tautan pembelian resmi di halaman utama website, atau menghubungi Admin melalui WhatsApp (0857-2522-6455).',
   },
   {
+    question: 'Apa perbedaan tiket Reguler dan VIP REVIVE #3?',
+    answer:
+      'Tiket Reguler (Rp749.000, normal Rp950.000) mencakup Booklet Lengkap (Roadshow, Webinar, Sharing Session & Hari-H), Sesi Konsultasi Bisnis, Promo & Benefit dari Business Partner, serta Akses Seluruh Sesi Seminar & Workshop. Sementara Tiket VIP (Rp899.000, normal Rp1.100.000) mendapatkan seluruh benefit Reguler ditambah Tempat Duduk Prioritas Barisan Depan (Front Row), Notulensi Eksklusif Tanya Jawab & Studi Kasus Pemateri, Kuota Konsultasi Bisnis 2x Lipat, serta Extra Cashback & Fitur Eksklusif Kolaborator.',
+  },
+  {
     question: 'Apa saja benefit dan fasilitas yang didapat peserta?',
     answer:
-      'Peserta mendapatkan Buku Panduan, 3 Webinar & 3 Sharing Session Praktisi, akses mentoring eksklusif selama 30 hari, Rencana Aksi Bisnis (Action Plan) 30 hari, materi pembicara & notulensi lengkap (Pre, Event, Post), sesi jejaring pengusaha, potensi kolaborasi bisnis, seminar kit & goodie bag merchandise, promo/cashback mitra bisnis, sertifikat resmi kepesertaan, serta Coffee Break & Lunch di Hotel Bintang 5.',
+      'Peserta mendapatkan Networking Bisnis Eksklusif, Business Matchmaking, Mentoring Bisnis 30 Hari, Evaluasi Bisnis Setelah 90 Hari, Komunitas Pengusaha Muslim, E-Book Bisnis Syariat Gratis, Peluang Bisnis & Kolaborasi, Strategi Bisnis Praktis, Buku Panduan & 3 Webinar Praktisi, Seminar Kit & Goodie Bag Merchandise, Sertifikat Resmi Kepesertaan, serta Coffee Break & Lunch di Hotel Bintang 5.',
   },
   {
     question: 'Apakah komunitas atau asosiasi bisnis bisa bermitra dengan REVIVE #3?',

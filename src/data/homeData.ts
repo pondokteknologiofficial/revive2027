@@ -218,16 +218,16 @@ export const TAKE_HOME_ITEMS: TakeHomeItem[] = [
 ]
 
 export const EVENT_BENEFITS: string[] = [
-  'Buku Panduan, 3 Webinar & 3 Sharing Session Praktisi',
-  'Akses Mentoring Eksklusif Selama 30 Hari',
-  'Rencana Aksi Bisnis (Action Plan) 30 Hari',
+  'Networking Bisnis Eksklusif & Komunitas Pengusaha Muslim',
+  'Business Matchmaking, Peluang Bisnis & Kolaborasi Strategis',
+  'Strategi Bisnis Praktis & Rencana Aksi (Action Plan) 30 Hari',
+  'Akses Mentoring Bisnis Eksklusif Selama 30 Hari',
+  'Evaluasi Bisnis Setelah 90 Hari',
+  'Buku Panduan, E-Book Bisnis Syariat Gratis & 3 Webinar Praktisi',
   'Materi Pembicara & Notulensi Lengkap (Pre, Event, Post)',
-  'Sesi Jejaring & Workshop Pengusaha (Networking & Scale-Up)',
-  'Potensi Kemitraan & Kolaborasi Bisnis Strategis',
   'Seminar Kit Eksklusif & Goodie Bag Merchandise',
   'Promo, Diskon Khusus & Cashback dari Business Partners',
-  'Sertifikat Resmi Kepesertaan (Certificate of Attendance)',
-  'Coffee Break & Lunch di Hotel Bintang 5',
+  'Coffee Break, Lunch di Hotel Bintang 5 & Sertifikat Kepesertaan',
 ]
 
 export interface TicketTier {
@@ -238,6 +238,7 @@ export interface TicketTier {
   specialPrice: string
   purchaseUrl: string
   note: string
+  features: string[]
   featured?: boolean
 }
 
@@ -250,7 +251,13 @@ export const TICKET_TIERS: TicketTier[] = [
     specialPrice: 'Rp749.000',
     purchaseUrl:
       'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=fb34bdfb-1036-4618-967c-e6828959b2f7',
-    note: 'Akses penuh seminar & workshop 1 hari di Hotel Royal Ambarrukmo Yogyakarta beserta seluruh 10 benefit dan fasilitas peserta.',
+    note: 'Pilihan ideal untuk mengikuti seluruh rangkaian pembelajaran strategis bersama praktisi dan pakar muamalah.',
+    features: [
+      'Booklet Lengkap (Roadshow, Webinar, Sharing Session & Hari-H)',
+      'Sesi Konsultasi Bisnis',
+      'Promo & Benefit dari Business Partner',
+      'Akses Seluruh Sesi Seminar & Workshop',
+    ],
   },
   {
     id: 'vip',
@@ -260,7 +267,14 @@ export const TICKET_TIERS: TicketTier[] = [
     specialPrice: 'Rp899.000',
     purchaseUrl:
       'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=4748baad-719f-48d0-9e97-6a181ecce67e',
-    note: 'Pengalaman VIP REVIVE #3 dengan keseluruhan rangkaian pembelajaran, fasilitas hotel bintang 5, dan pendampingan eksklusif 30 hari.',
+    note: 'Pengalaman prioritas dengan akses front row, pendampingan lebih intensif, serta keuntungan eksklusif kolaborator.',
+    features: [
+      'Semua Benefit Tiket Reguler',
+      'Tempat Duduk Prioritas Barisan Depan (Front Row)',
+      'Notulensi Eksklusif Tanya Jawab & Studi Kasus Pemateri',
+      'Kuota Konsultasi Bisnis 2x Lipat',
+      'Extra Cashback & Fitur Eksklusif Kolaborator',
+    ],
     featured: true,
   },
 ]

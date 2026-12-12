@@ -39,6 +39,38 @@ export const ARTICLE_CATEGORIES: ('All Posts' | ArticleCategory)[] = [
 
 export const ARTICLES: Article[] = [
   {
+    id: 16,
+    slug: 'perbedaan-tiket-reguler-dan-vip-revive-3',
+    title: 'Lebih dari Sekadar Acara: Pilih Kategori Tiket Reguler atau VIP REVIVE #3',
+    category: 'REVIVE Updates',
+    date: '12 Desember 2026',
+    readTime: 'Info Tiket & Benefit',
+    excerpt:
+      'Langkah nyata menuju pertumbuhan bisnis berkelanjutan, kemitraan strategis, dan kewirausahaan sesuai syariat Islam. Kenali perbedaan lengkap fasilitas Tiket Reguler (Rp749.000) dan VIP (Rp899.000) untuk REVIVE #3.',
+    posterTag: 'EXCLUSIVE OFFER',
+    posterTheme: 'emerald',
+    image: '/images/poster-revive-reguler-vip.jpg',
+    isPosterImage: true,
+    ctaUrl: 'https://berbagi.link/shafiyahpreneur/event/detail/revive',
+    ctaLabel: 'Pilih & Beli Tiket Sekarang',
+    paragraphs: [
+      'REVIVE #3 hadir bukan sekadar sebagai seminar satu hari, melainkan langkah nyata menuju pertumbuhan bisnis yang berkelanjutan, kemitraan strategis, dan kewirausahaan yang selaras dengan prinsip syariat Islam.',
+      'Diadakan pada Sabtu, 30 Januari 2027 pukul 08.00–17.00 WIB di Hotel Royal Ambarrukmo Yogyakarta, setiap peserta akan terhubung dalam Networking Bisnis Eksklusif, Business Matchmaking, E-Book Bisnis Syariat Gratis, Strategi Bisnis Praktis, Mentoring Bisnis 30 Hari, hingga Evaluasi Bisnis Setelah 90 Hari.',
+      'Agar pengalaman belajar dan kolaborasi Anda semakin maksimal, kami menghadirkan dua pilihan kategori kepesertaan—Reguler dan VIP—dengan penawaran harga spesial pembukaan pendaftaran. Bandingkan fasilitas masing-masing di bawah ini dan amankan kursi Anda sebelum kuota terpenuhi.',
+    ],
+    highlights: {
+      title: 'Perbandingan Fasilitas Tiket Reguler vs VIP',
+      items: [
+        '🎟️ REGULER — Rp749.000 (Normal Rp950.000): Booklet Lengkap (Roadshow, Webinar, Sharing Session & Hari-H)',
+        '🎟️ REGULER: Sesi Konsultasi Bisnis, Promo & Benefit dari Business Partner, serta Akses Seluruh Sesi Seminar & Workshop',
+        '👑 VIP — Rp899.000 (Normal Rp1.100.000): Semua Benefit Tiket Reguler',
+        '👑 VIP: Tempat Duduk Prioritas Barisan Depan (Front Row) & Notulensi Eksklusif Tanya Jawab & Studi Kasus Pemateri',
+        '👑 VIP: Kuota Konsultasi Bisnis 2x Lipat + Extra Cashback & Fitur Eksklusif Kolaborator',
+        '🎁 Benefit Umum Peserta: Networking Bisnis Eksklusif, Business Matchmaking, Mentoring 30 Hari, Evaluasi Bisnis 90 Hari, Komunitas Pengusaha Muslim & E-Book Bisnis Syariat Gratis',
+      ],
+    },
+  },
+  {
     id: 15,
     slug: 'open-call-association-community-partner',
     title: 'Connected to Grow: Open Call for Association & Community Partner',

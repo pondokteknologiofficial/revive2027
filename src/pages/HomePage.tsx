@@ -843,12 +843,42 @@ export function HomePage() {
                   </div>
 
                   <p
-                    className={`font-body text-sm leading-relaxed mb-8 ${
+                    className={`font-body text-sm leading-relaxed mb-5 ${
                       tier.featured ? 'text-cream/80' : 'text-emerald-deep/75'
                     }`}
                   >
                     {tier.note}
                   </p>
+
+                  <div
+                    className={`border-t border-dashed pt-5 mb-7 space-y-2.5 ${
+                      tier.featured ? 'border-gold/30' : 'border-emerald-deep/15'
+                    }`}
+                  >
+                    <p
+                      className={`font-body text-[11px] font-bold uppercase tracking-[0.18em] mb-3 ${
+                        tier.featured ? 'text-gold' : 'text-emerald-deep/70'
+                      }`}
+                    >
+                      Yang Anda Dapatkan:
+                    </p>
+                    {tier.features.map((feat) => (
+                      <div key={feat} className="flex items-start gap-2.5">
+                        <CheckCircle2
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            tier.featured ? 'text-gold' : 'text-[#153661]'
+                          }`}
+                        />
+                        <span
+                          className={`font-body text-xs sm:text-sm leading-snug ${
+                            tier.featured ? 'text-cream/90 font-medium' : 'text-emerald-deep/85'
+                          }`}
+                        >
+                          {feat}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
 
                 <a

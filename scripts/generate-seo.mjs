@@ -208,7 +208,6 @@ async function main() {
       { FAQ_ITEMS },
       { EVENT_MC, LEARNING_SESSIONS, PHILOSOPHY_PILLARS, SPEAKERS, TAKE_HOME_ITEMS, WHO_SHOULD_JOIN },
       { SITE_CONFIG },
-      { COMMUNITY_BENEFITS, JOIN_STEPS },
       { TERMS_SECTIONS },
       {
         absoluteUrl,
@@ -225,7 +224,6 @@ async function main() {
       vite.ssrLoadModule('/src/data/faq.ts'),
       vite.ssrLoadModule('/src/data/homeData.ts'),
       vite.ssrLoadModule('/src/data/siteConfig.ts'),
-      vite.ssrLoadModule('/src/data/joinData.ts'),
       vite.ssrLoadModule('/src/data/termsData.ts'),
       vite.ssrLoadModule('/src/data/seoSchemas.ts'),
     ])
@@ -287,7 +285,6 @@ Sitemap: ${baseUrl}/sitemap.xml
     const staticUrls = [
       { loc: `${baseUrl}/`, changefreq: 'daily', priority: '1.0' },
       { loc: `${baseUrl}/informasi`, changefreq: 'daily', priority: '0.9' },
-      { loc: `${baseUrl}/cara-bergabung`, changefreq: 'weekly', priority: '0.8' },
       { loc: `${baseUrl}/syarat-ketentuan`, changefreq: 'monthly', priority: '0.4' },
     ]
     const articleUrls = ARTICLES.map((article) => ({
@@ -326,7 +323,6 @@ ${[...staticUrls, ...articleUrls]
 - **Status Website:** ${SITE_CONFIG.phase}
 - **Link Pembelian Tiket Reguler (Rp749.000):** ${SITE_CONFIG.ticketRegulerUrl}
 - **Link Pembelian Tiket VIP (Rp899.000):** ${SITE_CONFIG.ticketVipUrl}
-- **WhatsApp Channel Resmi Komunitas:** ${SITE_CONFIG.communityUrl}
 - **Kontak Reservasi & Admin:** ${SITE_CONFIG.contactPhoneDisplay}
 - **Instagram & Facebook:** ${SITE_CONFIG.instagramUrl} (${SITE_CONFIG.instagramHandle}) / FB: ${SITE_CONFIG.facebookHandle}
 - **Program Community Partner:** Open Call for Association & Community Partner (Connected to Grow) — Reguler Special Price Rp749.000, VIP Special Price Rp899.000 (Admin WhatsApp: +62 857-2522-6455)
@@ -348,10 +344,9 @@ ${TAKE_HOME_ITEMS.map((item) => `- **${item.number}. ${item.title}:** ${item.des
 ${FAQ_ITEMS.map((faq) => `### ${faq.question}\n${faq.answer}`).join('\n\n')}
 
 ## Halaman Resmi Website
-- [Beranda (${SITE_CONFIG.eventName})](${baseUrl}/): Pengenalan event, filosofi, materi workshop, profil narasumber, detail jadwal & lokasi, kemitraan, dan FAQ.
-- [Informasi & Edukasi](${baseUrl}/informasi): Kumpulan artikel edukasi bisnis syariah, muamalah, program community partner, webinar, dauroh, dan pengumuman resmi.
-- [Cara Bergabung Komunitas](${baseUrl}/cara-bergabung): Panduan resmi bergabung ke WhatsApp Channel Komunitas REVIVE.
-- [Syarat & Ketentuan](${baseUrl}/syarat-ketentuan): Ketentuan penggunaan website dan komunitas REVIVE.
+- [Beranda (${SITE_CONFIG.eventName})](${baseUrl}/): Pengenalan event, filosofi, materi workshop, profil narasumber, detail jadwal & lokasi, harga tiket Reguler & VIP, kemitraan, dan FAQ.
+- [Informasi & Edukasi](${baseUrl}/informasi): Kumpulan artikel edukasi bisnis syariah, muamalah, detail tiket Reguler vs VIP, program community partner, webinar, dauroh, dan pengumuman resmi.
+- [Syarat & Ketentuan](${baseUrl}/syarat-ketentuan): Ketentuan penggunaan website dan acara REVIVE.
 
 ## Daftar Artikel & Pengumuman Resmi
 ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.category} — ${a.date}): ${a.excerpt}`).join('\n')}
@@ -379,7 +374,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
         <h1>${escapeHtml(SITE_CONFIG.eventName)}</h1>
         <p class="tagline">${escapeHtml(SITE_CONFIG.tagline)}</p>
         <p class="meta">${escapeHtml(SITE_CONFIG.subtitle)} · ${escapeHtml(SITE_CONFIG.dayDisplay)}, ${escapeHtml(SITE_CONFIG.dateDisplay)} (${escapeHtml(SITE_CONFIG.timeDisplay)}) · ${escapeHtml(SITE_CONFIG.fullVenue)}</p>
-        <a class="pill" href="${escapeHtml(SITE_CONFIG.communityUrl)}">Join Our Community</a>
+        <a class="pill" href="${escapeHtml(SITE_CONFIG.ticketSalesUrl)}">Beli Tiket Sekarang</a>
       </header>
       <div class="revive-ssr-section">
         <section>
@@ -451,36 +446,6 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     )
     await writeRouteHtml('/informasi', infoHtml)
 
-    // Cara Bergabung page snapshot
-    const joinBody = `<main class="revive-ssr-page">
-      <h1>Join the REVIVE Community</h1>
-      <p>Panduan resmi bergabung ke WhatsApp Channel Komunitas REVIVE #3 — Scale with Soul.</p>
-      <h2>Apa yang Akan Anda Dapatkan?</h2>
-      <ul>${COMMUNITY_BENEFITS.map((b) => `<li><strong>${escapeHtml(b.title)}:</strong> ${escapeHtml(b.description)}</li>`).join('')}</ul>
-      <h2>Bagaimana Cara Bergabung?</h2>
-      <ol>${JOIN_STEPS.map((s) => `<li><strong>${escapeHtml(s.title)}:</strong> ${escapeHtml(s.description)}</li>`).join('')}</ol>
-      <p><a href="${escapeHtml(SITE_CONFIG.communityUrl)}">Join Our Community</a></p>
-    </main>`
-
-    const joinHtml = injectRootSnapshot(
-      replaceOrInsertHeadMeta(templateHtml, {
-        title: 'Cara Bergabung Komunitas — REVIVE #3 | Shafiyah Preneur',
-        description:
-          'Panduan resmi bergabung ke WhatsApp Channel komunitas REVIVE #3 — Scale with Soul untuk mendapatkan edukasi bisnis, update narasumber, dan info pembukaan pendaftaran.',
-        canonicalUrl: absoluteUrl('/cara-bergabung'),
-        ogType: 'website',
-        ogImageUrl: absoluteUrl('/images/hero-bg.jpg'),
-        schemas: [
-          buildBreadcrumbSchema([
-            { name: 'Beranda', path: '/' },
-            { name: 'Cara Bergabung', path: '/cara-bergabung' },
-          ]),
-        ],
-      }),
-      joinBody,
-    )
-    await writeRouteHtml('/cara-bergabung', joinHtml)
-
     // Syarat & Ketentuan page snapshot
     const termsBody = `<main class="revive-ssr-page">
       <h1>Syarat &amp; Ketentuan REVIVE Community</h1>
@@ -546,7 +511,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     }
 
     console.log(
-      `[SEO/GEO] Generated robots.txt, sitemap.xml (${staticUrls.length + articleUrls.length} URLs), llms.txt, and ${4 + ARTICLES.length} static route HTML pages.`,
+      `[SEO/GEO] Generated robots.txt, sitemap.xml (${staticUrls.length + articleUrls.length} URLs), llms.txt, and ${3 + ARTICLES.length} static route HTML pages.`,
     )
   } finally {
     await vite.close()

@@ -12,7 +12,6 @@
 - **Status Website:** Open Registration — Pendaftaran & Penjualan Tiket Resmi Dibuka
 - **Link Pembelian Tiket Reguler (Rp749.000):** https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=fb34bdfb-1036-4618-967c-e6828959b2f7
 - **Link Pembelian Tiket VIP (Rp899.000):** https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=4748baad-719f-48d0-9e97-6a181ecce67e
-- **WhatsApp Channel Resmi Komunitas:** https://whatsapp.com/channel/0029VbE27vXDDmFPCggFFg3T
 - **Kontak Reservasi & Admin:** 0857-2522-6455 / 0831-0960-6174
 - **Instagram & Facebook:** https://instagram.com/shafiyahpreneur (@shafiyahpreneur) / FB: shafiyahpreneur
 - **Program Community Partner:** Open Call for Association & Community Partner (Connected to Grow) — Reguler Special Price Rp749.000, VIP Special Price Rp899.000 (Admin WhatsApp: +62 857-2522-6455)
@@ -71,10 +70,9 @@ Ya. REVIVE #3 membuka program Open Call for Association & Community Partner (Con
 Ya, rangkaian Road to REVIVE menghadirkan sesi pembelajaran pra-event seperti Webinar Series dan Dauroh Barakah in Business yang pengumuman serta tautan pendaftarannya dipublikasikan secara resmi di halaman Informasi.
 
 ## Halaman Resmi Website
-- [Beranda (REVIVE #3)](https://shafiyahpreneur.com/): Pengenalan event, filosofi, materi workshop, profil narasumber, detail jadwal & lokasi, kemitraan, dan FAQ.
-- [Informasi & Edukasi](https://shafiyahpreneur.com/informasi): Kumpulan artikel edukasi bisnis syariah, muamalah, program community partner, webinar, dauroh, dan pengumuman resmi.
-- [Cara Bergabung Komunitas](https://shafiyahpreneur.com/cara-bergabung): Panduan resmi bergabung ke WhatsApp Channel Komunitas REVIVE.
-- [Syarat & Ketentuan](https://shafiyahpreneur.com/syarat-ketentuan): Ketentuan penggunaan website dan komunitas REVIVE.
+- [Beranda (REVIVE #3)](https://shafiyahpreneur.com/): Pengenalan event, filosofi, materi workshop, profil narasumber, detail jadwal & lokasi, harga tiket Reguler & VIP, kemitraan, dan FAQ.
+- [Informasi & Edukasi](https://shafiyahpreneur.com/informasi): Kumpulan artikel edukasi bisnis syariah, muamalah, detail tiket Reguler vs VIP, program community partner, webinar, dauroh, dan pengumuman resmi.
+- [Syarat & Ketentuan](https://shafiyahpreneur.com/syarat-ketentuan): Ketentuan penggunaan website dan acara REVIVE.
 
 ## Daftar Artikel & Pengumuman Resmi
 - [Lebih dari Sekadar Acara: Pilih Kategori Tiket Reguler atau VIP REVIVE #3](https://shafiyahpreneur.com/informasi/perbedaan-tiket-reguler-dan-vip-revive-3) (REVIVE Updates — 12 Desember 2026): Langkah nyata menuju pertumbuhan bisnis berkelanjutan, kemitraan strategis, dan kewirausahaan sesuai syariat Islam. Kenali perbedaan lengkap fasilitas Tiket Reguler (Rp749.000) dan VIP (Rp899.000) untuk REVIVE #3.
@@ -92,4 +90,4 @@ Ya, rangkaian Road to REVIVE menghadirkan sesi pembelajaran pra-event seperti We
 - [Mengenal Empat Sesi Pembelajaran REVIVE](https://shafiyahpreneur.com/informasi/mengenal-empat-sesi-pembelajaran-revive) (REVIVE Updates — 16 Desember 2026): Dari Diagnosis Usaha, Prinsip Muamalah, Bedah Layanan Keuangan Syariah, hingga penyusunan 30-Day Action Plan di Action Class.
 - [Kenali Para Narasumber REVIVE #3](https://shafiyahpreneur.com/informasi/kenali-para-narasumber-revive-3) (Speakers & Sessions — 20 Desember 2026): Kolaborasi praktisi strategi bisnis, asatidz ahli muamalah, dan praktisi keuangan syariah untuk mendampingi pembenahan usaha Anda.
 - [Apa yang Akan Anda Bawa Pulang dari REVIVE?](https://shafiyahpreneur.com/informasi/apa-yang-akan-anda-bawa-pulang-dari-revive) (REVIVE Updates — 24 Desember 2026): Lima luaran konkret yang dibawa pulang peserta: Diagnosis Kondisi Usaha, Prioritas Masalah, Pemahaman Muamalah, Literasi Keuangan Syariah, dan 30-Day Action Plan.
-- [Save the Date: 30 Januari 2027](https://shafiyahpreneur.com/informasi/save-the-date-30-januari-2027) (Event Information — 28 Desember 2026): Catat tanggalnya: Sabtu, 30 Januari 2027 pukul 07.00–17.00 WIB di Royal Ambarrukmo Hotel, Yogyakarta. Target 300 pengusaha Muslim & Muslimah.
+- [Save the Date: 30 Januari 2027](https://shafiyahpreneur.com/informasi/save-the-date-30-januari-2027) (Event Information — 28 Desember 2026): Catat tanggalnya: Sabtu, 30 Januari 2027 pukul 08.00–17.00 WIB di Royal Ambarrukmo Hotel, Yogyakarta. Target 300 pengusaha Muslim & Muslimah.

@@ -1,13 +1,11 @@
-import { Calendar, Mail, MapPin, Phone, Ticket, Users } from 'lucide-react'
+import { Calendar, Mail, MapPin, Phone, Ticket } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { SITE_CONFIG } from '../data/siteConfig'
 import { BloomingCornerFloral } from './BloomingBotanicals'
 import { ReviveLogo, ShafiyahPreneurLogo } from './BrandMarks'
-import { useCommunityAction } from './CommunityModal'
 import { OrnamentalDivider } from './OrnamentalDivider'
 
 export function Footer() {
-  const { handleJoinCommunity } = useCommunityAction()
 
   return (
     <>
@@ -99,9 +97,6 @@ export function Footer() {
                   <Link to="/informasi" className="block hover:text-cream transition-colors">
                     Informasi
                   </Link>
-                  <Link to="/cara-bergabung" className="block hover:text-cream transition-colors">
-                    Cara Bergabung
-                  </Link>
                   <Link to="/syarat-ketentuan" className="block hover:text-cream transition-colors">
                     Syarat &amp; Ketentuan
                   </Link>
@@ -116,32 +111,24 @@ export function Footer() {
                 </div>
               </div>
 
-              {/* Column 3: Registration, Community & Contact */}
+              {/* Column 3: Ticket Registration & Contact */}
               <div className="md:text-right">
                 <p className="font-sans text-sm font-semibold text-cream mb-3 uppercase tracking-wider">
-                  Pendaftaran &amp; Komunitas
+                  Pendaftaran &amp; Kontak
                 </p>
                 <p className="font-sans text-cream/70 text-sm leading-relaxed mb-5 md:ml-auto max-w-xs">
-                  Amankan kursi REVIVE #3 sekarang atau terhubung bersama komunitas pengusaha Muslim.
+                  Amankan kursi REVIVE #3 sekarang di Hotel Royal Ambarrukmo, Yogyakarta.
                 </p>
-                <div className="flex flex-wrap md:justify-end gap-2.5 mb-6">
+                <div className="flex flex-wrap md:justify-end mb-6">
                   <a
                     href={SITE_CONFIG.ticketSalesUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 font-body font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors"
+                    className="inline-flex items-center gap-2 font-body font-semibold text-xs uppercase tracking-wider px-6 py-3 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors"
                   >
                     <Ticket className="w-4 h-4" />
-                    Beli Tiket
+                    Beli Tiket Sekarang
                   </a>
-                  <button
-                    type="button"
-                    onClick={handleJoinCommunity}
-                    className="inline-flex items-center gap-2 font-body font-semibold text-xs uppercase tracking-wider px-5 py-3 rounded-lg border border-cream/30 text-cream hover:bg-cream/10 transition-colors cursor-pointer"
-                  >
-                    <Users className="w-4 h-4 text-gold" />
-                    Community
-                  </button>
                 </div>
 
                 <div className="font-sans text-cream/65 text-xs space-y-2">

@@ -1,10 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { CommunityModalProvider } from './components/CommunityModal'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
-import { CaraBergabungPage } from './pages/CaraBergabungPage'
 import { EInvitationPage } from './pages/EInvitationPage'
 import { HomePage } from './pages/HomePage'
 import { InformasiDetailPage } from './pages/InformasiDetailPage'
@@ -108,7 +106,7 @@ function AppLayout() {
           <Route path="/" element={<HomePage />} />
           <Route path="/informasi" element={<InformasiPage />} />
           <Route path="/informasi/:slug" element={<InformasiDetailPage />} />
-          <Route path="/cara-bergabung" element={<CaraBergabungPage />} />
+          <Route path="/cara-bergabung" element={<Navigate to="/" replace />} />
           <Route path="/syarat-ketentuan" element={<SyaratKetentuanPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
@@ -122,11 +120,9 @@ function AppLayout() {
 export function App() {
   return (
     <BrowserRouter>
-      <CommunityModalProvider>
-        <ScrollToTop />
-        <DocumentMetaUpdater />
-        <AppLayout />
-      </CommunityModalProvider>
+      <ScrollToTop />
+      <DocumentMetaUpdater />
+      <AppLayout />
     </BrowserRouter>
   )
 }

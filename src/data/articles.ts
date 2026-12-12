@@ -407,14 +407,16 @@ export const ARTICLES: Article[] = [
     date: '28 Desember 2026',
     readTime: '2 menit baca',
     excerpt:
-      'Catat tanggalnya: Sabtu, 30 Januari 2027 pukul 07.00–17.00 WIB di Royal Ambarrukmo Hotel, Yogyakarta. Target 300 pengusaha Muslim & Muslimah.',
+      'Catat tanggalnya: Sabtu, 30 Januari 2027 pukul 08.00–17.00 WIB di Royal Ambarrukmo Hotel, Yogyakarta. Target 300 pengusaha Muslim & Muslimah.',
     posterTag: 'EVENT INFORMATION',
     posterTheme: 'botanical',
     image: '/images/landscape-strip.jpg',
+    ctaUrl: 'https://berbagi.link/shafiyahpreneur/event/detail/revive',
+    ctaLabel: 'Beli Tiket Sekarang',
     paragraphs: [
-      'Catat agenda awal tahun Anda bersama komunitas pengusaha Muslim dan Muslimah di Yogyakarta.',
-      'Workshop REVIVE #3 — Scale with Soul akan dilaksanakan pada hari Sabtu, 30 Januari 2027, pukul 07.00–17.00 WIB bertempat di Royal Ambarrukmo Hotel, Yogyakarta dengan kapasitas target 300 peserta.',
-      'Saat ini website berada pada tahap Pre-Launch (Community Building). Pendaftaran resmi belum dibuka melalui website; silakan bergabung ke WhatsApp Community resmi REVIVE untuk menjadi yang pertama mendapatkan pengumuman saat pendaftaran dibuka.',
+      'Catat agenda awal tahun Anda bersama ekosistem pengusaha Muslim dan Muslimah di Yogyakarta.',
+      'Workshop REVIVE #3 — Scale with Soul akan dilaksanakan pada hari Sabtu, 30 Januari 2027, pukul 08.00–17.00 WIB bertempat di Hotel Royal Ambarrukmo, Yogyakarta dengan kapasitas terbatas 300 peserta.',
+      'Pendaftaran dan penjualan tiket resmi REVIVE #3 kini telah dibuka untuk kategori Reguler maupun VIP. Amankan kursi Anda sekarang sebelum kuota terpenuhi.',
     ],
   },
 ]

@@ -1,20 +1,19 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Newspaper, Users } from 'lucide-react'
+import { ArrowRight, Newspaper, Ticket } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArticlePosterCard } from '../components/ArticlePosterCard'
 import { BloomingCornerFloral } from '../components/BloomingBotanicals'
-import { useCommunityAction } from '../components/CommunityModal'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
 import { SeoHead } from '../components/SeoHead'
 import { ARTICLE_CATEGORIES, ARTICLES, type ArticleCategory } from '../data/articles'
 import { buildArticleListSchema, buildBreadcrumbSchema } from '../data/seoSchemas'
+import { SITE_CONFIG } from '../data/siteConfig'
 
 export function InformasiPage() {
   const [selectedCategory, setSelectedCategory] = useState<'All Posts' | ArticleCategory>(
     'All Posts',
   )
-  const { handleJoinCommunity } = useCommunityAction()
 
   const filteredArticles =
     selectedCategory === 'All Posts'
@@ -158,7 +157,7 @@ export function InformasiPage() {
         </div>
       </div>
 
-      {/* Bottom Dark Emerald Community CTA Card */}
+      {/* Bottom Dark Navy Ticket Sales CTA Card */}
       <div className="px-6 pb-16">
         <div className="container mx-auto max-w-3xl">
           <motion.div
@@ -169,20 +168,21 @@ export function InformasiPage() {
             className="bg-emerald-deep text-cream rounded-2xl p-6 md:p-10 text-center"
           >
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-3">
-              Siap Bertumbuh Bersama Komunitas REVIVE?
+              Amankan Kursi Anda di REVIVE #3
             </h2>
             <p className="font-sans text-cream/80 mb-6 max-w-md mx-auto text-sm md:text-base">
-              Dapatkan artikel edukasi bisnis, prinsip muamalah, dan pengumuman resmi pembukaan
-              pendaftaran REVIVE #3 langsung di WhatsApp Community.
+              Dapatkan akses penuh seminar &amp; workshop di Hotel Royal Ambarrukmo Yogyakarta beserta
+              pendampingan bisnis eksklusif 30 hari.
             </p>
-            <button
-              type="button"
-              onClick={handleJoinCommunity}
-              className="inline-flex items-center gap-2 font-sans font-semibold text-sm uppercase tracking-wider px-8 py-3 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors cursor-pointer"
+            <a
+              href={SITE_CONFIG.ticketSalesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-sans font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors"
             >
-              <Users className="w-5 h-5" />
-              Join Our Community
-            </button>
+              <Ticket className="w-5 h-5" />
+              Beli Tiket Sekarang
+            </a>
           </motion.div>
         </div>
       </div>

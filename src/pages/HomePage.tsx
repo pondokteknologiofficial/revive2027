@@ -21,7 +21,6 @@ import { Link } from 'react-router-dom'
 import { ArticlePosterCard } from '../components/ArticlePosterCard'
 import { BloomingCornerFloral } from '../components/BloomingBotanicals'
 import { ShafiyahPreneurLogo } from '../components/BrandMarks'
-import { useCommunityAction } from '../components/CommunityModal'
 import { CountdownCard } from '../components/CountdownCard'
 import { OrnamentalDivider } from '../components/OrnamentalDivider'
 import { SeoHead } from '../components/SeoHead'
@@ -50,7 +49,6 @@ const MARQUEE_SEGMENT =
   "BERTAHAN, BERBENAH, BERTUMBUH — REVIVE #3: SCALE WITH SOUL ✦ 30 JANUARI 2027 · ROYAL AMBARRUKMO HOTEL YOGYAKARTA ✦ "
 
 export function HomePage() {
-  const { handleJoinCommunity } = useCommunityAction()
   const [expandedSpeakers, setExpandedSpeakers] = useState<Record<string, boolean>>({})
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0)
   const marqueeText = Array(8).fill(MARQUEE_SEGMENT).join('')
@@ -155,17 +153,9 @@ export function HomePage() {
                 <Ticket className="w-4 h-4" />
                 Beli Tiket Sekarang
               </a>
-              <button
-                type="button"
-                onClick={handleJoinCommunity}
-                className="inline-flex items-center gap-2.5 font-body font-semibold text-sm uppercase tracking-wider px-7 py-4 rounded-lg border border-cream/35 bg-emerald-deep/55 backdrop-blur-sm text-cream hover:bg-cream/10 transition-colors cursor-pointer"
-              >
-                <Users className="w-4 h-4 text-gold" />
-                Join Our Community
-              </button>
               <a
                 href="#tiket"
-                className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-6 py-4 rounded-lg border border-gold/40 text-gold hover:bg-gold/10 transition-colors"
+                className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-7 py-4 rounded-lg border border-gold/45 bg-emerald-deep/45 backdrop-blur-sm text-gold hover:bg-gold/10 transition-colors"
               >
                 Lihat Benefit &amp; Harga
                 <ArrowRight className="w-4 h-4" />
@@ -252,19 +242,18 @@ export function HomePage() {
                   href={SITE_CONFIG.ticketSalesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-7 py-3.5 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-sm"
+                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg bg-[#153661] text-cream hover:bg-[#0e2747] transition-colors shadow-sm"
                 >
-                  <Ticket className="w-4 h-4" />
+                  <Ticket className="w-4 h-4 text-gold" />
                   Beli Tiket Sekarang
                 </a>
-                <button
-                  type="button"
-                  onClick={handleJoinCommunity}
-                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg text-primary-foreground transition-colors bg-[#153661] hover:bg-[#0e2747] cursor-pointer"
+                <a
+                  href="#tiket"
+                  className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-6 py-3.5 rounded-lg border border-emerald-deep/20 text-emerald-deep hover:bg-emerald-deep/5 transition-colors"
                 >
-                  <Users className="w-4 h-4" />
-                  Join Our Community
-                </button>
+                  Lihat Fasilitas &amp; Harga
+                  <ArrowRight className="w-4 h-4" />
+                </a>
               </div>
             </motion.div>
 
@@ -1264,11 +1253,12 @@ export function HomePage() {
             </h2>
 
             <p className="font-body text-cream/85 text-sm md:text-base max-w-xl mx-auto leading-relaxed mb-3">
-              Perjalanan membangun usaha tidak harus dijalani sendirian.
+              Saatnya berbenah lebih terarah, memperkuat fondasi bisnis, dan bertumbuh bersama
+              ekosistem pengusaha Muslim.
             </p>
             <p className="font-body text-cream/75 text-sm md:text-base max-w-xl mx-auto leading-relaxed mb-6">
-              Terhubunglah dengan sesama pengusaha Muslim dan Muslimah, dapatkan informasi terbaru,
-              dan jadilah bagian dari perjalanan REVIVE #3.
+              Amankan kursi Reguler atau VIP Anda sekarang dengan penawaran harga spesial sebelum
+              kuota terpenuhi.
             </p>
 
             <p className="font-body text-xs md:text-sm tracking-[0.25em] uppercase text-gold font-semibold mb-7">
@@ -1280,19 +1270,11 @@ export function HomePage() {
                 href={SITE_CONFIG.ticketSalesUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors"
+                className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors shadow-lg"
               >
                 <Ticket className="w-5 h-5" />
                 Beli Tiket Sekarang
               </a>
-              <button
-                type="button"
-                onClick={handleJoinCommunity}
-                className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-7 py-3.5 rounded-lg border border-cream/35 text-cream hover:bg-cream/10 transition-colors cursor-pointer"
-              >
-                <Users className="w-5 h-5 text-gold" />
-                Join Our Community
-              </button>
             </div>
 
             <p className="font-body text-xs text-cream/55 mt-5">

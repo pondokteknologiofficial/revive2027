@@ -1,17 +1,16 @@
 import { motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, Calendar, ChevronLeft, ChevronRight, Share2, Users } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Calendar, ChevronLeft, ChevronRight, Share2, Ticket } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ArticlePosterCard } from '../components/ArticlePosterCard'
-import { useCommunityAction } from '../components/CommunityModal'
 import { SeoHead } from '../components/SeoHead'
 import { getArticleBySlug, getRelatedArticles } from '../data/articles'
 import { buildArticleSchema, buildBreadcrumbSchema } from '../data/seoSchemas'
+import { SITE_CONFIG } from '../data/siteConfig'
 
 export function InformasiDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const article = getArticleBySlug(slug)
-  const { handleJoinCommunity } = useCommunityAction()
   const [activeSlide, setActiveSlide] = useState(0)
 
   useEffect(() => {
@@ -242,7 +241,7 @@ export function InformasiDetailPage() {
             </div>
           </motion.article>
 
-          {/* CTA Join Our Community */}
+          {/* CTA Sales */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -251,20 +250,21 @@ export function InformasiDetailPage() {
             className="bg-emerald-deep text-cream rounded-2xl p-6 md:p-8 text-center mb-12"
           >
             <h2 className="font-display text-2xl md:text-3xl font-bold mb-2">
-              Join Our Community
+              Amankan Kursi REVIVE #3 Sekarang
             </h2>
             <p className="font-body text-sm md:text-base text-cream/80 max-w-md mx-auto mb-6">
-              Jadilah bagian dari komunitas REVIVE dan dapatkan informasi terbaru mengenai kegiatan
-              REVIVE #3 — Scale with Soul.
+              Pilih kategori tiket Reguler atau VIP untuk mengikuti REVIVE #3 — Scale with Soul di
+              Hotel Royal Ambarrukmo, Yogyakarta.
             </p>
-            <button
-              type="button"
-              onClick={handleJoinCommunity}
-              className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors cursor-pointer"
+            <a
+              href={SITE_CONFIG.ticketSalesUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 font-body font-semibold text-sm uppercase tracking-wider px-8 py-3.5 rounded-lg bg-gold text-emerald-deep hover:bg-gold/90 transition-colors"
             >
-              <Users className="w-4 h-4" />
-              Join Our Community
-            </button>
+              <Ticket className="w-4 h-4" />
+              Beli Tiket Sekarang
+            </a>
           </motion.div>
 
           {/* Related Articles */}

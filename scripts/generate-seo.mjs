@@ -102,8 +102,16 @@ const PRERENDER_CSS = `<style id="revive-prerender-style">
         color: #f4f1ea;
         background:
           linear-gradient(to bottom, rgba(5, 17, 33, 0.72), rgba(8, 26, 51, 0.58), rgba(5, 17, 33, 0.88)),
-          url('/images/hero-bg.jpg') center/cover no-repeat,
+          url('/images/hero-bg.webp') center/cover no-repeat,
           #0a1b33;
+      }
+      @media (max-width: 767px) {
+        .revive-ssr-hero {
+          background:
+            linear-gradient(to bottom, rgba(5, 17, 33, 0.72), rgba(8, 26, 51, 0.58), rgba(5, 17, 33, 0.88)),
+            url('/images/hero-bg-mobile.webp') center/cover no-repeat,
+            #0a1b33;
+        }
       }
       .revive-ssr-hero .eyebrow {
         font-size: 0.75rem;

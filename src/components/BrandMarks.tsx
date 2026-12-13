@@ -10,8 +10,11 @@ export function ReviveLogo({ variant = 'light', className = '' }: BrandMarkProps
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <img
-        src="/images/shafiyah-preneur-ig.png"
+        src="/images/shafiyah-preneur-ig.webp"
         alt="Shafiyah Preneur"
+        width={36}
+        height={36}
+        decoding="async"
         className="w-8 h-8 md:w-9 md:h-9 rounded-lg object-cover border border-gold/50 shadow-sm shrink-0"
       />
       <div className="leading-none">
@@ -29,8 +32,10 @@ export function ReviveLogo({ variant = 'light', className = '' }: BrandMarkProps
 export function ShafiyahPreneurLogo({ className = '' }: { className?: string }) {
   return (
     <img
-      src="/images/logo-shafiyah-preneur-gold.png"
+      src="/images/logo-shafiyah-preneur-gold.webp"
       alt="Shafiyah Preneur"
+      loading="lazy"
+      decoding="async"
       className={`h-10 md:h-11 w-auto object-contain ${className}`}
     />
   )

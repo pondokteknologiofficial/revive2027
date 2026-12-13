@@ -30,8 +30,9 @@ export function Navbar() {
       >
         <div className="relative rounded-xl overflow-hidden h-14 flex items-center justify-between px-4 md:px-6 shadow-sm border border-emerald-deep/10">
           <img
-            src="/images/navbar-bg.png"
+            src="/images/navbar-bg.webp"
             alt=""
+            decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-left pointer-events-none"
           />
 

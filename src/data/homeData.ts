@@ -98,7 +98,7 @@ export const SPEAKERS: SpeakerCard[] = [
     pillar: 'ACTION CLASS',
     name: 'Dr. K.H. Muhammad Abduh Tuasikal, S.T., M.Sc.',
     role: 'Muamalah dan penyusunan rencana aksi 30 hari.',
-    photoSrc: '/images/speaker-abduh-tuasikal.jpg',
+    photoSrc: '/images/speaker-abduh-tuasikal.webp',
     credentials: [
       'Pimpinan Pondok Pesantren Darush Sholihin',
       'Pembina Yayasan Rumaysho Peduli Indonesia & Rumaysho Academy',
@@ -113,7 +113,7 @@ export const SPEAKERS: SpeakerCard[] = [
     pillar: 'RECTIFY',
     name: 'Dr. H. Oni Sahroni, MA',
     role: 'Prinsip muamalah, modal, dan profit.',
-    photoSrc: '/images/speaker-oni-sahroni.jpg',
+    photoSrc: '/images/speaker-oni-sahroni.webp',
     credentials: [
       'Anggota Dewan Pengawas Syariah Bank Syariah Indonesia',
       'Anggota Dewan Syariah Nasional–MUI',
@@ -127,7 +127,7 @@ export const SPEAKERS: SpeakerCard[] = [
     pillar: 'THRIVE',
     name: 'Arief Adhi Sanjaya A.Md., S.E., M.H., M.P.A., M.Sc.',
     role: 'Bedah layanan keuangan syariah untuk pelaku usaha.',
-    photoSrc: '/images/speaker-arief-adhi-sanjaya.jpg',
+    photoSrc: '/images/speaker-arief-adhi-sanjaya.webp',
     credentials: [
       'Direktur Compliance & Human Capital Bank Syariah Indonesia (BSI)',
       'Berpengalaman di bidang human capital, finance, risk management, dan governance',
@@ -141,7 +141,7 @@ export const SPEAKERS: SpeakerCard[] = [
     pillar: 'SURVIVE',
     name: 'Coach Wulan — Rr. Sarwi Peni Wulandaru',
     role: 'Praktisi strategi bisnis dan diagnosis usaha.',
-    photoSrc: '/images/speaker-coach-wulan.jpg',
+    photoSrc: '/images/speaker-coach-wulan.webp',
     credentials: [
       'Business Coach & praktisi kewirausahaan',
       'Owner Business Homestay PI',
@@ -157,7 +157,7 @@ export const EVENT_MC: SpeakerCard = {
   pillar: 'MASTER OF CEREMONY',
   name: 'A.M. Iqbal Fais, SH',
   role: 'Founder & Trainer, Redefine Public Speaking.',
-  photoSrc: '/images/mc-iqbal-fais.jpg',
+  photoSrc: '/images/mc-iqbal-fais.webp',
   credentials: [
     '24+ tahun berkarier di dunia komunikasi, penyiaran, & public speaking',
     'Lulusan Sarjana Hukum, Universitas Sebelas Maret (2008)',

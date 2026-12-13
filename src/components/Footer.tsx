@@ -23,8 +23,10 @@ export function Footer() {
               <div className="flex justify-center items-center gap-8 md:gap-12 flex-wrap">
                 <ShafiyahPreneurLogo />
                 <img
-                  src="/images/logo-shafiyah-shalehah.png"
+                  src="/images/logo-shafiyah-shalehah.webp"
                   alt="Shafiyah Shalehah"
+                  loading="lazy"
+                  decoding="async"
                   className="h-10 md:h-11 object-contain"
                 />
               </div>
@@ -36,13 +38,17 @@ export function Footer() {
               </p>
               <div className="flex justify-center items-center gap-10 md:gap-16 flex-wrap">
                 <img
-                  src="/images/logo-rumaysho.png"
+                  src="/images/logo-rumaysho.webp"
                   alt="Rumaysho.com"
+                  loading="lazy"
+                  decoding="async"
                   className="h-7 md:h-8 object-contain"
                 />
                 <img
-                  src="/images/logo-bsi.png"
+                  src="/images/logo-bsi.webp"
                   alt="Bank Syariah Indonesia"
+                  loading="lazy"
+                  decoding="async"
                   className="h-10 md:h-12 object-contain -mt-1"
                 />
               </div>
@@ -53,8 +59,10 @@ export function Footer() {
         {/* Lower Deep Navy Footer with Botanical Touch */}
         <div className="relative bg-emerald-deep text-cream py-14 overflow-hidden">
           <img
-            src="/images/hero-bg.jpg"
+            src="/images/hero-bg.webp"
             alt=""
+            loading="lazy"
+            decoding="async"
             className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15"
           />
           <div className="absolute inset-0 bg-[#051121]/75" />

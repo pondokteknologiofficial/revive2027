@@ -79,7 +79,7 @@ export function EarlyBirdPopup({ open, onClose }: EarlyBirdPopupProps) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: 0.15 }}
           onClick={onClose}
           className="fixed inset-0 z-[100] bg-[#040d1b]/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
           role="dialog"
@@ -87,19 +87,23 @@ export function EarlyBirdPopup({ open, onClose }: EarlyBirdPopupProps) {
           aria-labelledby="early-bird-modal-title"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.93, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 16 }}
-            transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+            initial={{ opacity: 0.9, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.97 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
             className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl bg-gradient-to-br from-[#061427] via-[#0b2140] to-[#051121] text-cream border-2 border-gold/65 shadow-[0_32px_100px_rgba(0,0,0,0.65)]"
           >
             {/* Subtle Ambient Texture & Double Gold Hairline Frame */}
-            <img
-              src="/images/hero-bg.jpg"
-              alt=""
-              className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15"
-            />
+            <picture className="pointer-events-none absolute inset-0 w-full h-full">
+              <source media="(max-width: 767px)" srcSet="/images/hero-bg-mobile.webp" type="image/webp" />
+              <img
+                src="/images/hero-bg.webp"
+                alt=""
+                decoding="async"
+                className="w-full h-full object-cover opacity-15"
+              />
+            </picture>
             <div
               className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full"
               style={{

@@ -54,6 +54,8 @@ export function SpeakerProfileCard({
             <img
               src={speaker.photoSrc}
               alt={speaker.name}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-500"
             />
           ) : speaker.logoSrc ? (
@@ -61,6 +63,8 @@ export function SpeakerProfileCard({
               <img
                 src={speaker.logoSrc}
                 alt={speaker.name}
+                loading="lazy"
+                decoding="async"
                 className="h-12 w-auto object-contain"
               />
             </div>

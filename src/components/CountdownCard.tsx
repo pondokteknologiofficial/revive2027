@@ -52,8 +52,10 @@ export function CountdownCard() {
   return (
     <section className="relative pt-16 pb-4 bg-[#ebe7e0] overflow-hidden">
       <img
-        src="/images/hero-bg.jpg"
+        src="/images/hero-bg.webp"
         alt=""
+        loading="lazy"
+        decoding="async"
         className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
       />
       <BloomingCornerFloral position="top-left" tone="navy" />

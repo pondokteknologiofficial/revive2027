@@ -79,17 +79,21 @@ export function HomePage() {
       {/* SECTION 1 — HERO / MAIN INTRODUCTION */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <motion.img
-            src="/images/hero-bg.jpg"
-            alt="REVIVE #3 — Scale with Soul"
-            initial={{ scale: 1.08, opacity: 0.9 }}
-            animate={{ scale: [1.04, 1.09, 1.04], opacity: 1 }}
-            transition={{
-              opacity: { duration: 1.1, ease: 'easeOut' },
-              scale: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
-            }}
-            className="w-full h-full object-cover"
-          />
+          <picture className="block w-full h-full">
+            <source media="(max-width: 767px)" srcSet="/images/hero-bg-mobile.webp" type="image/webp" />
+            <motion.img
+              src="/images/hero-bg.webp"
+              alt="REVIVE #3 — Scale with Soul"
+              fetchPriority="high"
+              decoding="sync"
+              initial={{ scale: 1.04, opacity: 1 }}
+              animate={{ scale: [1.02, 1.07, 1.02], opacity: 1 }}
+              transition={{
+                scale: { duration: 22, repeat: Infinity, ease: 'easeInOut' },
+              }}
+              className="w-full h-full object-cover"
+            />
+          </picture>
           <div className="absolute inset-0 bg-gradient-to-b from-[#051121]/65 via-[#081a33]/50 to-[#051121]/80" />
         </div>
         <BloomingCornerFloral position="top-left" tone="gold" />
@@ -200,8 +204,10 @@ export function HomePage() {
       {/* SECTION 2 (ABOUT REVIVE) & SECTION 8 (EVENT INFORMATION / SAVE THE DATE) */}
       <section id="tentang" className="relative py-20 bg-[#ebe7e0] overflow-hidden">
         <img
-          src="/images/hero-bg.jpg"
+          src="/images/hero-bg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
         />
         <BloomingCornerFloral position="bottom-left" tone="gold" />
@@ -444,8 +450,10 @@ export function HomePage() {
       {/* SECTION 4 — WHAT YOU'LL LEARN */}
       <section className="relative py-16 md:py-20 bg-cream overflow-hidden">
         <img
-          src="/images/hero-bg.jpg"
+          src="/images/hero-bg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
         />
         <BloomingCornerFloral position="top-right" tone="gold" />
@@ -566,8 +574,10 @@ export function HomePage() {
       {/* SECTION 6 — WHO SHOULD JOIN? */}
       <section className="relative py-20 bg-[#ebe7e0] overflow-hidden">
         <img
-          src="/images/hero-bg.jpg"
+          src="/images/hero-bg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.04]"
         />
         <BloomingCornerFloral position="top-right" tone="navy" />
@@ -628,8 +638,10 @@ export function HomePage() {
       {/* SECTION 7 — WHAT YOU'LL TAKE HOME (Dark Navy Showcase with Botanical Backdrop) */}
       <section className="relative py-20 md:py-24 bg-emerald-deep text-cream overflow-hidden">
         <img
-          src="/images/hero-bg.jpg"
+          src="/images/hero-bg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
         />
         <div className="absolute inset-0 bg-[#051121]/70" />
@@ -686,8 +698,10 @@ export function HomePage() {
       {/* SECTION 7B — BENEFIT, FASILITAS & INVESTASI TIKET */}
       <section id="tiket" className="relative py-20 md:py-24 bg-[#ebe7e0] overflow-hidden">
         <img
-          src="/images/hero-bg.jpg"
+          src="/images/hero-bg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
         />
         <BloomingCornerFloral position="top-left" tone="navy" />
@@ -724,8 +738,10 @@ export function HomePage() {
             className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#071529] via-[#0c2240] to-[#051121] text-cream p-6 sm:p-8 md:p-12 border border-gold/45 shadow-[0_24px_65px_rgba(10,27,51,0.22)] mb-10"
           >
             <img
-              src="/images/hero-bg.jpg"
+              src="/images/hero-bg.webp"
               alt=""
+              loading="lazy"
+              decoding="async"
               className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15"
             />
             <div className="pointer-events-none absolute inset-3 rounded-2xl border border-gold/20" />
@@ -1013,7 +1029,7 @@ export function HomePage() {
       {/* LANDSCAPE BOTANICAL STRIP */}
       <div className="relative w-full h-[200px] md:h-[280px] overflow-hidden">
         <motion.img
-          src="/images/landscape-strip.jpg"
+          src="/images/landscape-strip.webp"
           alt="REVIVE #3 Botanical Landscape"
           initial={{ scale: 1.07 }}
           whileInView={{ scale: 1 }}
@@ -1021,14 +1037,17 @@ export function HomePage() {
           transition={{ duration: 1.2, ease: 'easeOut' }}
           className="w-full h-full object-cover"
           loading="lazy"
+          decoding="async"
         />
       </div>
 
       {/* SECTION 9 — ABOUT THE ORGANIZER & PARTNERS */}
       <section className="relative py-20 bg-[#ebe7e0] overflow-hidden">
         <img
-          src="/images/hero-bg.jpg"
+          src="/images/hero-bg.webp"
           alt=""
+          loading="lazy"
+          decoding="async"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-[0.035]"
         />
         <BloomingCornerFloral position="top-right" tone="gold" />
@@ -1098,8 +1117,10 @@ export function HomePage() {
               </p>
               <div className="pt-4 border-t border-border">
                 <img
-                  src="/images/logo-rumaysho.png"
+                  src="/images/logo-rumaysho.webp"
                   alt="Rumaysho.com"
+                  loading="lazy"
+                  decoding="async"
                   className="h-7 object-contain"
                 />
               </div>
@@ -1122,8 +1143,10 @@ export function HomePage() {
               </p>
               <div className="pt-4 border-t border-border">
                 <img
-                  src="/images/logo-bsi.png"
+                  src="/images/logo-bsi.webp"
                   alt="Bank Syariah Indonesia"
+                  loading="lazy"
+                  decoding="async"
                   className="h-9 object-contain"
                 />
               </div>
@@ -1143,9 +1166,10 @@ export function HomePage() {
               className="block rounded-xl overflow-hidden border border-emerald-deep/10 shadow-sm aspect-[4/5] max-w-[220px] mx-auto w-full group"
             >
               <img
-                src="/images/open-call-partner-1.jpg"
+                src="/images/open-call-partner-1.webp"
                 alt="Open Call for Association & Community Partner — Connected to Grow"
                 loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
               />
             </Link>
@@ -1274,8 +1298,10 @@ export function HomePage() {
             className="relative overflow-hidden bg-emerald-deep text-cream rounded-2xl p-8 md:p-12 text-center shadow-lg border border-gold/25"
           >
             <img
-              src="/images/hero-bg.jpg"
+              src="/images/hero-bg.webp"
               alt=""
+              loading="lazy"
+              decoding="async"
               className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
             />
             <div className="absolute inset-0 bg-[#051121]/70" />

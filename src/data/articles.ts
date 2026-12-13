@@ -39,6 +39,41 @@ export const ARTICLE_CATEGORIES: ('All Posts' | ArticleCategory)[] = [
 
 export const ARTICLES: Article[] = [
   {
+    id: 17,
+    slug: 'dari-visi-menuju-keberkahan',
+    title: 'Dari Visi Menuju Keberkahan: Saatnya Bisnis Bertumbuh Tanpa Kehilangan Arah',
+    category: 'REVIVE Updates',
+    date: '13 Desember 2026',
+    readTime: '3 Menit Baca',
+    excerpt:
+      'Omzet terus dikejar, tapi apakah arah dan akad usaha kita masih lurus? Hadiri REVIVE #3 pada Sabtu, 30 Januari 2027 di Hotel Royal Ambarrukmo Yogyakarta. Amankan Harga Early Bird s.d. 25 Desember 2026!',
+    posterTag: 'DARI VISI MENUJU KEBERKAHAN',
+    posterTheme: 'emerald',
+    image: '/images/dari-visi-menuju-keberkahan.jpg',
+    isPosterImage: true,
+    ctaUrl: 'https://berbagi.link/shafiyahpreneur/event/detail/revive',
+    ctaLabel: 'Amankan Tiket Early Bird Sekarang',
+    paragraphs: [
+      'Visi bisnis yang besar sering kali membuat kita sibuk mengejar angka pertumbuhan—target omzet, ekspansi cabang, hingga padatnya jadwal operasional—sampai lupa berhenti sejenak dan melihat kembali: apakah arah langkahnya masih sama?',
+      'Di tengah persaingan pasar yang semakin ketat, tidak sedikit pengusaha yang merasa lelah di tengah kesibukan. Usaha terlihat ramai, tetapi hati belum kunjung tenang karena masih ada keraguan dalam akad transaksi, arus kas yang bocor, atau arah pertumbuhan yang terasa kehilangan kompas.',
+      'Dalam muamalah, keberkahan bukanlah sekadar seberapa cepat usaha membesar, melainkan seberapa bersih akad yang dijalankan, seberapa jujur amanah yang dijaga, dan seberapa kokoh fondasi usaha tetap bertahan saat badai datang menguji.',
+      'Di REVIVE #3 — Scale with Soul, Anda tidak hanya mendengar teori motivasi. Anda akan duduk bersama para ulama muamalah, praktisi keuangan syariah, dan business coach berpengalaman untuk membenahi usaha dari hulu ke hilir—memastikan bisnis bertumbuh sehat secara angka sekaligus selamat dan penuh keberkahan.',
+      'Kabar baiknya, penawaran Harga Early Bird masih terbuka hingga 25 Desember 2026 (Tiket Reguler Rp749.000 dari normal Rp950.000, serta VIP Rp899.000 dari normal Rp1.100.000). Jangan tunggu usaha menabrak masalah baru mencari kompasnya—amankan kursi Anda sekarang dan bertumbuh bersama ekosistem pengusaha Muslim di Yogyakarta.',
+    ],
+    highlights: {
+      title: 'Yang Akan Kita Benahi Bersama di REVIVE #3',
+      items: [
+        '🧭 Menata ulang visi dan arah ekspansi agar selaras dengan prinsip muamalah',
+        '🧭 Membedah dan memperbaiki akad transaksi usaha sehari-hari',
+        '🧭 Menyusun 30-Day Action Plan konkret bersama mentor praktisi',
+        '🤝 Bonus Eksklusif: Mentoring Bisnis 30 Hari, Evaluasi 90 Hari, Business Matchmaking & E-Book Bisnis Syariat',
+        '📅 Sabtu, 30 Januari 2027 · 08.00–17.00 WIB',
+        '📍 Hotel Royal Ambarrukmo Yogyakarta',
+        '🎟️ Harga Early Bird (s.d. 25 Desember 2026): Reguler Rp749.000 | VIP Rp899.000',
+      ],
+    },
+  },
+  {
     id: 16,
     slug: 'perbedaan-tiket-reguler-dan-vip-revive-3',
     title: 'Lebih dari Sekadar Acara: Pilih Kategori Tiket Reguler atau VIP REVIVE #3',

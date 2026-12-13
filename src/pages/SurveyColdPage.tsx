@@ -9,7 +9,8 @@ const BUSINESS_FIELDS = [
   'Jasa & Konsultan',
   'Perdagangan / Retail',
   'Properti / Konstruksi',
-  'Pendidikan / Travel',
+  'Pendidikan',
+  'Tour & Travel',
   'Lainnya',
 ]
 

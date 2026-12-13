@@ -26,6 +26,9 @@ const EInvitationNetworkingQrPage = lazy(() =>
     default: m.EInvitationNetworkingQrPage,
   })),
 )
+const EInvitationCsPage = lazy(() =>
+  import('./pages/EInvitationCsPage').then((m) => ({ default: m.EInvitationCsPage })),
+)
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -59,6 +62,8 @@ function DocumentMetaUpdater() {
       document.title = 'Direktori Relasi Peserta | Shafiyah Preneur'
     } else if (pathname === '/e-invitation/relasi-qr') {
       document.title = 'QR Direktori Relasi | Shafiyah Preneur'
+    } else if (pathname === '/e-invitation/cs') {
+      document.title = 'Dashboard Follow-Up CS | Shafiyah Preneur'
     } else if (isInvitationRoute) {
       document.title = 'Undangan | Shafiyah Preneur'
     }
@@ -100,6 +105,7 @@ function AppLayout() {
           <Route path="/e-invitation/scanner" element={<EInvitationScannerPage />} />
           <Route path="/e-invitation/relasi" element={<EInvitationNetworkingPage />} />
           <Route path="/e-invitation/relasi-qr" element={<EInvitationNetworkingQrPage />} />
+          <Route path="/e-invitation/cs" element={<EInvitationCsPage />} />
           <Route path="/e-invitation" element={<EInvitationPage />} />
           <Route path="/e-invitation/:guestSlug" element={<EInvitationPage />} />
           <Route path="*" element={<Navigate to="/e-invitation" replace />} />

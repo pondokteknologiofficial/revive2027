@@ -25,14 +25,14 @@ export const FAQ_ITEMS: FaqItem[] = [
       'REVIVE #3 ditujukan bagi pengusaha Muslim dan Muslimah yang telah memiliki usaha berjalan dan ingin bertumbuh dengan prinsip muamalah yang benar—termasuk pemilik UMKM, pedagang yang menghadapi tantangan penjualan, penyedia jasa yang ingin memperbaiki tata kelola, serta pelaku usaha dengan kendala arus kas, stok, dan piutang.',
   },
   {
-    question: 'Bagaimana cara mendaftar dan membeli tiket REVIVE #3?',
+    question: 'Bagaimana cara mendaftar dan berapa harga tiket Early Bird REVIVE #3?',
     answer:
-      'Penjualan tiket REVIVE #3 telah resmi dibuka! Anda dapat langsung mengamankan kursi Reguler (Rp749.000 dari harga normal Rp950.000) atau VIP (Rp899.000 dari harga normal Rp1.100.000) melalui tautan pembelian resmi di halaman utama website, atau menghubungi Admin melalui WhatsApp (0857-2522-6455).',
+      'Penjualan tiket Early Bird REVIVE #3 telah resmi dibuka dengan kuota terbatas dan hanya berlaku hingga 25 Desember 2026! Anda bisa memilih tiket Reguler Early Bird (Rp749.000 dari harga normal Rp950.000) atau VIP Early Bird (Rp899.000 dari harga normal Rp1.100.000) langsung melalui tombol pembelian di halaman utama website, atau menghubungi Admin WhatsApp (0857-2522-6455).',
   },
   {
     question: 'Apa perbedaan tiket Reguler dan VIP REVIVE #3?',
     answer:
-      'Tiket Reguler (Rp749.000, normal Rp950.000) mencakup Booklet Lengkap (Roadshow, Webinar, Sharing Session & Hari-H), Sesi Konsultasi Bisnis, Promo & Benefit dari Business Partner, serta Akses Seluruh Sesi Seminar & Workshop. Sementara Tiket VIP (Rp899.000, normal Rp1.100.000) mendapatkan seluruh benefit Reguler ditambah Tempat Duduk Prioritas Barisan Depan (Front Row), Notulensi Eksklusif Tanya Jawab & Studi Kasus Pemateri, Kuota Konsultasi Bisnis 2x Lipat, serta Extra Cashback & Fitur Eksklusif Kolaborator.',
+      'Tiket Reguler Early Bird (Rp749.000, normal Rp950.000) mencakup Booklet Lengkap (Roadshow, Webinar, Sharing Session & Hari-H), Sesi Konsultasi Bisnis, Promo & Benefit dari Business Partner, serta Akses Seluruh Sesi Seminar & Workshop. Sementara Tiket VIP Early Bird (Rp899.000, normal Rp1.100.000) mendapatkan seluruh benefit Reguler ditambah Tempat Duduk Prioritas Barisan Depan (Front Row), Notulensi Eksklusif Tanya Jawab & Studi Kasus Pemateri, Kuota Konsultasi Bisnis 2x Lipat, serta Extra Cashback & Fitur Eksklusif Kolaborator. Harga Early Bird berlaku terbatas hingga 25 Desember 2026.',
   },
   {
     question: 'Apa saja benefit dan fasilitas yang didapat peserta?',

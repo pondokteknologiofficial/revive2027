@@ -9,6 +9,7 @@ import {
   Clock,
   Compass,
   Crown,
+  Flame,
   HelpCircle,
   Landmark,
   MapPin,
@@ -130,7 +131,7 @@ export function HomePage() {
             </p>
 
             {/* Date & Venue Pill */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl bg-emerald-deep/75 backdrop-blur-md border border-cream/15 px-5 py-3 text-cream text-xs sm:text-sm font-body mb-8">
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl bg-emerald-deep/75 backdrop-blur-md border border-cream/15 px-5 py-3 text-cream text-xs sm:text-sm font-body mb-4">
               <span className="inline-flex items-center gap-2 font-semibold">
                 <Calendar className="w-4 h-4 text-gold" />
                 {SITE_CONFIG.dateDisplay}
@@ -140,6 +141,17 @@ export function HomePage() {
                 <MapPin className="w-4 h-4 text-gold" />
                 {SITE_CONFIG.fullVenue}
               </span>
+            </div>
+
+            {/* Early Bird Urgency Strip */}
+            <div className="mb-8 flex justify-center">
+              <div className="inline-flex items-center gap-2 rounded-full bg-gold/20 border border-gold/55 px-4 py-1.5 text-xs sm:text-sm font-body font-semibold text-gold backdrop-blur-sm">
+                <Flame className="w-3.5 h-3.5 shrink-0" />
+                <span>
+                  Early Bird Terbatas (Hemat Rp201.000) · Berlaku s.d.{' '}
+                  {SITE_CONFIG.earlyBirdDeadlineDisplay}
+                </span>
+              </div>
             </div>
 
             {/* Primary CTA */}
@@ -688,10 +700,10 @@ export function HomePage() {
             transition={{ duration: 0.6 }}
             className="text-center max-w-3xl mx-auto mb-12"
           >
-            <div className="inline-flex items-center gap-2 bg-emerald-deep/10 text-emerald-deep px-4 py-1.5 rounded-full mb-4">
-              <Ticket className="w-3.5 h-3.5 text-gold" />
-              <span className="font-body text-xs uppercase tracking-[0.2em] font-semibold">
-                Pendaftaran Resmi Dibuka · Special Offer
+            <div className="inline-flex items-center gap-2 bg-emerald-deep text-gold border border-gold/45 px-4 py-1.5 rounded-full mb-4 shadow-sm">
+              <Flame className="w-3.5 h-3.5" />
+              <span className="font-body text-xs uppercase tracking-[0.18em] font-bold">
+                Early Bird Terbatas · Berlaku s.d. {SITE_CONFIG.earlyBirdDeadlineDisplay}
               </span>
             </div>
             <h2 className="font-display text-3xl md:text-5xl font-bold text-emerald-deep mb-4 leading-tight">
@@ -753,6 +765,22 @@ export function HomePage() {
             </div>
           </motion.div>
 
+          {/* Early Bird Scarcity Banner */}
+          <div className="max-w-4xl mx-auto mb-6 rounded-2xl bg-gradient-to-r from-[#071529] via-[#0e2747] to-[#071529] text-cream border border-gold/45 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-sm">
+            <div className="flex items-center gap-2.5">
+              <Flame className="w-5 h-5 text-gold shrink-0 hidden sm:block" />
+              <p className="font-body text-xs sm:text-sm text-cream/90 leading-snug">
+                <strong className="text-gold">Penawaran Early Bird (Kuota Terbatas):</strong>{' '}
+                Berlaku hanya hingga{' '}
+                <strong className="text-gold">{SITE_CONFIG.earlyBirdDeadlineDisplay}</strong>{' '}
+                sebelum harga kembali normal.
+              </p>
+            </div>
+            <span className="px-3.5 py-1 rounded-full bg-gold text-emerald-deep font-body text-[11px] font-bold uppercase tracking-wider shrink-0">
+              Hemat Rp201.000
+            </span>
+          </div>
+
           {/* 2 Luxury Ticket Passes: REGULER & VIP */}
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
             {TICKET_TIERS.map((tier, idx) => (
@@ -811,13 +839,24 @@ export function HomePage() {
                     }`}
                   />
 
-                  <p
-                    className={`font-body text-sm line-through mb-1 ${
-                      tier.featured ? 'text-cream/50' : 'text-emerald-deep/45'
-                    }`}
-                  >
-                    Harga Normal {tier.normalPrice}
-                  </p>
+                  <div className="flex items-center gap-2.5 mb-1">
+                    <p
+                      className={`font-body text-sm line-through ${
+                        tier.featured ? 'text-cream/50' : 'text-emerald-deep/45'
+                      }`}
+                    >
+                      Harga Normal {tier.normalPrice}
+                    </p>
+                    <span
+                      className={`px-2 py-0.5 rounded font-body text-[10px] font-bold uppercase tracking-wider ${
+                        tier.featured
+                          ? 'bg-gold/20 text-gold border border-gold/35'
+                          : 'bg-gold/25 text-emerald-deep'
+                      }`}
+                    >
+                      {tier.savingsLabel}
+                    </span>
+                  </div>
                   <div className="flex items-baseline gap-2 mb-4">
                     <span
                       className={`font-display text-4xl md:text-5xl font-bold tracking-tight ${
@@ -1257,8 +1296,9 @@ export function HomePage() {
               ekosistem pengusaha Muslim.
             </p>
             <p className="font-body text-cream/75 text-sm md:text-base max-w-xl mx-auto leading-relaxed mb-6">
-              Amankan kursi Reguler atau VIP Anda sekarang dengan penawaran harga spesial sebelum
-              kuota terpenuhi.
+              Manfaatkan harga <strong className="text-gold">Early Bird</strong> terbatas hingga{' '}
+              <strong className="text-gold">{SITE_CONFIG.earlyBirdDeadlineDisplay}</strong> sebelum
+              kembali ke harga normal.
             </p>
 
             <p className="font-body text-xs md:text-sm tracking-[0.25em] uppercase text-gold font-semibold mb-7">

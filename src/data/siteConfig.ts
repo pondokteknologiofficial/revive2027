@@ -21,6 +21,8 @@ export const SITE_CONFIG = {
     'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=fb34bdfb-1036-4618-967c-e6828959b2f7',
   ticketVipUrl:
     'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=4748baad-719f-48d0-9e97-6a181ecce67e',
+  earlyBirdDeadlineISO: '2026-12-25T23:59:59+07:00',
+  earlyBirdDeadlineDisplay: '25 Desember 2026',
 
   isCommunityLinkConfigured: true,
   communityUrl: 'https://whatsapp.com/channel/0029VbE27vXDDmFPCggFFg3T',

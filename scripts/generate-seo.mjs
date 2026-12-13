@@ -321,8 +321,9 @@ ${[...staticUrls, ...articleUrls]
 - **Lokasi:** ${SITE_CONFIG.fullVenue}
 - **Target Peserta:** ${SITE_CONFIG.targetParticipants}
 - **Status Website:** ${SITE_CONFIG.phase}
-- **Link Pembelian Tiket Reguler (Rp749.000):** ${SITE_CONFIG.ticketRegulerUrl}
-- **Link Pembelian Tiket VIP (Rp899.000):** ${SITE_CONFIG.ticketVipUrl}
+- **Periode Early Bird (Terbatas):** Berlaku hingga ${SITE_CONFIG.earlyBirdDeadlineDisplay}
+- **Link Pembelian Tiket Reguler Early Bird (Rp749.000 · Normal Rp950.000):** ${SITE_CONFIG.ticketRegulerUrl}
+- **Link Pembelian Tiket VIP Early Bird (Rp899.000 · Normal Rp1.100.000):** ${SITE_CONFIG.ticketVipUrl}
 - **Kontak Reservasi & Admin:** ${SITE_CONFIG.contactPhoneDisplay}
 - **Instagram & Facebook:** ${SITE_CONFIG.instagramUrl} (${SITE_CONFIG.instagramHandle}) / FB: ${SITE_CONFIG.facebookHandle}
 - **Program Community Partner:** Open Call for Association & Community Partner (Connected to Grow) — Reguler Special Price Rp749.000, VIP Special Price Rp899.000 (Admin WhatsApp: +62 857-2522-6455)

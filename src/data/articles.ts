@@ -46,17 +46,17 @@ export const ARTICLES: Article[] = [
     date: '12 Desember 2026',
     readTime: 'Info Tiket & Benefit',
     excerpt:
-      'Langkah nyata menuju pertumbuhan bisnis berkelanjutan, kemitraan strategis, dan kewirausahaan sesuai syariat Islam. Kenali perbedaan lengkap fasilitas Tiket Reguler (Rp749.000) dan VIP (Rp899.000) untuk REVIVE #3.',
-    posterTag: 'EXCLUSIVE OFFER',
+      'Harga Early Bird terbatas berlaku hingga 25 Desember 2026! Kenali perbedaan lengkap fasilitas Tiket Reguler Early Bird (Rp749.000) dan VIP Early Bird (Rp899.000) untuk REVIVE #3 di Hotel Royal Ambarrukmo Yogyakarta.',
+    posterTag: 'EARLY BIRD S.D. 25 DES',
     posterTheme: 'emerald',
     image: '/images/poster-revive-reguler-vip.jpg',
     isPosterImage: true,
     ctaUrl: 'https://berbagi.link/shafiyahpreneur/event/detail/revive',
-    ctaLabel: 'Pilih & Beli Tiket Sekarang',
+    ctaLabel: 'Amankan Harga Early Bird',
     paragraphs: [
       'REVIVE #3 hadir bukan sekadar sebagai seminar satu hari, melainkan langkah nyata menuju pertumbuhan bisnis yang berkelanjutan, kemitraan strategis, dan kewirausahaan yang selaras dengan prinsip syariat Islam.',
       'Diadakan pada Sabtu, 30 Januari 2027 pukul 08.00–17.00 WIB di Hotel Royal Ambarrukmo Yogyakarta, setiap peserta akan terhubung dalam Networking Bisnis Eksklusif, Business Matchmaking, E-Book Bisnis Syariat Gratis, Strategi Bisnis Praktis, Mentoring Bisnis 30 Hari, hingga Evaluasi Bisnis Setelah 90 Hari.',
-      'Agar pengalaman belajar dan kolaborasi Anda semakin maksimal, kami menghadirkan dua pilihan kategori kepesertaan—Reguler dan VIP—dengan penawaran harga spesial pembukaan pendaftaran. Bandingkan fasilitas masing-masing di bawah ini dan amankan kursi Anda sebelum kuota terpenuhi.',
+      'Kabar terbaiknya: saat ini tersedia penawaran Harga Early Bird dengan kuota terbatas yang hanya berlaku hingga 25 Desember 2026 (hemat Rp201.000 dari harga normal Rp950.000 untuk Reguler dan Rp1.100.000 untuk VIP). Bandingkan fasilitas keduanya dan amankan kursi Anda sebelum periode Early Bird berakhir.',
     ],
     highlights: {
       title: 'Perbandingan Fasilitas Tiket Reguler vs VIP',

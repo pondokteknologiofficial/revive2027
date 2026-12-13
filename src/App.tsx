@@ -1,5 +1,6 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { EarlyBirdPopup } from './components/EarlyBirdPopup'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
@@ -81,6 +82,15 @@ function DocumentMetaUpdater() {
 function AppLayout() {
   const { pathname } = useLocation()
   const isStandaloneInvitation = pathname.startsWith('/e-invitation')
+  const [earlyBirdOpen, setEarlyBirdOpen] = useState(false)
+
+  useEffect(() => {
+    if (isStandaloneInvitation) return
+    const timer = window.setTimeout(() => {
+      setEarlyBirdOpen(true)
+    }, 350)
+    return () => window.clearTimeout(timer)
+  }, []) // Run once on initial website entry; never on /e-invitation routes
 
   if (isStandaloneInvitation) {
     return (
@@ -113,6 +123,7 @@ function AppLayout() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <EarlyBirdPopup open={earlyBirdOpen} onClose={() => setEarlyBirdOpen(false)} />
     </div>
   )
 }

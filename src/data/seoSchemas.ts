@@ -58,17 +58,19 @@ export function buildEventSchema() {
     offers: [
       {
         '@type': 'Offer',
-        name: 'Tiket Reguler REVIVE #3',
+        name: 'Tiket Reguler Early Bird REVIVE #3 (s.d. 25 Desember 2026)',
         price: '749000',
         priceCurrency: 'IDR',
+        priceValidUntil: '2026-12-25T23:59:59+07:00',
         availability: 'https://schema.org/InStock',
         url: SITE_CONFIG.ticketRegulerUrl,
       },
       {
         '@type': 'Offer',
-        name: 'Tiket VIP REVIVE #3',
+        name: 'Tiket VIP Early Bird REVIVE #3 (s.d. 25 Desember 2026)',
         price: '899000',
         priceCurrency: 'IDR',
+        priceValidUntil: '2026-12-25T23:59:59+07:00',
         availability: 'https://schema.org/InStock',
         url: SITE_CONFIG.ticketVipUrl,
       },

@@ -236,6 +236,7 @@ export interface TicketTier {
   badge: string
   normalPrice: string
   specialPrice: string
+  savingsLabel: string
   purchaseUrl: string
   note: string
   features: string[]
@@ -246,12 +247,13 @@ export const TICKET_TIERS: TicketTier[] = [
   {
     id: 'reguler',
     name: 'REGULER',
-    badge: 'Special Offer',
+    badge: 'Early Bird · Terbatas',
     normalPrice: 'Rp950.000',
     specialPrice: 'Rp749.000',
+    savingsLabel: 'Hemat Rp201.000',
     purchaseUrl:
       'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=fb34bdfb-1036-4618-967c-e6828959b2f7',
-    note: 'Pilihan ideal untuk mengikuti seluruh rangkaian pembelajaran strategis bersama praktisi dan pakar muamalah.',
+    note: 'Harga Early Bird terbatas s.d. 25 Desember 2026 — pilihan ideal untuk mengikuti seluruh rangkaian seminar & workshop.',
     features: [
       'Booklet Lengkap (Roadshow, Webinar, Sharing Session & Hari-H)',
       'Sesi Konsultasi Bisnis',
@@ -262,12 +264,13 @@ export const TICKET_TIERS: TicketTier[] = [
   {
     id: 'vip',
     name: 'VIP',
-    badge: 'Exclusive Value',
+    badge: 'VIP Early Bird · Terbatas',
     normalPrice: 'Rp1.100.000',
     specialPrice: 'Rp899.000',
+    savingsLabel: 'Hemat Rp201.000',
     purchaseUrl:
       'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=4748baad-719f-48d0-9e97-6a181ecce67e',
-    note: 'Pengalaman prioritas dengan akses front row, pendampingan lebih intensif, serta keuntungan eksklusif kolaborator.',
+    note: 'Harga Early Bird terbatas s.d. 25 Desember 2026 — kursi terdepan, konsultasi 2x lipat & fitur eksklusif kolaborator.',
     features: [
       'Semua Benefit Tiket Reguler',
       'Tempat Duduk Prioritas Barisan Depan (Front Row)',

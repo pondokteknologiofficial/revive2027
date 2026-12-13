@@ -7,7 +7,6 @@ import {
   Crown,
   Flame,
   MapPin,
-  Sparkles,
   Ticket,
   X,
 } from 'lucide-react'
@@ -82,7 +81,7 @@ export function EarlyBirdPopup({ open, onClose }: EarlyBirdPopupProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] bg-[#040d1b]/82 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+          className="fixed inset-0 z-[100] bg-[#040d1b]/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="early-bird-modal-title"
@@ -112,17 +111,20 @@ export function EarlyBirdPopup({ open, onClose }: EarlyBirdPopupProps) {
             <BloomingCornerFloral position="top-left" tone="gold" />
             <BloomingCornerFloral position="bottom-right" tone="gold" />
 
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Tutup penawaran Early Bird"
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 z-30 w-9 h-9 rounded-full bg-cream/10 hover:bg-gold text-gold hover:text-emerald-deep border border-gold/45 flex items-center justify-center transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
+            {/* High-Contrast Sticky Close Bar (always visible & unmistakable on mobile/desktop) */}
+            <div className="sticky top-0 z-30 flex justify-end px-4 pt-3.5 sm:px-6 sm:pt-4 pointer-events-none">
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Tutup penawaran Early Bird"
+                className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-white hover:bg-[#f4f1ea] text-[#071529] border-2 border-gold px-4 py-2 font-body text-xs font-extrabold uppercase tracking-wider shadow-[0_8px_24px_rgba(0,0,0,0.55)] transition-transform hover:scale-105 cursor-pointer"
+              >
+                <span>Tutup</span>
+                <X className="w-4 h-4 stroke-[2.5]" />
+              </button>
+            </div>
 
-            <div className="relative z-10 p-5 sm:p-7 md:p-9">
+            <div className="relative z-10 px-5 pb-6 pt-1 sm:px-7 sm:pb-7 md:px-9 md:pb-9">
               {/* Top Header: Limited Early Bird Badge & Headline */}
               <div className="text-center max-w-2xl mx-auto mb-6">
                 <div className="inline-flex items-center gap-2 rounded-full bg-gold/15 border border-gold/50 px-4 py-1.5 mb-3">
@@ -303,10 +305,10 @@ export function EarlyBirdPopup({ open, onClose }: EarlyBirdPopupProps) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="inline-flex items-center gap-1.5 font-body text-xs font-semibold text-gold hover:text-cream transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-lg bg-white/15 hover:bg-white/25 border border-white/40 px-4 py-2 font-body text-xs font-semibold text-white transition-colors cursor-pointer"
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Jelajahi Detail Acara di Website
+                  <X className="w-3.5 h-3.5" />
+                  Tutup Pop-Up &amp; Lihat Website
                 </button>
               </div>
             </div>

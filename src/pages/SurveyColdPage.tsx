@@ -193,7 +193,7 @@ export function SurveyColdPage() {
           </div>
           <div>
             <label className="block font-body text-xs font-bold uppercase tracking-wider text-emerald-deep/80 mb-1.5">
-              No. WhatsApp (Untuk Undangan VIP) <span className="text-red-500">*</span>
+              No. WhatsApp <span className="text-red-500">*</span>
             </label>
             <input
               type="tel"

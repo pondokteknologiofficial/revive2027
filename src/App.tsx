@@ -29,6 +29,12 @@ const EInvitationNetworkingQrPage = lazy(() =>
 const EInvitationCsPage = lazy(() =>
   import('./pages/EInvitationCsPage').then((m) => ({ default: m.EInvitationCsPage })),
 )
+const SurveyAlumniPage = lazy(() =>
+  import('./pages/SurveyAlumniPage').then((m) => ({ default: m.SurveyAlumniPage })),
+)
+const SurveyColdPage = lazy(() =>
+  import('./pages/SurveyColdPage').then((m) => ({ default: m.SurveyColdPage })),
+)
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -45,6 +51,7 @@ function DocumentMetaUpdater() {
 
   useEffect(() => {
     const isInvitationRoute = pathname.startsWith('/e-invitation')
+    const isHiddenRoute = isInvitationRoute || pathname.startsWith('/survei')
 
     if (pathname === '/') {
       document.title = 'Shafiyah Preneur'
@@ -64,12 +71,16 @@ function DocumentMetaUpdater() {
       document.title = 'QR Direktori Relasi | Shafiyah Preneur'
     } else if (pathname === '/e-invitation/cs') {
       document.title = 'Dashboard Follow-Up CS | Shafiyah Preneur'
+    } else if (pathname === '/survei/alumni') {
+      document.title = 'Survei Alumni Pra-Event REVIVE #3 | Shafiyah Preneur'
+    } else if (pathname === '/survei/riset') {
+      document.title = 'Riset Kebutuhan Pengusaha Muslim REVIVE #3 | Shafiyah Preneur'
     } else if (isInvitationRoute) {
       document.title = 'Undangan | Shafiyah Preneur'
     }
 
     let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
-    if (isInvitationRoute) {
+    if (isHiddenRoute) {
       if (!robotsMeta) {
         robotsMeta = document.createElement('meta')
         robotsMeta.name = 'robots'
@@ -87,15 +98,29 @@ function DocumentMetaUpdater() {
 function AppLayout() {
   const { pathname } = useLocation()
   const isStandaloneInvitation = pathname.startsWith('/e-invitation')
+  const isStandaloneSurvey = pathname.startsWith('/survei')
+  const isHiddenStandalone = isStandaloneInvitation || isStandaloneSurvey
   const [earlyBirdOpen, setEarlyBirdOpen] = useState(false)
 
   useEffect(() => {
-    if (isStandaloneInvitation) return
+    if (isHiddenStandalone) return
     const timer = window.setTimeout(() => {
       setEarlyBirdOpen(true)
     }, 350)
     return () => window.clearTimeout(timer)
-  }, []) // Run once on initial website entry; never on /e-invitation routes
+  }, []) // Run once on initial website entry; never on hidden routes
+
+  if (isStandaloneSurvey) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#061427]" />}>
+        <Routes>
+          <Route path="/survei/alumni" element={<SurveyAlumniPage />} />
+          <Route path="/survei/riset" element={<SurveyColdPage />} />
+          <Route path="*" element={<Navigate to="/survei/riset" replace />} />
+        </Routes>
+      </Suspense>
+    )
+  }
 
   if (isStandaloneInvitation) {
     return (

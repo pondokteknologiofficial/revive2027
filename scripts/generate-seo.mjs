@@ -231,52 +231,70 @@ async function main() {
     const baseUrl = SITE_CONFIG.siteUrl
     const todayIso = new Date().toISOString().slice(0, 10)
 
-    // 1. robots.txt — explicitly allow search engines & AI crawlers, exclude hidden e-invitation paths
+    // 1. robots.txt — explicitly allow search engines & AI crawlers, exclude hidden paths
     const robotsTxt = `# Official robots.txt for ${SITE_CONFIG.siteUrl}
 User-agent: *
 Allow: /
 Disallow: /e-invitation
 Disallow: /e-invitation/
+Disallow: /survei
+Disallow: /survei/
 
 User-agent: Googlebot
 Allow: /
 Disallow: /e-invitation
 Disallow: /e-invitation/
+Disallow: /survei
+Disallow: /survei/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /e-invitation
 Disallow: /e-invitation/
+Disallow: /survei
+Disallow: /survei/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /e-invitation
 Disallow: /e-invitation/
+Disallow: /survei
+Disallow: /survei/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /e-invitation
 Disallow: /e-invitation/
+Disallow: /survei
+Disallow: /survei/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /e-invitation
 Disallow: /e-invitation/
+Disallow: /survei
+Disallow: /survei/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /e-invitation
 Disallow: /e-invitation/
+Disallow: /survei
+Disallow: /survei/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /e-invitation
 Disallow: /e-invitation/
+Disallow: /survei
+Disallow: /survei/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /e-invitation
 Disallow: /e-invitation/
+Disallow: /survei
+Disallow: /survei/
 
 Sitemap: ${baseUrl}/sitemap.xml
 `

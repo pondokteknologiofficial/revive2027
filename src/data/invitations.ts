@@ -12,6 +12,8 @@ export interface InvitationConfig {
   mapsQuery: string
   mapsLink: string
   activities: string[]
+  speakers?: string[]
+  exclusiveBenefit?: string
   openingTitle: string
   openingText: string
   thanksTitle: string
@@ -42,7 +44,21 @@ export const DEFAULT_INVITATION: InvitationConfig = {
     'Jl. Tegal Gendu No.28, Prenggan, Kec. Kotagede, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55173',
   mapsQuery: 'Sekar Kedhaton Restaurant Yogyakarta',
   mapsLink: 'https://maps.google.com/?q=Sekar+Kedhaton+Restaurant+Yogyakarta',
-  activities: ['Sharing Session', 'Financing Insight', 'Collaborative Networking', 'Casual Dining'],
+  activities: [
+    'Business & Sharia Insights',
+    'Sharia Financing',
+    'Business Networking & Collaboration',
+    'Casual Dining',
+  ],
+  speakers: [
+    'Ustadz Muhammad Abduh Tuasikal',
+    'Coach Wulan',
+    'Rizki Indriananta — General Manager Suzuki',
+    'Manager Ayam Penyet Surabaya',
+    'Manager Bank Syariah Indonesia (BSI)',
+  ],
+  exclusiveBenefit:
+    'GRATIS! Dapatkan cashback tambahan + harga Early Bird untuk tiket REVIVE #3, lengkap dengan program Business Matchmaking, 30 Hari Mentoring & 90 Hari Evaluasi Bisnis.',
   openingTitle: 'Assalamu’alaikum Warahmatullahi Wabarakatuh',
   openingText:
     'Dengan memohon rahmat dan ridha Allah Subhanahu wa Ta’ala, kami mengundang Bapak/Ibu/Saudara/i untuk berkenan hadir dalam Road to REVIVE #3: Gathering Entrepreneur #2 bertema "Bisnis Berkah, Rezeki Berlimpah — Membangun Fondasi Keberkahan Pada Bisnis". Sebuah ruang silaturahmi hangat untuk mempererat ukhuwah, berbagi wawasan bisnis & keuangan syariah, dan bertumbuh bersama ekosistem pengusaha Muslim.',

@@ -734,10 +734,29 @@ export function EInvitationPage() {
                     </div>
                   </div>
 
+                  {invitation.speakers && invitation.speakers.length > 0 && (
+                    <div className="pt-4 border-t border-border">
+                      <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-3">
+                        Narasumber
+                      </p>
+                      <ul className="space-y-1.5">
+                        {invitation.speakers.map((speaker, idx) => (
+                          <li
+                            key={idx}
+                            className="flex items-start gap-2 font-body text-xs sm:text-sm text-emerald-deep/85"
+                          >
+                            <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+                            <span>{speaker}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
                   {invitation.activities.length > 0 && (
                     <div className="pt-4 border-t border-border">
                       <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-3">
-                        Activities
+                        Apa yang Anda Dapatkan
                       </p>
                       <div className="flex flex-wrap gap-2">
                         {invitation.activities.map((activity, idx) => (
@@ -748,6 +767,19 @@ export function EInvitationPage() {
                             {activity}
                           </span>
                         ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {invitation.exclusiveBenefit && (
+                    <div className="pt-4 border-t border-border">
+                      <div className="rounded-xl bg-gold/15 border border-gold/40 p-4">
+                        <p className="font-body text-[11px] uppercase tracking-[0.16em] text-emerald-deep font-bold mb-1">
+                          Benefit Eksklusif Peserta Gathering
+                        </p>
+                        <p className="font-body text-xs sm:text-sm text-emerald-deep/85 leading-relaxed">
+                          {invitation.exclusiveBenefit}
+                        </p>
                       </div>
                     </div>
                   )}

@@ -19,6 +19,7 @@ import { useEffect, useMemo, useState, type ChangeEvent } from 'react'
 import { Link } from 'react-router-dom'
 import {
   DEFAULT_INVITATION,
+  encodeHiddenPhone,
   encodeInvitationPayload,
   type InvitationConfig,
 } from '../data/invitations'
@@ -32,6 +33,15 @@ interface GuestRow {
   id: string
   name: string
   org: string
+  wa: string
+}
+
+function normalizeWaNumber(raw: string): string {
+  const digits = raw.replace(/\D/g, '')
+  if (!digits) return ''
+  if (digits.startsWith('0')) return `62${digits.slice(1)}`
+  if (digits.startsWith('8')) return `62${digits}`
+  return digits
 }
 
 function AttendanceCardPreview({
@@ -85,7 +95,7 @@ function toSlug(name: string): string {
 }
 
 export function EInvitationBuilderPage() {
-  const [builderMode, setBuilderMode] = useState<'cards' | 'links'>('cards')
+  const [builderMode, setBuilderMode] = useState<'cards' | 'links'>('links')
   const [useCustomEvent, setUseCustomEvent] = useState(false)
   const [config, setConfig] = useState<InvitationConfig>({ ...DEFAULT_INVITATION })
   const [activitiesText, setActivitiesText] = useState(DEFAULT_INVITATION.activities.join(', '))
@@ -94,11 +104,12 @@ export function EInvitationBuilderPage() {
 
   const [singleName, setSingleName] = useState('')
   const [singleOrg, setSingleOrg] = useState('')
+  const [singleWa, setSingleWa] = useState('')
   const [bulkInput, setBulkInput] = useState(
-    'Bpk. Ryan Firmansyah | Pondok Teknologi\nIbu Siti Aminah | Divisi Kemitraan',
+    'Bpk. Ryan Firmansyah | Pondok Teknologi | 081234567890\nIbu Siti Aminah | Divisi Kemitraan | 085712345678',
   )
   const [guests, setGuests] = useState<GuestRow[]>([
-    { id: '1', name: 'Bpk. Ryan Firmansyah', org: 'Pondok Teknologi' },
+    { id: '1', name: 'Bpk. Ryan Firmansyah', org: 'Pondok Teknologi', wa: '081234567890' },
   ])
   const [copiedId, setCopiedId] = useState<string | null>(null)
 
@@ -131,6 +142,10 @@ export function EInvitationBuilderPage() {
     if (guest.org.trim()) {
       params.set('org', guest.org.trim())
     }
+    const hiddenPhone = encodeHiddenPhone(guest.wa)
+    if (hiddenPhone) {
+      params.set('k', hiddenPhone)
+    }
     if (useCustomEvent && encodedCustomData) {
       params.set('d', encodedCustomData)
     }
@@ -142,7 +157,7 @@ export function EInvitationBuilderPage() {
   const buildWhatsAppMessage = (guest: GuestRow) => {
     const url = buildGuestUrl(guest)
     const orgLine = guest.org.trim() ? `\n${guest.org.trim()}` : ''
-    return `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nKepada Yth.\n*${guest.name.trim()}*${orgLine}\n\nDengan hormat kami mengundang Bapak/Ibu untuk hadir pada acara:\n*${config.eyebrow} — ${config.title}*\n📅 ${config.dateDisplay}\n⏰ ${config.timeDisplay}\n📍 ${config.venue}${config.venueRoom ? ` (${config.venueRoom})` : ''}\n\nSilakan buka tautan e-invitation berikut:\n${url}\n\nAtas perhatian dan kehadirannya, kami ucapkan terima kasih.`
+    return `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nKepada Yth.\n*${guest.name.trim()}*${orgLine}\n\nDengan hormat kami mengundang Bapak/Ibu untuk hadir pada acara:\n*${config.eyebrow} — ${config.title}*\n📅 ${config.dateDisplay}\n⏰ ${config.timeDisplay}\n📍 ${config.venue}${config.venueRoom ? ` (${config.venueRoom})` : ''}\n\nPada tautan undangan di bawah ini sudah tersedia *Barcode / QR Kehadiran* yang dapat langsung ditunjukkan di meja among tamu saat acara berlangsung:\n${url}\n\nAtas perhatian dan kehadirannya, kami ucapkan jazakumullahu khairan katsiran.`
   }
 
   const activeInvitation: InvitationConfig = useMemo(() => {
@@ -161,6 +176,7 @@ export function EInvitationBuilderPage() {
       code: `${cleanPrefix}${String(idx + 1).padStart(3, '0')}`,
       name: g.name,
       org: g.org,
+      wa: g.wa,
     }))
   }, [guests, codePrefix])
 
@@ -215,11 +231,17 @@ export function EInvitationBuilderPage() {
   const addSingleGuest = () => {
     if (!singleName.trim()) return
     setGuests((prev) => [
-      { id: String(Date.now()), name: singleName.trim(), org: singleOrg.trim() },
+      {
+        id: String(Date.now()),
+        name: singleName.trim(),
+        org: singleOrg.trim(),
+        wa: singleWa.trim(),
+      },
       ...prev,
     ])
     setSingleName('')
     setSingleOrg('')
+    setSingleWa('')
   }
 
   const parseBulkLines = (rawText: string): GuestRow[] => {
@@ -229,33 +251,45 @@ export function EInvitationBuilderPage() {
       .filter(Boolean)
     if (!lines.length) return []
 
+    const looksLikePhone = (val: string) => /^(\+?62|0?8)[\d\s-]{6,}$/.test(val.trim())
+
     return lines.map((line, i) => {
       let namePart = line
       let orgPart = ''
+      let waPart = ''
+      let parts: string[] = []
       if (line.includes('\t')) {
-        const parts = line.split('\t')
-        namePart = (parts[0] || '').trim()
-        orgPart = (parts[1] || '').trim()
+        parts = line.split('\t')
       } else if (line.includes('|')) {
-        const parts = line.split('|')
-        namePart = (parts[0] || '').trim()
-        orgPart = (parts[1] || '').trim()
+        parts = line.split('|')
       } else if (line.includes(';')) {
-        const parts = line.split(';')
-        namePart = (parts[0] || '').trim()
-        orgPart = (parts[1] || '').trim()
+        parts = line.split(';')
       } else if (line.includes(',')) {
-        // Handle simple 2-column CSV while ignoring titles like "S.E., M.Sc." only if quoted or single comma
-        const parts = line.split(',')
-        if (parts.length === 2) {
-          namePart = (parts[0] || '').trim()
-          orgPart = (parts[1] || '').trim()
+        const commaParts = line.split(',')
+        if (commaParts.length === 2 || commaParts.length === 3) {
+          parts = commaParts
         }
       }
+
+      if (parts.length > 0) {
+        namePart = (parts[0] || '').trim()
+        const second = (parts[1] || '').trim()
+        const third = (parts[2] || '').trim()
+        if (parts.length >= 3) {
+          orgPart = second
+          waPart = third
+        } else if (looksLikePhone(second)) {
+          waPart = second
+        } else {
+          orgPart = second
+        }
+      }
+
       return {
         id: `${Date.now()}-${i}`,
         name: namePart || 'Tamu Undangan',
         org: orgPart,
+        wa: waPart,
       }
     })
   }
@@ -277,15 +311,25 @@ export function EInvitationBuilderPage() {
   }
 
   const copyAllForSpreadsheet = () => {
-    const rows = guests.map((g) => `${g.name}\t${g.org}\t${buildGuestUrl(g)}`).join('\n')
+    const rows = guests
+      .map((g) => `${g.name}\t${g.org}\t${g.wa}\t${buildGuestUrl(g)}`)
+      .join('\n')
     void handleCopy('all-links', rows)
   }
 
   const downloadCsv = () => {
     const esc = (val: string) => `"${val.replace(/"/g, '""')}"`
-    const header = ['Nama Tamu', 'Organisasi/Divisi', 'Link Undangan', 'Pesan WhatsApp'].map(esc).join(',')
+    const header = [
+      'Nama Tamu',
+      'Organisasi/Divisi',
+      'No. WhatsApp',
+      'Link Undangan (+ QR Pass)',
+      'Pesan WhatsApp',
+    ]
+      .map(esc)
+      .join(',')
     const rows = guests.map((g) =>
-      [g.name, g.org, buildGuestUrl(g), buildWhatsAppMessage(g)].map(esc).join(','),
+      [g.name, g.org, g.wa, buildGuestUrl(g), buildWhatsAppMessage(g)].map(esc).join(','),
     )
     const csvContent = `\uFEFF${[header, ...rows].join('\r\n')}`
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
@@ -329,18 +373,6 @@ export function EInvitationBuilderPage() {
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => setBuilderMode('cards')}
-              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-body text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                builderMode === 'cards'
-                  ? 'bg-emerald-deep text-cream shadow-md border border-gold/50'
-                  : 'bg-white/80 text-emerald-deep border border-emerald-deep/15 hover:bg-white'
-              }`}
-            >
-              <QrCode className="w-4 h-4 text-gold" />
-              Kartu Kehadiran (QR Pass)
-            </button>
-            <button
-              type="button"
               onClick={() => setBuilderMode('links')}
               className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-body text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                 builderMode === 'links'
@@ -349,7 +381,19 @@ export function EInvitationBuilderPage() {
               }`}
             >
               <Link2 className="w-4 h-4 text-gold" />
-              Link E-Invitation
+              Link E-Invitation (+ QR Kehadiran)
+            </button>
+            <button
+              type="button"
+              onClick={() => setBuilderMode('cards')}
+              className={`inline-flex items-center gap-2 rounded-xl px-5 py-2.5 font-body text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                builderMode === 'cards'
+                  ? 'bg-emerald-deep text-cream shadow-md border border-gold/50'
+                  : 'bg-white/80 text-emerald-deep border border-emerald-deep/15 hover:bg-white'
+              }`}
+            >
+              <QrCode className="w-4 h-4 text-gold" />
+              Kartu PNG Terpisah (Opsional)
             </button>
             <Link
               to="/e-invitation/scanner"
@@ -587,9 +631,14 @@ export function EInvitationBuilderPage() {
 
         {/* Step 2: Guest Input */}
         <div className="bg-white/75 border border-emerald-deep/15 rounded-2xl p-6 sm:p-8 shadow-sm mb-8">
-          <h2 className="font-display text-xl font-bold text-emerald-deep mb-4">
-            2. Tambah Nama Tamu &amp; Organisasi / Divisi (Opsional)
+          <h2 className="font-display text-xl font-bold text-emerald-deep mb-1">
+            2. Tambah Nama Tamu, Organisasi &amp; No. WhatsApp
           </h2>
+          <p className="font-body text-xs text-emerald-deep/65 mb-4">
+            Nomor WA otomatis <strong>disembunyikan</strong> di halaman undangan, namun tetap tersimpan
+            aman di dalam QR Code untuk scanner among tamu. Bila Organisasi atau No. WA dikosongkan,
+            petugas scanner akan diminta melengkapinya secara manual di lokasi.
+          </p>
 
           <div className="grid sm:grid-cols-12 gap-3 mb-6">
             <input
@@ -597,36 +646,43 @@ export function EInvitationBuilderPage() {
               value={singleName}
               onChange={(e) => setSingleName(e.target.value)}
               placeholder="Nama Tamu (cth: Bpk. Ryan Firmansyah)"
-              className="sm:col-span-5 rounded-lg border border-emerald-deep/20 bg-white px-3.5 py-2.5 text-sm font-body"
+              className="sm:col-span-4 rounded-lg border border-emerald-deep/20 bg-white px-3.5 py-2.5 text-sm font-body"
             />
             <input
               type="text"
               value={singleOrg}
               onChange={(e) => setSingleOrg(e.target.value)}
-              placeholder="Organisasi / Divisi (Opsional)"
-              className="sm:col-span-4 rounded-lg border border-emerald-deep/20 bg-white px-3.5 py-2.5 text-sm font-body"
+              placeholder="Organisasi / Bisnis (Opsional)"
+              className="sm:col-span-3 rounded-lg border border-emerald-deep/20 bg-white px-3.5 py-2.5 text-sm font-body"
+            />
+            <input
+              type="tel"
+              value={singleWa}
+              onChange={(e) => setSingleWa(e.target.value)}
+              placeholder="No. WA (Opsional, cth: 0812...)"
+              className="sm:col-span-3 rounded-lg border border-emerald-deep/20 bg-white px-3.5 py-2.5 text-sm font-body"
             />
             <button
               type="button"
               onClick={addSingleGuest}
-              className="sm:col-span-3 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-deep text-cream font-body text-xs font-semibold uppercase tracking-wider px-4 py-2.5 hover:bg-emerald-dark transition-colors cursor-pointer"
+              className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-deep text-cream font-body text-xs font-semibold uppercase tracking-wider px-4 py-2.5 hover:bg-emerald-dark transition-colors cursor-pointer"
             >
               <Plus className="w-4 h-4 text-gold" />
-              Tambah Tamu
+              Tambah
             </button>
           </div>
 
           <div className="pt-5 border-t border-emerald-deep/10">
             <label className="block font-body text-xs font-semibold text-emerald-deep/75 mb-2">
-              Import Massal 100+ Tamu Sekaligus (langsung Copy-Paste dari Excel / Google Sheets,
-              atau pisahkan dengan <code className="px-1 py-0.5 rounded bg-emerald-deep/10">|</code>{' '}
+              Import Massal 100+ Tamu Sekaligus (langsung Copy-Paste 3 kolom dari Excel / Google
+              Sheets, atau pisahkan dengan <code className="px-1 py-0.5 rounded bg-emerald-deep/10">|</code>{' '}
               atau <code className="px-1 py-0.5 rounded bg-emerald-deep/10">;</code>):
             </label>
             <textarea
               rows={4}
               value={bulkInput}
               onChange={(e) => setBulkInput(e.target.value)}
-              placeholder={'Bpk. Ryan Firmansyah | Pondok Teknologi\nIbu Siti Aminah | Divisi Kemitraan'}
+              placeholder={'Bpk. Ryan Firmansyah | Pondok Teknologi | 081234567890\nIbu Siti Aminah | Divisi Kemitraan | 085712345678'}
               className="w-full rounded-lg border border-emerald-deep/20 bg-white px-3.5 py-2.5 text-sm font-body mb-3"
             />
             <div className="flex flex-wrap items-center gap-3">
@@ -803,6 +859,10 @@ export function EInvitationBuilderPage() {
           {guests.map((guest) => {
             const url = buildGuestUrl(guest)
             const waText = buildWhatsAppMessage(guest)
+            const directWaNum = normalizeWaNumber(guest.wa)
+            const waHref = directWaNum
+              ? `https://wa.me/${directWaNum}?text=${encodeURIComponent(waText)}`
+              : `https://wa.me/?text=${encodeURIComponent(waText)}`
             return (
               <div
                 key={guest.id}
@@ -815,6 +875,16 @@ export function EInvitationBuilderPage() {
                     </p>
                     {guest.org && (
                       <p className="font-body text-xs text-gold font-semibold">{guest.org}</p>
+                    )}
+                    {guest.wa ? (
+                      <p className="font-body text-[11px] text-emerald-deep/65 mt-0.5">
+                        WA: <span className="font-mono">{guest.wa}</span>{' '}
+                        <span className="text-emerald-deep/45">(tersembunyi di undangan · ada di QR)</span>
+                      </p>
+                    ) : (
+                      <p className="font-body text-[11px] text-amber-700/80 mt-0.5">
+                        No. WA kosong — petugas scanner akan melengkapi saat scan
+                      </p>
                     )}
                   </div>
                   <button
@@ -869,13 +939,13 @@ export function EInvitationBuilderPage() {
                   </button>
 
                   <a
-                    href={`https://wa.me/?text=${encodeURIComponent(waText)}`}
+                    href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#153661] text-cream font-body text-xs font-semibold px-4 py-2 hover:bg-[#0e2747] transition-colors"
                   >
                     <Send className="w-3.5 h-3.5 text-gold" />
-                    Kirim WA
+                    {directWaNum ? 'Kirim Langsung ke WA Tamu' : 'Kirim WA'}
                   </a>
 
                   <a

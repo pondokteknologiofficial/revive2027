@@ -324,11 +324,10 @@ export function EInvitationScannerPage() {
         window.clearTimeout(resetTimerRef.current)
       }
 
+      const isGenericCode = /^(tamu|scan|link|manual|inv)$/i.test(parsed.code)
       const existing = logs.find(
         (item) =>
-          (parsed.code !== 'TAMU' &&
-            parsed.code !== 'SCAN' &&
-            item.code.toLowerCase() === parsed.code.toLowerCase()) ||
+          (!isGenericCode && item.code.toLowerCase() === parsed.code.toLowerCase()) ||
           item.name.toLowerCase() === parsed.name.toLowerCase(),
       )
 
@@ -354,17 +353,34 @@ export function EInvitationScannerPage() {
         return
       }
 
+      const cleanName = parsed.name.trim()
+      const cleanOrg = parsed.org.trim()
+      const cleanWa = (parsed.wa || '').trim()
+
+      // If all 3 fields (Nama, Organisasi, No. WA) are already embedded in the QR, check in immediately;
+      // otherwise open manual completion prompt for the missing field(s).
+      if (cleanName && cleanOrg && cleanWa) {
+        finalizeCheckin({
+          code: parsed.code,
+          name: cleanName,
+          org: cleanOrg,
+          wa: cleanWa,
+          source: 'Scan QR Otomatis (Data Lengkap)',
+        })
+        return
+      }
+
       if (soundEnabled) playChime('prompt')
       setScanResult(null)
       setPendingError('')
       setPendingScan({
         code: parsed.code,
-        name: parsed.name,
-        org: parsed.org,
-        wa: parsed.wa || '',
+        name: cleanName,
+        org: cleanOrg,
+        wa: cleanWa,
       })
     },
-    [logs, preventDuplicate, soundEnabled, scheduleResetToIdle, focusScannerInput],
+    [logs, preventDuplicate, soundEnabled, finalizeCheckin, scheduleResetToIdle, focusScannerInput],
   )
 
   const handleScanSubmit = (e: FormEvent) => {

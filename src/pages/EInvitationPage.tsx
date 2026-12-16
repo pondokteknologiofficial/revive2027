@@ -5,6 +5,7 @@ import {
   CalendarClock,
   CheckCircle2,
   Clock,
+  Download,
   ExternalLink,
   HeartHandshake,
   Home,
@@ -12,19 +13,27 @@ import {
   MailOpen,
   MapPin,
   MessageCircle,
+  QrCode,
   Send,
   Sparkles,
   XCircle,
 } from 'lucide-react'
+import QRCode from 'qrcode'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { BloomingCornerFloral, BloomingFlowerDivider } from '../components/BloomingBotanicals'
 import {
   DEFAULT_INVITATION,
+  decodeHiddenPhone,
   decodeInvitationPayload,
+  deriveGuestCode,
   formatGuestFromSlug,
   type InvitationConfig,
 } from '../data/invitations'
+import {
+  buildAttendanceQrPayload,
+  renderAttendanceCardBlob,
+} from '../utils/attendanceCard'
 
 type SectionKey = 'opening' | 'acara' | 'maps' | 'thanks'
 
@@ -74,8 +83,11 @@ export function EInvitationPage() {
 
   const openingRef = useRef<HTMLElement>(null)
   const acaraRef = useRef<HTMLElement>(null)
+  const qrPassRef = useRef<HTMLDivElement>(null)
   const mapsRef = useRef<HTMLElement>(null)
   const thanksRef = useRef<HTMLElement>(null)
+  const [qrDataUrl, setQrDataUrl] = useState('')
+  const [downloadingPass, setDownloadingPass] = useState(false)
 
   const invitation: InvitationConfig = useMemo(() => {
     const encoded = searchParams.get('d')
@@ -106,6 +118,81 @@ export function EInvitationPage() {
       ''
     )
   }, [searchParams])
+
+  // WhatsApp number is intentionally decoded only for QR attendance & hidden RSVP payload;
+  // NEVER displayed visibly on the invitation page.
+  const guestWa = useMemo(() => {
+    return (
+      decodeHiddenPhone(searchParams.get('k')) ||
+      searchParams.get('wa')?.trim() ||
+      ''
+    )
+  }, [searchParams])
+
+  const attendanceCode = useMemo(() => {
+    return (
+      searchParams.get('code')?.trim() ||
+      deriveGuestCode(guestName, guestOrg, guestWa)
+    )
+  }, [searchParams, guestName, guestOrg, guestWa])
+
+  const qrPayload = useMemo(
+    () =>
+      buildAttendanceQrPayload({
+        code: attendanceCode,
+        name: guestName,
+        org: guestOrg,
+        wa: guestWa,
+      }),
+    [attendanceCode, guestName, guestOrg, guestWa],
+  )
+
+  useEffect(() => {
+    let active = true
+    void QRCode.toDataURL(qrPayload, {
+      errorCorrectionLevel: 'M',
+      margin: 2,
+      width: 360,
+      color: {
+        dark: '#0a1b33',
+        light: '#ffffff',
+      },
+    })
+      .then((url) => {
+        if (active) setQrDataUrl(url)
+      })
+      .catch(() => undefined)
+    return () => {
+      active = false
+    }
+  }, [qrPayload])
+
+  const handleDownloadQrPass = async () => {
+    if (downloadingPass) return
+    setDownloadingPass(true)
+    try {
+      const blob = await renderAttendanceCardBlob(
+        {
+          id: attendanceCode,
+          code: attendanceCode,
+          name: guestName,
+          org: guestOrg,
+          wa: guestWa,
+        },
+        invitation,
+      )
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `Kartu-Kehadiran-${attendanceCode}.png`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+    } finally {
+      setDownloadingPass(false)
+    }
+  }
 
   const [countdown, setCountdown] = useState<TimeRemaining>(() =>
     getRemaining(invitation.dateISO),
@@ -231,6 +318,7 @@ export function EInvitationPage() {
       timestamp: new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' }),
       guestName,
       guestOrg: guestOrg || '-',
+      guestWhatsapp: guestWa || '-',
       status: rsvpStatus,
       note: rsvpNote.trim() || '-',
       eventTitle: `${invitation.eyebrow} — ${invitation.title}`,
@@ -450,9 +538,17 @@ export function EInvitationPage() {
                     <p className="font-display italic text-base sm:text-lg text-gold mb-3">
                       {invitation.openingTitle}
                     </p>
-                    <p className="font-body text-sm sm:text-base text-cream/85 leading-relaxed">
+                    <p className="font-body text-sm sm:text-base text-cream/85 leading-relaxed mb-6">
                       {invitation.openingText}
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => qrPassRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+                      className="inline-flex items-center gap-2 rounded-full bg-gold text-emerald-deep font-body text-xs font-bold uppercase tracking-wider px-5 py-2.5 hover:bg-gold/90 transition-colors cursor-pointer shadow-md"
+                    >
+                      <QrCode className="w-4 h-4" />
+                      Lihat Barcode / QR Kehadiran
+                    </button>
                   </div>
                 </motion.div>
 
@@ -655,6 +751,73 @@ export function EInvitationPage() {
                       </div>
                     </div>
                   )}
+                </motion.div>
+
+                {/* Embedded Attendance QR Pass Card (No. WA kept hidden from UI) */}
+                <motion.div
+                  ref={qrPassRef}
+                  id="qr-kehadiran"
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ duration: 0.55 }}
+                  className="mt-6 relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#061427] via-[#0c2342] to-[#051121] text-cream p-6 sm:p-8 border-2 border-gold/55 shadow-xl text-center"
+                >
+                  <div className="pointer-events-none absolute inset-2 rounded-xl border border-gold/20" />
+                  <div className="relative z-10">
+                    <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gold/15 border border-gold/45 text-gold font-body text-[10px] font-bold uppercase tracking-[0.2em] mb-3">
+                      <QrCode className="w-3.5 h-3.5" />
+                      Kartu Tanda Kehadiran · Among Tamu
+                    </span>
+
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-cream mb-1">
+                      {guestName}
+                    </h3>
+                    {guestOrg && (
+                      <p className="font-body text-xs sm:text-sm font-semibold text-gold mb-2">
+                        {guestOrg}
+                      </p>
+                    )}
+                    <p className="font-mono text-[11px] text-cream/60 mb-5">
+                      ID Tamu: {attendanceCode}
+                    </p>
+
+                    <div className="mx-auto w-52 h-52 sm:w-56 sm:h-56 rounded-2xl bg-white p-3 border-2 border-gold/60 shadow-lg flex items-center justify-center mb-5">
+                      {qrDataUrl ? (
+                        <img
+                          src={qrDataUrl}
+                          alt={`QR Kehadiran ${guestName}`}
+                          className="w-full h-full object-contain"
+                        />
+                      ) : (
+                        <Loader2 className="w-8 h-8 text-emerald-deep animate-spin" />
+                      )}
+                    </div>
+
+                    <p className="font-body text-xs sm:text-sm text-cream/80 max-w-md mx-auto leading-relaxed mb-5">
+                      Tunjukkan QR Code di atas pada <strong className="text-gold">Meja Among Tamu</strong>{' '}
+                      saat tiba di lokasi untuk proses scan kehadiran otomatis.
+                    </p>
+
+                    <button
+                      type="button"
+                      disabled={downloadingPass}
+                      onClick={handleDownloadQrPass}
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/60 bg-gold/15 hover:bg-gold hover:text-emerald-deep text-gold font-body text-xs font-bold uppercase tracking-wider px-5 py-2.5 transition-all cursor-pointer disabled:opacity-55"
+                    >
+                      {downloadingPass ? (
+                        <>
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          Menyiapkan Kartu PNG...
+                        </>
+                      ) : (
+                        <>
+                          <Download className="w-3.5 h-3.5" />
+                          Simpan Kartu QR (.PNG)
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </motion.div>
               </div>
             </section>

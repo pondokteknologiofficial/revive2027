@@ -1,11 +1,12 @@
 import QRCode from 'qrcode'
-import { formatGuestFromSlug, type InvitationConfig } from '../data/invitations'
+import { decodeHiddenPhone, formatGuestFromSlug, type InvitationConfig } from '../data/invitations'
 
 export interface AttendanceGuest {
   id: string
   code: string
   name: string
   org: string
+  wa?: string
 }
 
 export interface ParsedScanGuest {
@@ -18,13 +19,19 @@ export interface ParsedScanGuest {
 
 /**
  * Compact ASCII-safe payload embedded inside the 2D QR Code.
- * Contains ticket code + guest name + org so the scanner station works
- * instantaneously even for last-minute guests added directly in Builder.
+ * Contains ticket code + guest name + org + (hidden) WhatsApp number
+ * so the scanner reads all 3 fields instantaneously.
  */
-export function buildAttendanceQrPayload(guest: Pick<AttendanceGuest, 'code' | 'name' | 'org'>): string {
+export function buildAttendanceQrPayload(
+  guest: Pick<AttendanceGuest, 'code' | 'name' | 'org' | 'wa'>,
+): string {
   const cleanCode = guest.code.trim() || 'RV001'
   const cleanName = guest.name.replace(/\|/g, ' ').trim() || 'Tamu Undangan'
   const cleanOrg = guest.org.replace(/\|/g, ' ').trim()
+  const cleanWa = (guest.wa || '').replace(/\|/g, ' ').trim()
+  if (cleanWa) {
+    return `RV|${cleanCode}|${cleanName}|${cleanOrg}|${cleanWa}`
+  }
   return cleanOrg ? `RV|${cleanCode}|${cleanName}|${cleanOrg}` : `RV|${cleanCode}|${cleanName}`
 }
 
@@ -80,6 +87,10 @@ export function parseScannedQrInput(rawInput: string): ParsedScanGuest | null {
         url.searchParams.get('divisi')?.trim() ||
         url.searchParams.get('instansi')?.trim() ||
         ''
+      const waParam =
+        decodeHiddenPhone(url.searchParams.get('k')) ||
+        url.searchParams.get('wa')?.trim() ||
+        ''
       const slugMatch = url.pathname.match(/\/e-invitation\/([^/]+)/i)
       const slugName = slugMatch?.[1] && slugMatch[1] !== 'checkin' && slugMatch[1] !== 'scanner'
         ? formatGuestFromSlug(slugMatch[1])
@@ -90,6 +101,7 @@ export function parseScannedQrInput(rawInput: string): ParsedScanGuest | null {
           code: url.searchParams.get('code')?.trim() || 'LINK',
           name,
           org: orgParam,
+          wa: waParam,
           raw: trimmed,
         }
       }

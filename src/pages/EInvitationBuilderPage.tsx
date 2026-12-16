@@ -1,6 +1,7 @@
 import JSZip from 'jszip'
 import {
   Check,
+  CheckCircle2,
   Copy,
   Download,
   ExternalLink,
@@ -9,6 +10,7 @@ import {
   MessageCircle,
   Plus,
   QrCode,
+  RotateCcw,
   ScanLine,
   Send,
   Sparkles,
@@ -23,6 +25,7 @@ import {
   encodeInvitationPayload,
   type InvitationConfig,
 } from '../data/invitations'
+import { formatWhatsappNumberForLink } from '../data/networkingGuests'
 import {
   renderAttendanceCardBlob,
   renderAttendanceCardDataUrl,
@@ -36,13 +39,139 @@ interface GuestRow {
   wa: string
 }
 
-function normalizeWaNumber(raw: string): string {
-  const digits = raw.replace(/\D/g, '')
-  if (!digits) return ''
-  if (digits.startsWith('0')) return `62${digits.slice(1)}`
-  if (digits.startsWith('8')) return `62${digits}`
-  return digits
+const BUILDER_WA_CAPTION_KEY = 'revive-builder-wa-caption-v1'
+const BUILDER_WA_MODE_KEY = 'revive-builder-wa-mode-v1'
+
+const DEFAULT_GLOBAL_WA_CAPTION = `Assalamu'alaikum Warahmatullahi Wabarakatuh.
+
+Dengan hormat kami mengundang Bapak/Ibu untuk hadir pada acara *ROAD TO REVIVE #3 — Gathering Entrepreneur #2*.
+
+Pada tautan undangan berikut sudah tersedia detail acara sekaligus *Barcode / QR Kehadiran* untuk ditunjukkan di meja among tamu:
+{link}
+
+Atas perhatian dan kehadirannya, kami ucapkan jazakumullahu khairan katsiran.`
+
+const MALE_NAME_TOKENS = new Set([
+  'abduh', 'abdul', 'abdullah', 'achmad', 'adi', 'aditya', 'agus', 'agung', 'ahadian',
+  'ahmad', 'akhmad', 'aldi', 'alfa', 'alfian', 'ali', 'alvin', 'amin', 'amir', 'andi',
+  'angga', 'anggoro', 'anto', 'anton', 'anwar', 'arief', 'arif', 'arifin', 'arman',
+  'arya', 'asep', 'aziz', 'bagas', 'bagus', 'bambang', 'bayu', 'beni', 'benny', 'bima',
+  'budi', 'cahyo', 'danang', 'dani', 'dedi', 'dedy', 'deni', 'dimas', 'doni', 'edi',
+  'eddy', 'eko', 'fajar', 'fachri', 'fadli', 'fahmi', 'faisal', 'fajar', 'farhan',
+  'farid', 'fauzan', 'fauzi', 'ferry', 'fery', 'firman', 'firmansyah', 'galih', 'gilang',
+  'habib', 'hadi', 'hafiz', 'hafizh', 'hakim', 'hamzah', 'hanafi', 'hanif', 'hari',
+  'haris', 'hary', 'haryogya', 'hasan', 'hendra', 'hendri', 'hendro', 'heru', 'hidayat',
+  'husain', 'husin', 'ibrahim', 'ichsan', 'ikhsan', 'ilham', 'imam', 'imron', 'indra',
+  'indriananta', 'iqbal', 'irfan', 'irwan', 'iskandar', 'ismail', 'ivan', 'joko', 'joni',
+  'kamal', 'khalid', 'kurniawan', 'lugas', 'lukman', 'luqman', 'lutfi', 'luthfi',
+  'malik', 'mansur', 'maulana', 'miftah', 'miftahul', 'mohamad', 'mohammad', 'muchammad',
+  'muhammad', 'mukhlis', 'mulyono', 'munir', 'musa', 'mustofa', 'nafis', 'naufal',
+  'nugroho', 'nurdin', 'pandu', 'prabowo', 'pratama', 'prayoga', 'putra', 'rachmat',
+  'rahmad', 'rahmat', 'rama', 'ramadhan', 'randi', 'rendi', 'rendra', 'rehan', 'reza',
+  'rian', 'ridho', 'ridwan', 'rifai', 'rifqi', 'riki', 'riko', 'rio', 'riski', 'rizal',
+  'rizki', 'rizky', 'rofiq', 'rohman', 'roni', 'roy', 'rudi', 'rudy', 'rusdi', 'ryan',
+  'saiful', 'salim', 'samsul', 'sandi', 'santoso', 'satria', 'setiawan', 'sholeh',
+  'sidiq', 'sigit', 'slamet', 'subhan', 'sugeng', 'suharto', 'sukardi', 'sulaiman',
+  'sumarno', 'supriadi', 'surya', 'sutrisno', 'syafiq', 'syahrul', 'syaiful', 'syarif',
+  'syukron', 'taufik', 'taufiq', 'teguh', 'toni', 'umar', 'usman', 'wahyu', 'waluyo',
+  'wawan', 'wibowo', 'widodo', 'wildan', 'wisnu', 'yanto', 'yayan', 'yoga', 'yogi',
+  'yohan', 'yusuf', 'yusron', 'zaenal', 'zainal', 'zaki', 'zaky', 'zul', 'zulkarnain',
+])
+
+const FEMALE_NAME_TOKENS = new Set([
+  'aisha', 'aisyah', 'aminah', 'ana', 'anggi', 'anggun', 'anida', 'anis', 'anisa',
+  'annisa', 'aprilia', 'ariani', 'arini', 'astuti', 'atika', 'aulia', 'ayu',
+  'ayuningtyas', 'bella', 'bunga', 'citra', 'desi', 'dessy', 'dewi', 'diah', 'dian',
+  'diana', 'dina', 'dinda', 'dini', 'elly', 'elsa', 'ely', 'endah', 'erni', 'eva',
+  'fadhilah', 'fadilah', 'fajarini', 'fajarrini', 'farah', 'farhanah', 'farida',
+  'fatimah', 'febri', 'febrianti', 'fira', 'fitri', 'fitria', 'fitriani', 'gita',
+  'hana', 'hani', 'hanifah', 'hanny', 'hartati', 'hasanah', 'helen', 'heni', 'hesti',
+  'hilda', 'ica', 'ida', 'ika', 'ike', 'indah', 'indri', 'intan', 'ira', 'irma',
+  'isnaini', 'ita', 'jana', 'jannah', 'karina', 'kartika', 'khadijah', 'khansa',
+  'khofifah', 'laila', 'laili', 'laras', 'latifah', 'leni', 'leny', 'lia', 'liana',
+  'lilis', 'lina', 'linda', 'lisa', 'listiani', 'lusiana', 'maimunah', 'marina',
+  'marwah', 'maryam', 'mawar', 'maya', 'mega', 'mei', 'melati', 'meli', 'mery', 'mia',
+  'mina', 'mira', 'mona', 'muflihah', 'mutia', 'mutiara', 'nabila', 'nada', 'nadia',
+  'nadya', 'nafila', 'naila', 'nana', 'nanda', 'neneng', 'neni', 'nia', 'niken', 'nila',
+  'nina', 'ningrum', 'nining', 'nisa', 'nita', 'nofi', 'nooryanti', 'nova', 'novelanda',
+  'novi', 'novia', 'novita', 'nurul', 'oktavia', 'oldyana', 'olivia', 'pariyantini',
+  'pipit', 'puji', 'puspita', 'putri', 'qonita', 'rahma', 'rahmawati', 'rani', 'ratih',
+  'ratna', 'rejeki', 'reni', 'reny', 'reti', 'retno', 'ria', 'riana', 'rika', 'rina',
+  'rini', 'riri', 'risma', 'rismi', 'rita', 'rosita', 'rossa', 'ruqayyah', 'safira',
+  'safitri', 'salma', 'salsabila', 'santi', 'sari', 'sarwi', 'sekar', 'selvi', 'septi',
+  'septiana', 'shafiyah', 'shinta', 'silvi', 'silvia', 'sinta', 'sisil', 'siska', 'siti',
+  'sri', 'srimulat', 'srri', 'suci', 'sulastri', 'sumara', 'sumiati', 'susanti', 'susi',
+  'syafa', 'syarifah', 'tanti', 'tari', 'tati', 'tia', 'tiara', 'tika', 'tina', 'tini',
+  'titik', 'titin', 'ulfa', 'ulfah', 'umi', 'ummi', 'utami', 'vera', 'veronica', 'vivi',
+  'wahyuni', 'wati', 'widya', 'wikan', 'wina', 'winda', 'windi', 'wiwiek', 'wiwin',
+  'wulan', 'wulandaru', 'yani', 'yanti', 'yasmin', 'yeni', 'yessi', 'yulia', 'yuliana',
+  'yulianti', 'yuni', 'yuniarti', 'yuniati', 'yunita', 'yunitasari', 'zahra', 'zahro',
+  'zainab', 'zulfina',
+])
+
+function detectGenderFromName(name: string): 'male' | 'female' | null {
+  const tokens = name
+    .toLowerCase()
+    .replace(/[^a-z\s]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+  if (!tokens.length) return null
+
+  let maleScore = 0
+  let femaleScore = 0
+
+  for (const token of tokens) {
+    if (MALE_NAME_TOKENS.has(token)) maleScore += 2
+    if (FEMALE_NAME_TOKENS.has(token)) femaleScore += 2
+
+    if (/^(muh|moh|abd)/.test(token)) maleScore += 2
+    if (/(uddin|udin|syah|yanto|wanto|anto|ono|man|wan)$/.test(token)) maleScore += 1
+    if (/(wati|ningrum|ningsih|sari|yanti|tini|iani|ani)$/.test(token) && !MALE_NAME_TOKENS.has(token)) {
+      femaleScore += 1
+    }
+  }
+
+  if (maleScore > femaleScore) return 'male'
+  if (femaleScore > maleScore) return 'female'
+  return null
 }
+
+function applyHonorific(rawName: string, autoDetect: boolean): string {
+  const clean = rawName.replace(/\s+/g, ' ').trim()
+  if (!clean) return 'Tamu Undangan'
+
+  if (/^(bapak|bpk\.?|pak)\s+/i.test(clean)) {
+    return clean.replace(/^(bapak|bpk\.?|pak)\s+/i, 'Bapak ')
+  }
+  if (/^(ibu|bu)\s+/i.test(clean)) {
+    return clean.replace(/^(ibu|bu)\s+/i, 'Ibu ')
+  }
+  if (/^(ustadz|ust\.?|ustadzah|ustzh\.?|k\.?h\.?|hj\.?|kak|mas|mbak|teh|aa|bang)\s+/i.test(clean)) {
+    return clean
+  }
+  if (!autoDetect) return clean
+
+  const gender = detectGenderFromName(clean)
+  if (gender === 'male') return `Bapak ${clean}`
+  if (gender === 'female') return `Ibu ${clean}`
+  return clean
+}
+
+function flipHonorific(name: string, target: 'Bapak' | 'Ibu'): string {
+  const stripped = name.replace(/^(bapak|bpk\.?|pak|ibu|bu)\s+/i, '').trim()
+  return `${target} ${stripped}`
+}
+
+const ORG_SPLIT_KEYWORDS = new Set([
+  'pt', 'cv', 'ud', 'tb', 'rm', 'rs', 'klinik', 'pondok', 'rumah', 'warung', 'toko',
+  'boutique', 'yayasan', 'bmt', 'bsi', 'bank', 'studio', 'store', 'shop', 'cafe',
+  'resto', 'restoran', 'hotel', 'tour', 'tours', 'travel', 'percetakan', 'kos',
+  'griya', 'umkm', 'kopi', 'pia', 'batik', 'bakery', 'catering', 'mart',
+  'collection', 'hijab', 'fashion', 'group', 'corp', 'digital', 'agency', 'konveksi',
+  'properti', 'academy', 'institute', 'host', 'owner', 'suzuki', 'honda', 'toyota',
+  'yamaha', 'arminareka', 'fadkhera', 'salimah', 'hamroh', 'silabus', 'hanbytte',
+  'pizza', 'camilan', 'transportasi', 'glamping', 'bisnis', 'prioritas',
+])
 
 function AttendanceCardPreview({
   guest,
@@ -105,13 +234,45 @@ export function EInvitationBuilderPage() {
   const [singleName, setSingleName] = useState('')
   const [singleOrg, setSingleOrg] = useState('')
   const [singleWa, setSingleWa] = useState('')
+  const [autoHonorific, setAutoHonorific] = useState(true)
   const [bulkInput, setBulkInput] = useState(
-    'Bpk. Ryan Firmansyah | Pondok Teknologi | 081234567890\nIbu Siti Aminah | Divisi Kemitraan | 085712345678',
+    'Ryan Firmansyah  Pondok Teknologi  081234567890\nSiti Aminah  Divisi Kemitraan  085712345678',
   )
   const [guests, setGuests] = useState<GuestRow[]>([
-    { id: '1', name: 'Bpk. Ryan Firmansyah', org: 'Pondok Teknologi', wa: '081234567890' },
+    { id: '1', name: 'Bapak Ryan Firmansyah', org: 'Pondok Teknologi', wa: '081234567890' },
   ])
+  const [waCaption, setWaCaption] = useState<string>(() => {
+    try {
+      return window.localStorage.getItem(BUILDER_WA_CAPTION_KEY) || DEFAULT_GLOBAL_WA_CAPTION
+    } catch {
+      return DEFAULT_GLOBAL_WA_CAPTION
+    }
+  })
+  const [waOpenMode, setWaOpenMode] = useState<'web' | 'app'>(() => {
+    try {
+      return window.localStorage.getItem(BUILDER_WA_MODE_KEY) === 'app' ? 'app' : 'web'
+    } catch {
+      return 'web'
+    }
+  })
+  const [sentIds, setSentIds] = useState<Record<string, boolean>>({})
   const [copiedId, setCopiedId] = useState<string | null>(null)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(BUILDER_WA_CAPTION_KEY, waCaption)
+    } catch {
+      // ignore storage errors
+    }
+  }, [waCaption])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(BUILDER_WA_MODE_KEY, waOpenMode)
+    } catch {
+      // ignore storage errors
+    }
+  }, [waOpenMode])
 
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://shafiyahpreneur.com'
 
@@ -156,8 +317,22 @@ export function EInvitationBuilderPage() {
 
   const buildWhatsAppMessage = (guest: GuestRow) => {
     const url = buildGuestUrl(guest)
-    const orgLine = guest.org.trim() ? `\n${guest.org.trim()}` : ''
-    return `Assalamu'alaikum Warahmatullahi Wabarakatuh.\n\nKepada Yth.\n*${guest.name.trim()}*${orgLine}\n\nDengan hormat kami mengundang Bapak/Ibu untuk hadir pada acara:\n*${config.eyebrow} — ${config.title}*\n📅 ${config.dateDisplay}\n⏰ ${config.timeDisplay}\n📍 ${config.venue}${config.venueRoom ? ` (${config.venueRoom})` : ''}\n\nPada tautan undangan di bawah ini sudah tersedia *Barcode / QR Kehadiran* yang dapat langsung ditunjukkan di meja among tamu saat acara berlangsung:\n${url}\n\nAtas perhatian dan kehadirannya, kami ucapkan jazakumullahu khairan katsiran.`
+    const rawCaption = waCaption.trim() || DEFAULT_GLOBAL_WA_CAPTION
+    if (/\{link\}/i.test(rawCaption)) {
+      return rawCaption.replace(/\{link\}/gi, url)
+    }
+    return `${rawCaption}\n\n${url}`
+  }
+
+  const buildDirectWhatsappHref = (guest: GuestRow, message: string) => {
+    const phone = formatWhatsappNumberForLink(guest.wa)
+    const encoded = encodeURIComponent(message)
+    if (phone) {
+      return waOpenMode === 'web'
+        ? `https://web.whatsapp.com/send?phone=${phone}&text=${encoded}`
+        : `https://wa.me/${phone}?text=${encoded}`
+    }
+    return `https://wa.me/?text=${encoded}`
   }
 
   const activeInvitation: InvitationConfig = useMemo(() => {
@@ -233,7 +408,7 @@ export function EInvitationBuilderPage() {
     setGuests((prev) => [
       {
         id: String(Date.now()),
-        name: singleName.trim(),
+        name: applyHonorific(singleName, autoHonorific),
         org: singleOrg.trim(),
         wa: singleWa.trim(),
       },
@@ -252,29 +427,44 @@ export function EInvitationBuilderPage() {
     if (!lines.length) return []
 
     const looksLikePhone = (val: string) => /^(\+?62|0?8)[\d\s-]{6,}$/.test(val.trim())
+    const rows: GuestRow[] = []
 
-    return lines.map((line, i) => {
+    lines.forEach((line, i) => {
+      // Skip likely header row when pasted straight from Excel / Google Sheets
+      if (
+        i === 0 &&
+        /^(nama|name)\b/i.test(line) &&
+        !looksLikePhone(line) &&
+        !/(ryan|siti|bapak|ibu|bpk)/i.test(line)
+      ) {
+        return
+      }
+
       let namePart = line
       let orgPart = ''
       let waPart = ''
       let parts: string[] = []
+
       if (line.includes('\t')) {
-        parts = line.split('\t')
+        parts = line.split('\t').map((p) => p.trim())
       } else if (line.includes('|')) {
-        parts = line.split('|')
+        parts = line.split('|').map((p) => p.trim())
       } else if (line.includes(';')) {
-        parts = line.split(';')
+        parts = line.split(';').map((p) => p.trim())
+      } else if (/\s{2,}/.test(line)) {
+        // Auto-detect columns separated by 2+ spaces (e.g. "Ryan Firmansyah  Pondok Teknologi  081234567890")
+        parts = line.split(/\s{2,}/).map((p) => p.trim())
       } else if (line.includes(',')) {
-        const commaParts = line.split(',')
+        const commaParts = line.split(',').map((p) => p.trim())
         if (commaParts.length === 2 || commaParts.length === 3) {
           parts = commaParts
         }
       }
 
       if (parts.length > 0) {
-        namePart = (parts[0] || '').trim()
-        const second = (parts[1] || '').trim()
-        const third = (parts[2] || '').trim()
+        namePart = parts[0] || ''
+        const second = parts[1] || ''
+        const third = parts[2] || ''
         if (parts.length >= 3) {
           orgPart = second
           waPart = third
@@ -283,15 +473,40 @@ export function EInvitationBuilderPage() {
         } else {
           orgPart = second
         }
+      } else {
+        // Fallback when pasted with single spaces and NO delimiter:
+        // peel off trailing phone number if present, and split obvious org keyword if found.
+        let remaining = line
+        const trailingPhoneMatch = remaining.match(/(?:^|\s)((?:\+?62|0?8)[\d-]{7,})$/)
+        if (trailingPhoneMatch) {
+          waPart = trailingPhoneMatch[1].trim()
+          remaining = remaining.slice(0, trailingPhoneMatch.index).trim()
+        }
+
+        const words = remaining.split(/\s+/).filter(Boolean)
+        const orgStartIdx = words.findIndex((w, idx) => {
+          if (idx === 0) return false
+          const normalized = w.toLowerCase().replace(/[^a-z]/g, '')
+          return ORG_SPLIT_KEYWORDS.has(normalized)
+        })
+
+        if (orgStartIdx > 0) {
+          namePart = words.slice(0, orgStartIdx).join(' ')
+          orgPart = words.slice(orgStartIdx).join(' ')
+        } else {
+          namePart = remaining
+        }
       }
 
-      return {
-        id: `${Date.now()}-${i}`,
-        name: namePart || 'Tamu Undangan',
+      rows.push({
+        id: `${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+        name: applyHonorific(namePart, autoHonorific),
         org: orgPart,
         wa: waPart,
-      }
+      })
     })
+
+    return rows
   }
 
   const importBulkGuests = () => {
@@ -673,16 +888,26 @@ export function EInvitationBuilderPage() {
           </div>
 
           <div className="pt-5 border-t border-emerald-deep/10">
-            <label className="block font-body text-xs font-semibold text-emerald-deep/75 mb-2">
-              Import Massal 100+ Tamu Sekaligus (langsung Copy-Paste 3 kolom dari Excel / Google
-              Sheets, atau pisahkan dengan <code className="px-1 py-0.5 rounded bg-emerald-deep/10">|</code>{' '}
-              atau <code className="px-1 py-0.5 rounded bg-emerald-deep/10">;</code>):
-            </label>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label className="block font-body text-xs font-semibold text-emerald-deep/75">
+                Import Massal 100+ Tamu Sekaligus — langsung Copy-Paste dari Excel / Google Sheets
+                atau pisahkan dengan spasi ganda (tanpa pemisah <code className="px-1 py-0.5 rounded bg-emerald-deep/10">|</code> juga otomatis terbaca):
+              </label>
+              <label className="inline-flex items-center gap-2 cursor-pointer text-xs font-body font-semibold text-emerald-deep bg-emerald-deep/5 px-3 py-1.5 rounded-lg border border-emerald-deep/15">
+                <input
+                  type="checkbox"
+                  checked={autoHonorific}
+                  onChange={(e) => setAutoHonorific(e.target.checked)}
+                  className="accent-emerald-deep w-3.5 h-3.5"
+                />
+                Otomatis sapaan Bapak / Ibu
+              </label>
+            </div>
             <textarea
               rows={4}
               value={bulkInput}
               onChange={(e) => setBulkInput(e.target.value)}
-              placeholder={'Bpk. Ryan Firmansyah | Pondok Teknologi | 081234567890\nIbu Siti Aminah | Divisi Kemitraan | 085712345678'}
+              placeholder={'Ryan Firmansyah  Pondok Teknologi  081234567890\nSiti Aminah  Divisi Kemitraan  085712345678'}
               className="w-full rounded-lg border border-emerald-deep/20 bg-white px-3.5 py-2.5 text-sm font-body mb-3"
             />
             <div className="flex flex-wrap items-center gap-3">
@@ -704,6 +929,65 @@ export function EInvitationBuilderPage() {
                 />
               </label>
             </div>
+          </div>
+
+          {/* Global WhatsApp Caption Editor */}
+          <div className="mt-6 pt-5 border-t border-emerald-deep/10">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <div>
+                <h3 className="font-display text-base font-bold text-emerald-deep">
+                  Caption Pengantar WhatsApp (Global)
+                </h3>
+                <p className="font-body text-xs text-emerald-deep/65">
+                  Teks global (tidak perlu menyebut nama tamu). Gunakan{' '}
+                  <code className="px-1.5 py-0.5 rounded bg-emerald-deep/10 font-mono text-[11px]">
+                    {'{link}'}
+                  </code>{' '}
+                  di posisi tautan undangan + QR Kehadiran (otomatis ditambahkan bila lupa ditulis).
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="inline-flex rounded-lg border border-emerald-deep/20 bg-white p-0.5 text-[11px] font-body font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setWaOpenMode('web')}
+                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                      waOpenMode === 'web'
+                        ? 'bg-emerald-deep text-cream'
+                        : 'text-emerald-deep/70 hover:text-emerald-deep'
+                    }`}
+                  >
+                    WA Web
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setWaOpenMode('app')}
+                    className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                      waOpenMode === 'app'
+                        ? 'bg-emerald-deep text-cream'
+                        : 'text-emerald-deep/70 hover:text-emerald-deep'
+                    }`}
+                  >
+                    Aplikasi WA
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setWaCaption(DEFAULT_GLOBAL_WA_CAPTION)}
+                  className="inline-flex items-center gap-1 rounded-lg border border-emerald-deep/20 bg-white px-3 py-1.5 font-body text-[11px] font-semibold text-emerald-deep hover:bg-emerald-deep/5 transition-colors cursor-pointer"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  Reset Default
+                </button>
+              </div>
+            </div>
+            <textarea
+              rows={5}
+              value={waCaption}
+              onChange={(e) => setWaCaption(e.target.value)}
+              placeholder="Tulis caption global undangan Anda di sini... sertakan {link} untuk tautan undangan"
+              className="w-full rounded-lg border border-emerald-deep/20 bg-white px-3.5 py-2.5 text-sm font-body"
+            />
           </div>
         </div>
 
@@ -859,26 +1143,75 @@ export function EInvitationBuilderPage() {
           {guests.map((guest) => {
             const url = buildGuestUrl(guest)
             const waText = buildWhatsAppMessage(guest)
-            const directWaNum = normalizeWaNumber(guest.wa)
-            const waHref = directWaNum
-              ? `https://wa.me/${directWaNum}?text=${encodeURIComponent(waText)}`
-              : `https://wa.me/?text=${encodeURIComponent(waText)}`
+            const hasDirectWa = Boolean(formatWhatsappNumberForLink(guest.wa))
+            const waHref = buildDirectWhatsappHref(guest, waText)
+            const isSent = Boolean(sentIds[guest.id])
+            const isBapak = /^(bapak|bpk\.?)\s/i.test(guest.name)
+            const isIbu = /^ibu\s/i.test(guest.name)
             return (
               <div
                 key={guest.id}
-                className="bg-white/85 border border-emerald-deep/15 rounded-2xl p-5 shadow-sm"
+                className={`border rounded-2xl p-5 shadow-sm transition-colors ${
+                  isSent
+                    ? 'bg-emerald-50/75 border-emerald-500/35'
+                    : 'bg-white/85 border-emerald-deep/15'
+                }`}
               >
                 <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
                   <div>
-                    <p className="font-display text-lg font-bold text-emerald-deep">
-                      {guest.name}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="font-display text-lg font-bold text-emerald-deep">
+                        {guest.name}
+                      </p>
+                      <div className="inline-flex rounded-md border border-emerald-deep/15 bg-white text-[10px] font-body font-semibold overflow-hidden">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGuests((prev) =>
+                              prev.map((g) =>
+                                g.id === guest.id ? { ...g, name: flipHonorific(g.name, 'Bapak') } : g,
+                              ),
+                            )
+                          }
+                          className={`px-2 py-0.5 cursor-pointer transition-colors ${
+                            isBapak
+                              ? 'bg-emerald-deep text-gold'
+                              : 'text-emerald-deep/65 hover:bg-emerald-deep/5'
+                          }`}
+                        >
+                          Bapak
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setGuests((prev) =>
+                              prev.map((g) =>
+                                g.id === guest.id ? { ...g, name: flipHonorific(g.name, 'Ibu') } : g,
+                              ),
+                            )
+                          }
+                          className={`px-2 py-0.5 border-l border-emerald-deep/15 cursor-pointer transition-colors ${
+                            isIbu
+                              ? 'bg-emerald-deep text-gold'
+                              : 'text-emerald-deep/65 hover:bg-emerald-deep/5'
+                          }`}
+                        >
+                          Ibu
+                        </button>
+                      </div>
+                      {isSent && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600 text-white px-2.5 py-0.5 font-body text-[10px] font-bold">
+                          <CheckCircle2 className="w-3 h-3" />
+                          Sudah Dikirim
+                        </span>
+                      )}
+                    </div>
                     {guest.org && (
-                      <p className="font-body text-xs text-gold font-semibold">{guest.org}</p>
+                      <p className="font-body text-xs text-gold font-semibold mt-0.5">{guest.org}</p>
                     )}
                     {guest.wa ? (
                       <p className="font-body text-[11px] text-emerald-deep/65 mt-0.5">
-                        WA: <span className="font-mono">{guest.wa}</span>{' '}
+                        WA Tujuan: <span className="font-mono">{guest.wa}</span>{' '}
                         <span className="text-emerald-deep/45">(tersembunyi di undangan · ada di QR)</span>
                       </p>
                     ) : (
@@ -902,6 +1235,35 @@ export function EInvitationBuilderPage() {
                 </div>
 
                 <div className="flex flex-wrap gap-2.5">
+                  <a
+                    href={waHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setSentIds((prev) => ({ ...prev, [guest.id]: true }))}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#153661] text-cream font-body text-xs font-semibold px-4 py-2 hover:bg-[#0e2747] transition-colors shadow-sm"
+                  >
+                    <Send className="w-3.5 h-3.5 text-gold" />
+                    {hasDirectWa ? `Kirim ke WA (${guest.wa})` : 'Kirim WA (Pilih Kontak)'}
+                  </a>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(`wa-${guest.id}`, waText)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-gold text-emerald-deep font-body text-xs font-semibold px-4 py-2 hover:bg-gold/90 transition-colors cursor-pointer"
+                  >
+                    {copiedId === `wa-${guest.id}` ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        Caption + Link Tersalin!
+                      </>
+                    ) : (
+                      <>
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        Copy Pesan WA
+                      </>
+                    )}
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => handleCopy(`link-${guest.id}`, url)}
@@ -919,34 +1281,6 @@ export function EInvitationBuilderPage() {
                       </>
                     )}
                   </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleCopy(`wa-${guest.id}`, waText)}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-gold text-emerald-deep font-body text-xs font-semibold px-4 py-2 hover:bg-gold/90 transition-colors cursor-pointer"
-                  >
-                    {copiedId === `wa-${guest.id}` ? (
-                      <>
-                        <Check className="w-3.5 h-3.5" />
-                        Pesan WA Tersalin!
-                      </>
-                    ) : (
-                      <>
-                        <MessageCircle className="w-3.5 h-3.5" />
-                        Copy Pesan WhatsApp
-                      </>
-                    )}
-                  </button>
-
-                  <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-[#153661] text-cream font-body text-xs font-semibold px-4 py-2 hover:bg-[#0e2747] transition-colors"
-                  >
-                    <Send className="w-3.5 h-3.5 text-gold" />
-                    {directWaNum ? 'Kirim Langsung ke WA Tamu' : 'Kirim WA'}
-                  </a>
 
                   <a
                     href={url}

@@ -39,44 +39,17 @@ interface GuestRow {
   wa: string
 }
 
-const BUILDER_WA_CAPTION_KEY = 'revive-builder-wa-caption-v2'
+const BUILDER_WA_CAPTION_KEY = 'revive-builder-wa-caption-v1'
 const BUILDER_WA_MODE_KEY = 'revive-builder-wa-mode-v1'
 
 const DEFAULT_GLOBAL_WA_CAPTION = `Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
-Dengan hormat kami mengundang Bapak/Ibu untuk menghadiri:
+Dengan hormat kami mengundang Bapak/Ibu untuk hadir pada acara *ROAD TO REVIVE #3 — Gathering Entrepreneur #2*.
 
-🚀 *BISNIS BERKAH, REZEKI BERLIMPAH*
-_Entrepreneur Gathering #2 — Road to REVIVE #3_
-
-Belajar langsung dari pakar syariat dan praktisi bisnis, perluas jaringan, serta temukan peluang kolaborasi bisnis sesuai syariat Islam.
-
-🎙️ *Narasumber:*
-• Ustadz Muhammad Abduh Tuasikal
-• Coach Wulan
-• Rizki Indriananta — General Manager Suzuki
-• Manager Ayam Penyet Surabaya
-• Manager Bank Syariah Indonesia (BSI)
-
-*Apa yang Anda dapatkan?*
-📚 Business & Sharia Insights
-💰 Sharia Financing
-🤝 Business Networking & Collaboration
-🍽️ Casual Dining
-
-🎁 *Benefit Eksklusif Peserta Gathering!*
-Dapatkan cashback tambahan + harga Early Bird untuk tiket REVIVE #3, dengan program Business Matchmaking, 30 Hari Mentoring & 90 Hari Evaluasi Bisnis.
-
-📅 Jumat, 18 Desember 2026
-⏰ 15.00–17.30 WIB
-📍 Sekar Kedhaton Restaurant, Yogyakarta
-🎟️ *GRATIS!*
-
-Silakan buka E-Invitation resmi Bapak/Ibu pada tautan berikut (di dalamnya sudah tersedia Barcode / QR Kehadiran untuk ditunjukkan di meja among tamu):
+Pada tautan undangan berikut sudah tersedia detail acara sekaligus *Barcode / QR Kehadiran* untuk ditunjukkan di meja among tamu:
 {link}
 
-_Bertahan. Berbenah. Bertumbuh._
-Jazakumullahu khairan katsiran.`
+Atas perhatian dan kehadirannya, kami ucapkan jazakumullahu khairan katsiran.`
 
 const MALE_NAME_TOKENS = new Set([
   'abduh', 'abdul', 'abdullah', 'achmad', 'adi', 'aditya', 'agus', 'agung', 'ahadian',

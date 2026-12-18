@@ -4,7 +4,11 @@ import { EarlyBirdPopup } from './components/EarlyBirdPopup'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
-import { isHiddenPixelRoute, trackPixelPageView } from './utils/metaPixel'
+import {
+  handlePublicAnchorPixelClick,
+  isHiddenPixelRoute,
+  trackPixelPageView,
+} from './utils/metaPixel'
 import { EInvitationPage } from './pages/EInvitationPage'
 import { HomePage } from './pages/HomePage'
 import { InformasiDetailPage } from './pages/InformasiDetailPage'
@@ -58,6 +62,17 @@ function DocumentMetaUpdater() {
       return
     }
     trackPixelPageView()
+  }, [pathname])
+
+  useEffect(() => {
+    if (isHiddenPixelRoute(pathname)) return
+    const onDocumentClick = (e: MouseEvent) => {
+      handlePublicAnchorPixelClick(e.target)
+    }
+    document.addEventListener('click', onDocumentClick, { capture: true })
+    return () => {
+      document.removeEventListener('click', onDocumentClick, { capture: true })
+    }
   }, [pathname])
 
   useEffect(() => {

@@ -1,9 +1,10 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { EarlyBirdPopup } from './components/EarlyBirdPopup'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Footer } from './components/Footer'
 import { Navbar } from './components/Navbar'
+import { isHiddenPixelRoute, trackPixelPageView } from './utils/metaPixel'
 import { EInvitationPage } from './pages/EInvitationPage'
 import { HomePage } from './pages/HomePage'
 import { InformasiDetailPage } from './pages/InformasiDetailPage'
@@ -48,6 +49,16 @@ function ScrollToTop() {
 
 function DocumentMetaUpdater() {
   const { pathname } = useLocation()
+  const isFirstRenderRef = useRef(true)
+
+  useEffect(() => {
+    if (isHiddenPixelRoute(pathname)) return
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false
+      return
+    }
+    trackPixelPageView()
+  }, [pathname])
 
   useEffect(() => {
     const isInvitationRoute = pathname.startsWith('/e-invitation')

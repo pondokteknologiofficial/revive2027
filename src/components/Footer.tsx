@@ -38,18 +38,11 @@ export function Footer() {
               </p>
               <div className="flex justify-center items-center gap-10 md:gap-16 flex-wrap">
                 <img
-                  src="/images/logo-rumaysho.webp"
-                  alt="Rumaysho.com"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-7 md:h-8 object-contain"
-                />
-                <img
                   src="/images/logo-bsi.webp"
                   alt="Bank Syariah Indonesia"
                   loading="lazy"
                   decoding="async"
-                  className="h-10 md:h-12 object-contain -mt-1"
+                  className="h-10 md:h-12 object-contain"
                 />
               </div>
             </div>

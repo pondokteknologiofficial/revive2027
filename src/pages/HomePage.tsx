@@ -1070,78 +1070,80 @@ export function HomePage() {
 
           <div className="grid md:grid-cols-3 gap-6">
             {/* Organizer */}
-            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center mb-4">
-                <Briefcase className="w-5 h-5" />
-              </div>
-              <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
-                Organized By
-              </p>
-              <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
-                Shafiyah Preneur
-              </h3>
-              <div className="space-y-3 font-body text-sm text-emerald-deep/75 leading-relaxed">
-                <p>
-                  Shafiyah Preneur merupakan wadah dan ruang kolaborasi yang hadir untuk
-                  mengakomodasi para pebisnis, pelaku usaha, dan UMKM.
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center mb-4">
+                  <Briefcase className="w-5 h-5" />
+                </div>
+                <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
+                  Organized By
                 </p>
-                <p>
-                  Melalui workshop, mentoring, pengembangan ekonomi syariah, serta program
-                  pendampingan usaha yang aplikatif, Shafiyah Preneur menghubungkan para pengusaha
-                  dalam sebuah ekosistem bisnis Muslim dan Muslimah.
-                </p>
-                <p>
-                  Shafiyah Preneur merupakan bagian dari Majelis Ta&apos;lim Shafiyah Shalehah yang
-                  telah bergerak dalam bidang syiar dakwah selama delapan tahun.
-                </p>
+                <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
+                  Shafiyah Preneur
+                </h3>
+                <div className="space-y-3 font-body text-sm text-emerald-deep/75 leading-relaxed">
+                  <p>
+                    Shafiyah Preneur merupakan wadah dan ruang kolaborasi yang hadir untuk
+                    mengakomodasi para pebisnis, pelaku usaha, dan UMKM.
+                  </p>
+                  <p>
+                    Melalui workshop, mentoring, pengembangan ekonomi syariah, serta program
+                    pendampingan usaha yang aplikatif, Shafiyah Preneur menghubungkan para pengusaha
+                    dalam sebuah ekosistem bisnis Muslim dan Muslimah.
+                  </p>
+                  <p>
+                    Shafiyah Preneur merupakan bagian dari Majelis Ta&apos;lim Shafiyah Shalehah yang
+                    telah bergerak dalam bidang syiar dakwah selama delapan tahun.
+                  </p>
+                </div>
               </div>
               <div className="pt-4 border-t border-border mt-6">
                 <ShafiyahPreneurLogo />
               </div>
             </div>
 
-            {/* Partner 1: Rumaysho.com */}
-            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-gold/25 text-emerald-deep flex items-center justify-center mb-4">
-                <BookOpen className="w-5 h-5" />
+            {/* Partner 1: Rumaysho.com (tanpa logo) */}
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-gold/25 text-emerald-deep flex items-center justify-center mb-4">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+                <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
+                  Our Partner
+                </p>
+                <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
+                  Rumaysho.com
+                </h3>
+                <p className="font-body text-sm text-emerald-deep/75 leading-relaxed">
+                  Rujukan ilmu syar&apos;i yang mendukung kualitas dan kurasi materi keislaman,
+                  khususnya aspek muamalah.
+                </p>
               </div>
-              <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
-                Our Partner
-              </p>
-              <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
-                Rumaysho.com
-              </h3>
-              <p className="font-body text-sm text-emerald-deep/75 leading-relaxed mb-6">
-                Rujukan ilmu syar&apos;i yang mendukung kualitas dan kurasi materi keislaman,
-                khususnya aspek muamalah.
-              </p>
-              <div className="pt-4 border-t border-border">
-                <img
-                  src="/images/logo-rumaysho.webp"
-                  alt="Rumaysho.com"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-7 object-contain"
-                />
+              <div className="pt-4 border-t border-border mt-6">
+                <span className="inline-flex items-center font-body text-xs font-semibold uppercase tracking-[0.16em] text-emerald-deep/75">
+                  Kurasi Ilmu Syar&apos;i &amp; Muamalah
+                </span>
               </div>
             </div>
 
             {/* Partner 2: Bank Syariah Indonesia */}
-            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-gold/25 text-emerald-deep flex items-center justify-center mb-4">
-                <Landmark className="w-5 h-5" />
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-gold/25 text-emerald-deep flex items-center justify-center mb-4">
+                  <Landmark className="w-5 h-5" />
+                </div>
+                <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
+                  Our Partner
+                </p>
+                <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
+                  Bank Syariah Indonesia
+                </h3>
+                <p className="font-body text-sm text-emerald-deep/75 leading-relaxed">
+                  Mendukung literasi keuangan usaha syariah melalui pemahaman layanan, akad, biaya,
+                  risiko, dan kewajiban nasabah.
+                </p>
               </div>
-              <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
-                Our Partner
-              </p>
-              <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
-                Bank Syariah Indonesia
-              </h3>
-              <p className="font-body text-sm text-emerald-deep/75 leading-relaxed mb-6">
-                Mendukung literasi keuangan usaha syariah melalui pemahaman layanan, akad, biaya,
-                risiko, dan kewajiban nasabah.
-              </p>
-              <div className="pt-4 border-t border-border">
+              <div className="pt-4 border-t border-border mt-6">
                 <img
                   src="/images/logo-bsi.webp"
                   alt="Bank Syariah Indonesia"

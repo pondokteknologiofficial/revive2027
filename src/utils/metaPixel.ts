@@ -1,4 +1,4 @@
-export const META_PIXEL_ID = '1164142315898235'
+export const META_PIXEL_ID = '2074781809829882'
 
 declare global {
   interface Window {

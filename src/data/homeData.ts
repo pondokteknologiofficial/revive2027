@@ -94,16 +94,17 @@ export interface SpeakerCard {
 
 export const SPEAKERS: SpeakerCard[] = [
   {
-    sessionCode: 'S4',
-    pillar: 'ACTION CLASS',
-    name: 'Dr. K.H. Muhammad Abduh Tuasikal, S.T., M.Sc.',
-    role: 'Muamalah dan penyusunan rencana aksi 30 hari.',
-    photoSrc: '/images/speaker-abduh-tuasikal.webp',
+    sessionCode: 'S1',
+    pillar: 'SURVIVE',
+    name: 'Coach Wulan — Rr. Sarwi Peni Wulandaru',
+    role: 'Praktisi strategi bisnis dan diagnosis usaha.',
+    photoSrc: '/images/speaker-coach-wulan.webp',
     credentials: [
-      'Pimpinan Pondok Pesantren Darush Sholihin',
-      'Pembina dan Penasihat Komunitas Pengusaha Muslim Indonesia (KPMI)',
-      'Lulusan UGM & King Saud University, serta Doktor Manajemen Pendidikan UNY',
-      'Penulis 100+ buku dan ribuan artikel dakwah edukatif',
+      'Business Coach & praktisi kewirausahaan',
+      'Owner Business Homestay PI',
+      'Direktur PT Pelatih Indonesia Berlimpah Coaching Firm',
+      'Aktif dalam KADIN Indonesia, ISMI, dan MES DIY',
+      'Berpengalaman dalam pengembangan bisnis, entrepreneurship, dan business coaching',
     ],
   },
   {
@@ -132,20 +133,6 @@ export const SPEAKERS: SpeakerCard[] = [
       'Pernah menjabat Direktur Human Capital Citilink Indonesia',
       'Memiliki pengalaman kepemimpinan di berbagai institusi strategis nasional',
       'Lulusan London School of Economics and Political Science dan Universitas Indonesia',
-    ],
-  },
-  {
-    sessionCode: 'S1',
-    pillar: 'SURVIVE',
-    name: 'Coach Wulan — Rr. Sarwi Peni Wulandaru',
-    role: 'Praktisi strategi bisnis dan diagnosis usaha.',
-    photoSrc: '/images/speaker-coach-wulan.webp',
-    credentials: [
-      'Business Coach & praktisi kewirausahaan',
-      'Owner Business Homestay PI',
-      'Direktur PT Pelatih Indonesia Berlimpah Coaching Firm',
-      'Aktif dalam KADIN Indonesia, ISMI, dan MES DIY',
-      'Berpengalaman dalam pengembangan bisnis, entrepreneurship, dan business coaching',
     ],
   },
 ]

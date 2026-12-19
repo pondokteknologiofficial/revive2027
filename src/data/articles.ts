@@ -413,7 +413,7 @@ export const ARTICLES: Article[] = [
       'S1 — SURVIVE: Praktisi strategi bisnis dan diagnosis usaha yang akan memandu pembedahan indikator bisnis.',
       'S2 — RECTIFY: Ustadz Oni, membahas prinsip muamalah dalam pengelolaan modal, transaksi, dan keuntungan usaha.',
       'S3 — THRIVE: Bank Syariah Indonesia, memaparkan bedah layanan keuangan syariah untuk pelaku usaha.',
-      'S4 — ACTION CLASS: Ustadz Muhammad Abduh Tuasikal, menguatkan muamalah aplikatif sekaligus mendampingi penyusunan rencana aksi 30 hari.',
+      'S4 — ACTION CLASS: Pendampingan penyusunan Peta Usaha dan 30-Day Action Plan yang aplikatif bersama mentor praktisi.',
     ],
   },
   {

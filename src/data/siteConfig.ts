@@ -13,7 +13,7 @@ export const SITE_CONFIG = {
   fullVenue: 'Royal Ambarrukmo Hotel, Yogyakarta',
   targetParticipants: '300 orang',
   organizer: 'Shafiyah Preneur, by Shafiyah Shalehah',
-  partnersLine: 'Presented with Rumaysho.com & Bank Syariah Indonesia',
+  partnersLine: 'Presented with Bank Syariah Indonesia',
   phase: 'Open Registration — Pendaftaran & Penjualan Tiket Resmi Dibuka',
 
   ticketSalesUrl: 'https://berbagi.link/shafiyahpreneur/event/detail/revive',

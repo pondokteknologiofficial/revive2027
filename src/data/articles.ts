@@ -230,7 +230,7 @@ export const ARTICLES: Article[] = [
       'Jawabannya tidak selalu dengan meningkatkan penjualan atau menambah modal. Terkadang, yang paling dibutuhkan adalah berhenti sejenak untuk membaca kondisi usaha, menemukan akar masalah, dan menentukan prioritas pembenahan.',
       'REVIVE hadir sebagai ruang pembelajaran bagi pengusaha Muslim dan Muslimah untuk mengevaluasi kondisi usaha, memahami prinsip muamalah, mengenali pilihan keuangan syariah, dan menyusun rencana tindakan yang dapat diterapkan.',
       'Melalui tema Scale with Soul, REVIVE mengajak pengusaha untuk tidak hanya mengejar pertumbuhan bisnis, tetapi juga menjaga nilai dan prinsip dalam setiap prosesnya.',
-      'SAVE THE DATE: 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, by Shafiyah Shalehah — Presented with Rumaysho.com & Bank Syariah Indonesia.',
+      'SAVE THE DATE: 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, by Shafiyah Shalehah — Presented with Bank Syariah Indonesia.',
     ],
     highlights: {
       title: 'Tiga Pilar Utama REVIVE',

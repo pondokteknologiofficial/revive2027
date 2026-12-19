@@ -17,7 +17,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     question: 'Siapa saja narasumber dan penyelenggara REVIVE #3?',
     answer:
-      'Acara ini diselenggarakan oleh Shafiyah Preneur, by Shafiyah Shalehah, dan dipresentasikan bersama Rumaysho.com serta Bank Syariah Indonesia (BSI). Para narasumber terdiri atas Dr. K.H. Muhammad Abduh Tuasikal, S.T., M.Sc., Dr. H. Oni Sahroni, MA, Arief Adhi Sanjaya, A.Md., S.E., M.H., M.P.A., M.Sc. (Direktur Compliance & Human Capital BSI), serta Coach Wulan (Rr. Sarwi Peni Wulandaru), dengan MC A.M. Iqbal Fais, SH.',
+      'Acara ini diselenggarakan oleh Shafiyah Preneur, by Shafiyah Shalehah, dan dipresentasikan bersama Bank Syariah Indonesia (BSI). Para narasumber terdiri atas Dr. K.H. Muhammad Abduh Tuasikal, S.T., M.Sc., Dr. H. Oni Sahroni, MA, Arief Adhi Sanjaya, A.Md., S.E., M.H., M.P.A., M.Sc. (Direktur Compliance & Human Capital BSI), serta Coach Wulan (Rr. Sarwi Peni Wulandaru), dengan MC A.M. Iqbal Fais, SH.',
   },
   {
     question: 'Siapa yang cocok mengikuti workshop REVIVE #3?',

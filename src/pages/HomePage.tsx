@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
-  BookOpen,
   Briefcase,
   Calendar,
   CheckCircle2,
@@ -66,7 +65,7 @@ export function HomePage() {
     <div className="min-h-screen bg-cream">
       <SeoHead
         title="REVIVE #3 — Scale with Soul | Shafiyah Preneur"
-        description="REVIVE #3 — Scale with Soul: Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Rumaysho.com & Bank Syariah Indonesia."
+        description="REVIVE #3 — Scale with Soul: Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Bank Syariah Indonesia."
         path="/"
         image="/images/hero-bg.jpg"
         structuredData={[
@@ -1068,7 +1067,7 @@ export function HomePage() {
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* Organizer */}
             <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm flex flex-col justify-between">
               <div>
@@ -1102,31 +1101,7 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* Partner 1: Rumaysho.com (tanpa logo) */}
-            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm flex flex-col justify-between">
-              <div>
-                <div className="w-10 h-10 rounded-xl bg-gold/25 text-emerald-deep flex items-center justify-center mb-4">
-                  <BookOpen className="w-5 h-5" />
-                </div>
-                <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
-                  Our Partner
-                </p>
-                <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
-                  Rumaysho.com
-                </h3>
-                <p className="font-body text-sm text-emerald-deep/75 leading-relaxed">
-                  Rujukan ilmu syar&apos;i yang mendukung kualitas dan kurasi materi keislaman,
-                  khususnya aspek muamalah.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-border mt-6">
-                <span className="inline-flex items-center font-body text-xs font-semibold uppercase tracking-[0.16em] text-emerald-deep/75">
-                  Kurasi Ilmu Syar&apos;i &amp; Muamalah
-                </span>
-              </div>
-            </div>
-
-            {/* Partner 2: Bank Syariah Indonesia */}
+            {/* Partner: Bank Syariah Indonesia */}
             <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm flex flex-col justify-between">
               <div>
                 <div className="w-10 h-10 rounded-xl bg-gold/25 text-emerald-deep flex items-center justify-center mb-4">

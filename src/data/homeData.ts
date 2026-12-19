@@ -101,9 +101,7 @@ export const SPEAKERS: SpeakerCard[] = [
     photoSrc: '/images/speaker-abduh-tuasikal.webp',
     credentials: [
       'Pimpinan Pondok Pesantren Darush Sholihin',
-      'Pembina Yayasan Rumaysho Peduli Indonesia & Rumaysho Academy',
       'Pembina dan Penasihat Komunitas Pengusaha Muslim Indonesia (KPMI)',
-      'Pendiri dan pengelola Rumaysho.Com',
       'Lulusan UGM & King Saud University, serta Doktor Manajemen Pendidikan UNY',
       'Penulis 100+ buku dan ribuan artikel dakwah edukatif',
     ],

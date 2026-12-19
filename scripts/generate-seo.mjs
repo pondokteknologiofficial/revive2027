@@ -342,7 +342,7 @@ ${[...staticUrls, ...articleUrls]
 ## Ringkasan Event Utama
 - **Nama Acara:** ${SITE_CONFIG.eventName} — ${SITE_CONFIG.tagline} (${SITE_CONFIG.pillarsLine})
 - **Penyelenggara:** ${SITE_CONFIG.organizer} (bagian dari Majelis Ta'lim Shafiyah Shalehah)
-- **Mitra Resmi:** Bank Syariah Indonesia (BSI)
+- **Mitra Resmi:** Rumaysho.com & Bank Syariah Indonesia (BSI)
 - **Tanggal & Waktu:** ${SITE_CONFIG.dayDisplay}, ${SITE_CONFIG.dateDisplay}, ${SITE_CONFIG.timeDisplay}
 - **Lokasi:** ${SITE_CONFIG.fullVenue}
 - **Target Peserta:** ${SITE_CONFIG.targetParticipants}
@@ -431,7 +431,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
       replaceOrInsertHeadMeta(templateHtml, {
         title: 'REVIVE #3 — Scale with Soul | Shafiyah Preneur',
         description:
-          'REVIVE #3 — Scale with Soul: Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Bank Syariah Indonesia.',
+          'REVIVE #3 — Scale with Soul: Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Rumaysho.com & Bank Syariah Indonesia.',
         canonicalUrl: absoluteUrl('/'),
         ogType: 'website',
         ogImageUrl: absoluteUrl('/images/hero-bg.jpg'),

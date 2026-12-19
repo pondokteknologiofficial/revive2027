@@ -443,7 +443,7 @@ export async function renderAttendanceCardCanvas(
   ctx.font = '600 17px "Plus Jakarta Sans", sans-serif'
   ctx.fillStyle = 'rgba(221, 176, 66, 0.65)'
   ctx.fillText(
-    'SHAFIYAH PRENEUR  ·  SHAFIYAH SHALEHAH  ·  BSI',
+    'SHAFIYAH PRENEUR  ·  SHAFIYAH SHALEHAH  ·  RUMAYSHO.COM  ·  BSI',
     width / 2,
     height - 92,
   )

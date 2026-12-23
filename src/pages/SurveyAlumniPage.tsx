@@ -5,7 +5,8 @@ import { submitSurveyToSheets } from '../data/surveys'
 
 const PRA_EVENTS = [
   'Webinar Series Road to REVIVE',
-  'Exclusive Entrepreneur Gathering (Sekar Kedhaton)',
+  'Entrepreneur Gathering #1 (11 Des · Sekar Kedhaton)',
+  'Entrepreneur Gathering #2 (18 Des · Bisnis Berkah, Rezeki Berlimpah)',
   'Dauroh Barakah in Business',
   'Lebih dari 1 Acara Pra-Event',
 ]
@@ -173,12 +174,14 @@ export function SurveyAlumniPage() {
             1. Rangkaian Pra-Event yang Pernah Diikuti <span className="text-red-500">*</span>
           </label>
           <div className="grid sm:grid-cols-2 gap-2.5">
-            {PRA_EVENTS.map((item) => (
+            {PRA_EVENTS.map((item, idx) => (
               <button
                 key={item}
                 type="button"
                 onClick={() => setAttendedEvent(item)}
                 className={`text-left rounded-xl px-4 py-3 font-body text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
+                  idx === PRA_EVENTS.length - 1 ? 'sm:col-span-2' : ''
+                } ${
                   attendedEvent === item
                     ? 'bg-emerald-deep text-gold border-emerald-deep shadow-sm font-semibold'
                     : 'bg-white text-emerald-deep/85 border-emerald-deep/15 hover:border-gold'

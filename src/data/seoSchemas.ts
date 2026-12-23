@@ -94,11 +94,6 @@ export function buildEventSchema() {
     sponsor: [
       {
         '@type': 'Organization',
-        name: 'Rumaysho.com',
-        url: 'https://rumaysho.com',
-      },
-      {
-        '@type': 'Organization',
         name: 'Bank Syariah Indonesia (BSI)',
       },
     ],

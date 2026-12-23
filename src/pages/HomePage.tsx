@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
 import {
   ArrowRight,
-  BookOpen,
   Briefcase,
   Calendar,
   CheckCircle2,
@@ -66,7 +65,7 @@ export function HomePage() {
     <div className="min-h-screen bg-cream">
       <SeoHead
         title="REVIVE #3 — Scale with Soul | Shafiyah Preneur"
-        description="REVIVE #3 — Scale with Soul: Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Rumaysho.com & Bank Syariah Indonesia."
+        description="REVIVE #3 — Scale with Soul: Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Bank Syariah Indonesia."
         path="/"
         image="/images/hero-bg.jpg"
         structuredData={[
@@ -538,7 +537,7 @@ export function HomePage() {
             </h2>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-5 max-w-5xl mx-auto items-start">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto items-start">
             {SPEAKERS.map((speaker, idx) => (
               <SpeakerProfileCard
                 key={speaker.sessionCode}
@@ -1068,80 +1067,58 @@ export function HomePage() {
             </h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {/* Organizer */}
-            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center mb-4">
-                <Briefcase className="w-5 h-5" />
-              </div>
-              <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
-                Organized By
-              </p>
-              <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
-                Shafiyah Preneur
-              </h3>
-              <div className="space-y-3 font-body text-sm text-emerald-deep/75 leading-relaxed">
-                <p>
-                  Shafiyah Preneur merupakan wadah dan ruang kolaborasi yang hadir untuk
-                  mengakomodasi para pebisnis, pelaku usaha, dan UMKM.
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-emerald-deep/10 text-emerald-deep flex items-center justify-center mb-4">
+                  <Briefcase className="w-5 h-5" />
+                </div>
+                <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
+                  Organized By
                 </p>
-                <p>
-                  Melalui workshop, mentoring, pengembangan ekonomi syariah, serta program
-                  pendampingan usaha yang aplikatif, Shafiyah Preneur menghubungkan para pengusaha
-                  dalam sebuah ekosistem bisnis Muslim dan Muslimah.
-                </p>
-                <p>
-                  Shafiyah Preneur merupakan bagian dari Majelis Ta&apos;lim Shafiyah Shalehah yang
-                  telah bergerak dalam bidang syiar dakwah selama delapan tahun.
-                </p>
+                <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
+                  Shafiyah Preneur
+                </h3>
+                <div className="space-y-3 font-body text-sm text-emerald-deep/75 leading-relaxed">
+                  <p>
+                    Shafiyah Preneur merupakan wadah dan ruang kolaborasi yang hadir untuk
+                    mengakomodasi para pebisnis, pelaku usaha, dan UMKM.
+                  </p>
+                  <p>
+                    Melalui workshop, mentoring, pengembangan ekonomi syariah, serta program
+                    pendampingan usaha yang aplikatif, Shafiyah Preneur menghubungkan para pengusaha
+                    dalam sebuah ekosistem bisnis Muslim dan Muslimah.
+                  </p>
+                  <p>
+                    Shafiyah Preneur merupakan bagian dari Majelis Ta&apos;lim Shafiyah Shalehah yang
+                    telah bergerak dalam bidang syiar dakwah selama delapan tahun.
+                  </p>
+                </div>
               </div>
               <div className="pt-4 border-t border-border mt-6">
                 <ShafiyahPreneurLogo />
               </div>
             </div>
 
-            {/* Partner 1: Rumaysho.com */}
-            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-gold/25 text-emerald-deep flex items-center justify-center mb-4">
-                <BookOpen className="w-5 h-5" />
+            {/* Partner: Bank Syariah Indonesia */}
+            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm flex flex-col justify-between">
+              <div>
+                <div className="w-10 h-10 rounded-xl bg-gold/25 text-emerald-deep flex items-center justify-center mb-4">
+                  <Landmark className="w-5 h-5" />
+                </div>
+                <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
+                  Our Partner
+                </p>
+                <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
+                  Bank Syariah Indonesia
+                </h3>
+                <p className="font-body text-sm text-emerald-deep/75 leading-relaxed">
+                  Mendukung literasi keuangan usaha syariah melalui pemahaman layanan, akad, biaya,
+                  risiko, dan kewajiban nasabah.
+                </p>
               </div>
-              <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
-                Our Partner
-              </p>
-              <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
-                Rumaysho.com
-              </h3>
-              <p className="font-body text-sm text-emerald-deep/75 leading-relaxed mb-6">
-                Rujukan ilmu syar&apos;i yang mendukung kualitas dan kurasi materi keislaman,
-                khususnya aspek muamalah.
-              </p>
-              <div className="pt-4 border-t border-border">
-                <img
-                  src="/images/logo-rumaysho.webp"
-                  alt="Rumaysho.com"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-7 object-contain"
-                />
-              </div>
-            </div>
-
-            {/* Partner 2: Bank Syariah Indonesia */}
-            <div className="bg-card rounded-2xl p-6 md:p-8 border border-border shadow-sm">
-              <div className="w-10 h-10 rounded-xl bg-gold/25 text-emerald-deep flex items-center justify-center mb-4">
-                <Landmark className="w-5 h-5" />
-              </div>
-              <p className="font-body text-xs uppercase tracking-[0.18em] text-gold font-semibold mb-1">
-                Our Partner
-              </p>
-              <h3 className="font-display text-2xl font-bold text-emerald-deep mb-3">
-                Bank Syariah Indonesia
-              </h3>
-              <p className="font-body text-sm text-emerald-deep/75 leading-relaxed mb-6">
-                Mendukung literasi keuangan usaha syariah melalui pemahaman layanan, akad, biaya,
-                risiko, dan kewajiban nasabah.
-              </p>
-              <div className="pt-4 border-t border-border">
+              <div className="pt-4 border-t border-border mt-6">
                 <img
                   src="/images/logo-bsi.webp"
                   alt="Bank Syariah Indonesia"

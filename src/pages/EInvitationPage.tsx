@@ -1130,11 +1130,6 @@ export function EInvitationPage() {
                           className="h-8 object-contain"
                         />
                         <img
-                          src="/images/logo-rumaysho.png"
-                          alt="Rumaysho.com"
-                          className="h-6 object-contain"
-                        />
-                        <img
                           src="/images/logo-bsi.png"
                           alt="Bank Syariah Indonesia"
                           className="h-8 object-contain"

@@ -3,11 +3,14 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Award,
+  BookOpen,
   Building2,
   Calendar,
   Check,
   Coffee,
   Compass,
+  ShoppingBag,
   Sparkles,
   Target,
   Users,
@@ -51,6 +54,29 @@ const TAKE_HOME_LIST = [
   'Sertifikat peserta',
   'Rencana aksi 30 hari',
 ]
+
+const KIT_HIGHLIGHTS = [
+  {
+    icon: BookOpen,
+    title: 'Buku Panduan & E-Book',
+    desc: 'Materi pembelajaran & panduan bisnis syariat',
+  },
+  {
+    icon: ShoppingBag,
+    title: 'Seminar Kit & Goodie Bag',
+    desc: 'Perlengkapan & merchandise resmi peserta',
+  },
+  {
+    icon: Award,
+    title: 'Sertifikat Peserta',
+    desc: 'Penghargaan resmi keikutsertaan REVIVE #3',
+  },
+  {
+    icon: Compass,
+    title: '30-Day Action Plan',
+    desc: 'Peta langkah strategis pasca seminar',
+  },
+] as const
 
 const LP_SPEAKERS = [
   {
@@ -379,23 +405,45 @@ export function LandingAmbilKeputusanPage() {
             transition={{ duration: 0.6, ease: REVEAL_EASE }}
             className="rounded-3xl bg-white border-2 border-emerald-deep/20 p-5 sm:p-8 shadow-lg grid lg:grid-cols-12 gap-7 items-center"
           >
-            {/* Left Executive Kit Showcase Photo (~58%) */}
-            <div className="lg:col-span-7 relative rounded-2xl overflow-hidden border-2 border-gold/60 shadow-[0_18px_50px_rgba(4,13,27,0.35)] bg-[#040d1b] group">
-              <img
-                src="/images/revive-participant-kit.jpg"
-                alt="REVIVE #3 Participant Kit: Business Guide, Goodie Bag, Seminar Kit, dan Sertifikat"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-[270px] sm:h-[340px] lg:h-[380px] object-cover block group-hover:scale-[1.03] transition-transform duration-700"
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#040d1b]/90 via-[#040d1b]/40 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold text-[#051121] font-body text-[10px] uppercase tracking-[0.16em] font-extrabold shadow-md">
+            {/* Left Executive Kit Icon Showcase (~58%) */}
+            <div
+              className="lg:col-span-7 relative rounded-2xl overflow-hidden border-2 border-gold/60 p-5 sm:p-6 shadow-[0_18px_50px_rgba(4,13,27,0.35)] flex flex-col justify-between"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 40% 25%, #122d52 0%, #071529 70%, #040d1b 100%)',
+              }}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold text-[#051121] font-body text-[10px] uppercase tracking-[0.16em] font-extrabold shadow-sm">
                   Exclusive Participant Kit
                 </span>
-                <span className="font-body text-xs text-cream/90 font-semibold">
-                  Termasuk untuk seluruh peserta
+                <span className="font-body text-[11px] uppercase tracking-[0.16em] text-gold font-bold">
+                  REVIVE #3
                 </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                {KIT_HIGHLIGHTS.map((kit) => {
+                  const KitIcon = kit.icon
+                  return (
+                    <div
+                      key={kit.title}
+                      className="rounded-xl bg-white/[0.06] border border-gold/40 hover:border-gold hover:bg-white/[0.09] p-4 flex items-start gap-3.5 transition-all"
+                    >
+                      <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#f1ca63] to-[#ddb042] text-[#051121] flex items-center justify-center shrink-0 shadow-md">
+                        <KitIcon className="w-5 h-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-display text-base font-bold text-cream leading-snug">
+                          {kit.title}
+                        </p>
+                        <p className="font-body text-xs text-cream/80 mt-1 leading-relaxed">
+                          {kit.desc}
+                        </p>
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
             </div>
 

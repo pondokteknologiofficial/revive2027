@@ -40,6 +40,11 @@ const SurveyAlumniPage = lazy(() =>
 const SurveyColdPage = lazy(() =>
   import('./pages/SurveyColdPage').then((m) => ({ default: m.SurveyColdPage })),
 )
+const LandingAmbilKeputusanPage = lazy(() =>
+  import('./pages/LandingAmbilKeputusanPage').then((m) => ({
+    default: m.LandingAmbilKeputusanPage,
+  })),
+)
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -85,6 +90,8 @@ function DocumentMetaUpdater() {
       document.title = 'Informasi | Shafiyah Preneur'
     } else if (pathname === '/cara-bergabung') {
       document.title = 'Cara Bergabung | Shafiyah Preneur'
+    } else if (pathname === '/landingpage' || pathname === '/ambil-keputusan' || pathname === '/revive') {
+      document.title = 'REVIVE #3 — Belajar 1 Hari, Optimasi 30 Hari | Shafiyah Preneur'
     } else if (pathname === '/syarat-ketentuan') {
       document.title = 'Syarat & Ketentuan | Shafiyah Preneur'
     } else if (pathname === '/e-invitation/builder') {
@@ -125,7 +132,9 @@ function AppLayout() {
   const { pathname } = useLocation()
   const isStandaloneInvitation = pathname.startsWith('/e-invitation')
   const isStandaloneSurvey = pathname.startsWith('/survei')
-  const isHiddenStandalone = isStandaloneInvitation || isStandaloneSurvey
+  const isStandaloneLp =
+    pathname === '/landingpage' || pathname === '/ambil-keputusan' || pathname === '/revive'
+  const isHiddenStandalone = isStandaloneInvitation || isStandaloneSurvey || isStandaloneLp
   const [earlyBirdOpen, setEarlyBirdOpen] = useState(false)
 
   useEffect(() => {
@@ -134,7 +143,20 @@ function AppLayout() {
       setEarlyBirdOpen(true)
     }, 350)
     return () => window.clearTimeout(timer)
-  }, []) // Run once on initial website entry; never on hidden routes
+  }, []) // Run once on initial website entry; never on standalone LP or hidden routes
+
+  if (isStandaloneLp) {
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#0a1b33]" />}>
+        <Routes>
+          <Route path="/landingpage" element={<LandingAmbilKeputusanPage />} />
+          <Route path="/ambil-keputusan" element={<Navigate to="/landingpage" replace />} />
+          <Route path="/revive" element={<Navigate to="/landingpage" replace />} />
+          <Route path="*" element={<Navigate to="/landingpage" replace />} />
+        </Routes>
+      </Suspense>
+    )
+  }
 
   if (isStandaloneSurvey) {
     return (

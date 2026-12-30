@@ -310,6 +310,7 @@ Sitemap: ${baseUrl}/sitemap.xml
     // 2. sitemap.xml
     const staticUrls = [
       { loc: `${baseUrl}/`, changefreq: 'daily', priority: '1.0' },
+      { loc: `${baseUrl}/landingpage`, changefreq: 'daily', priority: '0.95' },
       { loc: `${baseUrl}/informasi`, changefreq: 'daily', priority: '0.9' },
       { loc: `${baseUrl}/syarat-ketentuan`, changefreq: 'monthly', priority: '0.4' },
     ]
@@ -498,6 +499,27 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
       termsBody,
     )
     await writeRouteHtml('/syarat-ketentuan', termsHtml)
+
+    // Dedicated Conversion Landing Page (/landingpage)
+    const lpBody = `<main class="revive-ssr-page">
+      <h1>REVIVE #3 — Belajar 1 hari. Optimasi 30 hari.</h1>
+      <p>Sabtu, 30 Januari 2027 (08.00–17.00 WIB) di Royal Ambarrukmo Hotel, Yogyakarta. Seminar pengusaha Muslim &amp; 30 hari pendampingan bersama Coach Wulan, Coach Arifin, dan Muhammad Rizky.</p>
+      <p>Harga Normal: Regular Rp950.000 / peserta | VIP Rp1.100.000 / peserta.</p>
+    </main>`
+
+    const lpHtml = injectRootSnapshot(
+      replaceOrInsertHeadMeta(templateHtml, {
+        title: 'REVIVE #3 — Belajar 1 Hari, Optimasi 30 Hari | Shafiyah Preneur',
+        description:
+          'Belajar 1 hari, optimasi 30 hari di REVIVE #3 — Scale with Soul. Sabtu, 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta.',
+        canonicalUrl: absoluteUrl('/landingpage'),
+        ogType: 'website',
+        ogImageUrl: absoluteUrl('/images/hero-bg.jpg'),
+        schemas: [buildEventSchema()],
+      }),
+      lpBody,
+    )
+    await writeRouteHtml('/landingpage', lpHtml)
 
     // Individual article detail snapshots
     for (const article of ARTICLES) {

@@ -127,13 +127,13 @@ export function LandingAmbilKeputusanPage() {
       />
 
       {/* Focused Standalone LP Header */}
-      <header className="sticky top-0 z-50 bg-[#061426]/95 backdrop-blur-md border-b border-gold/25">
+      <header className="sticky top-0 z-50 bg-[#040d1b]/95 backdrop-blur-md border-b-2 border-gold/40 shadow-lg">
         <div className="container mx-auto max-w-6xl px-5 h-16 flex items-center justify-between gap-4">
           <a href="#awal" className="inline-flex flex-col leading-none group">
-            <span className="font-display text-lg font-bold tracking-wide text-cream">
+            <span className="font-display text-lg font-extrabold tracking-wide text-cream">
               REVIVE <span className="text-gold">#3</span>
             </span>
-            <span className="font-body text-[9px] tracking-[0.26em] uppercase text-gold/85 mt-0.5">
+            <span className="font-body text-[9px] font-semibold tracking-[0.26em] uppercase text-gold mt-0.5">
               Scale with Soul
             </span>
           </a>
@@ -141,19 +141,19 @@ export function LandingAmbilKeputusanPage() {
           <nav aria-label="Navigasi Landing Page" className="hidden sm:flex items-center gap-7">
             <a
               href="#benefit"
-              className="font-body text-xs md:text-sm font-medium text-cream/80 hover:text-gold transition-colors"
+              className="font-body text-xs md:text-sm font-semibold text-cream/85 hover:text-gold transition-colors"
             >
               Benefit
             </a>
             <a
               href="#pembicara"
-              className="font-body text-xs md:text-sm font-medium text-cream/80 hover:text-gold transition-colors"
+              className="font-body text-xs md:text-sm font-semibold text-cream/85 hover:text-gold transition-colors"
             >
               Pembicara
             </a>
             <a
               href="#mentor"
-              className="font-body text-xs md:text-sm font-medium text-cream/80 hover:text-gold transition-colors"
+              className="font-body text-xs md:text-sm font-semibold text-cream/85 hover:text-gold transition-colors"
             >
               Mentor
             </a>
@@ -161,7 +161,7 @@ export function LandingAmbilKeputusanPage() {
 
           <a
             href="#tiket"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gold text-emerald-deep font-body text-xs font-bold uppercase tracking-wider px-4 sm:px-5 py-2.5 hover:bg-gold/90 transition-colors shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#f1ca63] via-[#ddb042] to-[#f4d47c] text-[#051121] font-body text-xs font-extrabold uppercase tracking-wider px-4 sm:px-5 py-2.5 hover:brightness-105 transition-all shadow-[0_6px_22px_rgba(221,176,66,0.38)]"
           >
             <span>Pilih Tiket</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -170,7 +170,7 @@ export function LandingAmbilKeputusanPage() {
       </header>
 
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-emerald-deep text-cream py-16 md:py-24">
+      <section className="relative overflow-hidden bg-[#040d1b] text-cream py-16 md:py-24">
         <picture className="pointer-events-none absolute inset-0 w-full h-full">
           <source media="(max-width: 767px)" srcSet="/images/hero-bg-mobile.webp" type="image/webp" />
           <img
@@ -178,10 +178,14 @@ export function LandingAmbilKeputusanPage() {
             alt=""
             fetchPriority="high"
             decoding="sync"
-            className="w-full h-full object-cover opacity-30"
+            className="w-full h-full object-cover opacity-35"
           />
         </picture>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#051121]/75 via-[#081a33]/65 to-[#051121]/90" />
+        <div
+          className="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[520px] rounded-full opacity-30 blur-3xl"
+          style={{ background: 'radial-gradient(circle, rgba(221,176,66,0.45), transparent 70%)' }}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#040d1b]/70 via-[#071830]/60 to-[#030a15]/95" />
         <BloomingCornerFloral position="top-left" tone="gold" />
         <BloomingCornerFloral position="bottom-right" tone="gold" />
 
@@ -191,21 +195,24 @@ export function LandingAmbilKeputusanPage() {
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              transition={{ duration: 0.45 }}
               className="lg:col-span-7"
             >
-              <p className="font-body text-xs uppercase tracking-[0.26em] text-gold font-semibold mb-4">
-                REVIVE #3 · SCALE WITH SOUL
-              </p>
+              <div className="inline-flex items-center gap-2 rounded-full bg-gold/15 border border-gold/55 px-4 py-1.5 mb-5">
+                <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
+                <span className="font-body text-[11px] uppercase tracking-[0.24em] text-gold font-bold">
+                  REVIVE #3 · SCALE WITH SOUL
+                </span>
+              </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-cream leading-[1.08] tracking-tight mb-5">
+              <h1 className="font-display text-4xl sm:text-6xl lg:text-[62px] font-extrabold text-cream leading-[1.03] tracking-tight mb-5">
                 Belajar 1 hari.{' '}
-                <span className="block sm:inline italic font-serif-accent text-gold font-semibold">
+                <span className="block sm:inline italic font-serif-accent bg-gradient-to-r from-[#f3d078] via-[#ddb042] to-[#fbe49b] bg-clip-text text-transparent font-bold">
                   Optimasi 30 hari.
                 </span>
               </h1>
 
-              <p className="font-body text-base md:text-lg text-cream/85 leading-relaxed max-w-xl mb-8">
+              <p className="font-body text-base md:text-lg text-cream/90 leading-relaxed max-w-xl mb-8">
                 Saatnya berbenah bersama pengusaha Muslim lainnya. Bukan hanya pulang membawa ilmu,
                 tetapi juga membawa rencana aksi dan pendampingan untuk menjalankannya.
               </p>
@@ -213,31 +220,31 @@ export function LandingAmbilKeputusanPage() {
               <div className="mb-10">
                 <a
                   href="#tiket"
-                  className="inline-flex items-center gap-2.5 rounded-xl bg-gold text-emerald-deep font-body text-sm font-bold uppercase tracking-wider px-7 py-4 hover:bg-gold/90 transition-all shadow-lg"
+                  className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#f1ca63] via-[#ddb042] to-[#f4d47c] text-[#051121] font-body text-sm font-extrabold uppercase tracking-wider px-8 py-4 hover:brightness-105 hover:-translate-y-0.5 transition-all shadow-[0_14px_40px_rgba(221,176,66,0.45)]"
                 >
                   <span>Ambil keputusan sekarang</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>
 
-              <div className="pt-6 border-t border-gold/25 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-lg">
+              <div className="pt-6 border-t border-gold/35 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-lg">
                 <div>
-                  <p className="font-body text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-1">
+                  <p className="font-body text-[11px] uppercase tracking-[0.22em] text-gold font-bold mb-1">
                     Waktu
                   </p>
-                  <p className="font-display text-base font-bold text-cream">
+                  <p className="font-display text-base sm:text-lg font-bold text-cream">
                     Sabtu, 30 Januari 2027
                   </p>
-                  <p className="font-body text-xs text-cream/75 mt-0.5">08.00–17.00 WIB</p>
+                  <p className="font-body text-xs text-cream/80 mt-0.5 font-medium">08.00–17.00 WIB</p>
                 </div>
                 <div>
-                  <p className="font-body text-[11px] uppercase tracking-[0.2em] text-gold font-semibold mb-1">
+                  <p className="font-body text-[11px] uppercase tracking-[0.22em] text-gold font-bold mb-1">
                     Lokasi
                   </p>
-                  <p className="font-display text-base font-bold text-cream">
+                  <p className="font-display text-base sm:text-lg font-bold text-cream">
                     Royal Ambarrukmo Hotel
                   </p>
-                  <p className="font-body text-xs text-cream/75 mt-0.5">Yogyakarta</p>
+                  <p className="font-body text-xs text-cream/80 mt-0.5 font-medium">Yogyakarta</p>
                 </div>
               </div>
             </motion.div>
@@ -246,45 +253,47 @@ export function LandingAmbilKeputusanPage() {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.1 }}
+              transition={{ duration: 0.5, delay: 0.08 }}
               className="lg:col-span-5"
             >
-              <div className="rounded-3xl bg-card text-emerald-deep border-2 border-[#ded7ba] p-6 sm:p-8 shadow-2xl">
-                <div className="flex items-center justify-between gap-4 pb-5 border-b border-border mb-6">
+              <div className="rounded-3xl bg-[#faf7ef] text-emerald-deep border-2 border-gold p-6 sm:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.65)]">
+                <div className="flex items-center justify-between gap-4 pb-5 border-b-2 border-emerald-deep/10 mb-6">
                   <img
                     src="/images/logo-shafiyah-preneur-gold.webp"
                     alt="Shafiyah Preneur"
                     className="h-10 w-auto object-contain"
                   />
-                  <span className="font-body text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-deep/60">
+                  <span className="px-3 py-1 rounded-full bg-emerald-deep text-gold font-body text-[10px] font-bold uppercase tracking-[0.2em]">
                     Your Next Chapter
                   </span>
                 </div>
 
                 <div className="space-y-4">
-                  <div className="rounded-2xl bg-cream/80 border border-border p-5 flex items-start gap-4">
-                    <span className="font-display text-3xl sm:text-4xl font-bold text-gold leading-none shrink-0">
+                  <div className="rounded-2xl bg-white border-2 border-emerald-deep/15 p-5 flex items-start gap-4 shadow-sm">
+                    <span className="font-display text-4xl font-extrabold text-emerald-deep leading-none shrink-0">
                       01
                     </span>
                     <div>
-                      <p className="font-body text-[10px] uppercase tracking-[0.2em] text-emerald-deep/60 font-bold mb-1">
+                      <p className="font-body text-[10px] uppercase tracking-[0.2em] text-gold font-bold mb-1">
                         Hari Seminar
                       </p>
                       <h2 className="font-display text-xl font-bold text-emerald-deep mb-1">
                         Belajar &amp; merumuskan
                       </h2>
-                      <p className="font-body text-xs sm:text-sm text-emerald-deep/75 leading-relaxed">
+                      <p className="font-body text-xs sm:text-sm text-emerald-deep/80 leading-relaxed">
                         Perspektif bisnis, prinsip muamalah dan rencana aksi.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex justify-center text-gold">
-                    <ArrowDown className="w-5 h-5" />
+                    <div className="w-8 h-8 rounded-full bg-emerald-deep text-gold flex items-center justify-center shadow-sm">
+                      <ArrowDown className="w-4 h-4" />
+                    </div>
                   </div>
 
-                  <div className="rounded-2xl bg-emerald-deep text-cream border border-gold/45 p-5 flex items-start gap-4 shadow-md">
-                    <span className="font-display text-3xl sm:text-4xl font-bold text-gold leading-none shrink-0">
+                  <div className="rounded-2xl bg-gradient-to-br from-[#061427] to-[#0e294b] text-cream border-2 border-gold p-5 flex items-start gap-4 shadow-lg">
+                    <span className="font-display text-4xl font-extrabold text-gold leading-none shrink-0">
                       30
                     </span>
                     <div>
@@ -294,7 +303,7 @@ export function LandingAmbilKeputusanPage() {
                       <h2 className="font-display text-xl font-bold text-cream mb-1">
                         Bergerak &amp; mengoptimalkan
                       </h2>
-                      <p className="font-body text-xs sm:text-sm text-cream/80 leading-relaxed">
+                      <p className="font-body text-xs sm:text-sm text-cream/85 leading-relaxed">
                         Bersama 4 mentor: pondasi keuangan, personality &amp; diagnosa life, digital
                         &amp; branding, serta survivor bisnis.
                       </p>
@@ -302,7 +311,7 @@ export function LandingAmbilKeputusanPage() {
                   </div>
                 </div>
 
-                <p className="mt-6 pt-4 border-t border-border text-center font-display italic text-sm text-emerald-deep/75">
+                <p className="mt-6 pt-4 border-t border-emerald-deep/10 text-center font-display italic text-sm font-semibold text-emerald-deep">
                   Satu keputusan untuk memulai perubahan.
                 </p>
               </div>
@@ -318,13 +327,13 @@ export function LandingAmbilKeputusanPage() {
 
         <div className="relative z-10 container mx-auto max-w-6xl px-5">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="font-body text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+            <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
               Apa yang Anda Dapatkan
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-emerald-deep mb-3">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-deep mb-3">
               Lebih dari sebuah seminar.
             </h2>
-            <p className="font-body text-sm md:text-base text-emerald-deep/75">
+            <p className="font-body text-sm md:text-base text-emerald-deep/80 font-medium">
               Satu hari belajar. Satu bulan berproses. Banyak bekal untuk dibawa pulang.
             </p>
           </div>
@@ -335,15 +344,15 @@ export function LandingAmbilKeputusanPage() {
               return (
                 <div
                   key={item.title}
-                  className="bg-card rounded-2xl p-6 border-2 border-[#ded7ba] shadow-sm flex flex-col"
+                  className="bg-white rounded-2xl p-6 border-2 border-emerald-deep/15 border-t-4 border-t-gold shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-emerald-deep text-gold flex items-center justify-center mb-4">
+                  <div className="w-11 h-11 rounded-xl bg-emerald-deep text-gold flex items-center justify-center mb-4 shadow-sm">
                     <Icon className="w-5 h-5" />
                   </div>
-                  <h3 className="font-display text-lg font-bold text-emerald-deep mb-2">
+                  <h3 className="font-display text-lg font-extrabold text-emerald-deep mb-2">
                     {item.title}
                   </h3>
-                  <p className="font-body text-sm text-emerald-deep/75 leading-relaxed">
+                  <p className="font-body text-sm text-emerald-deep/80 leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -352,80 +361,79 @@ export function LandingAmbilKeputusanPage() {
           </div>
 
           {/* Take-Home Kit Two-Column Card */}
-          <div className="rounded-3xl bg-card border-2 border-[#ded7ba] p-5 sm:p-8 shadow-sm grid lg:grid-cols-12 gap-7 items-center">
+          <div className="rounded-3xl bg-white border-2 border-emerald-deep/20 p-5 sm:p-8 shadow-lg grid lg:grid-cols-12 gap-7 items-center">
             {/* Left HTML/CSS Visual Mockup (~58%) */}
             <div
               role="img"
               aria-label="Ilustrasi booklet, goodie bag, seminar kit dan sertifikat REVIVE"
-              className="lg:col-span-7 relative rounded-2xl overflow-hidden min-h-[300px] p-5 sm:p-6 flex flex-col justify-between border border-gold/30"
+              className="lg:col-span-7 relative rounded-2xl overflow-hidden min-h-[300px] p-5 sm:p-6 flex flex-col justify-between border-2 border-gold/50 shadow-inner"
               style={{
-                background: 'radial-gradient(ellipse at 48% 40%, #efe2c8 0%, #d8c19d 100%)',
+                background:
+                  'radial-gradient(ellipse at 45% 35%, #122d52 0%, #071529 70%, #040d1b 100%)',
               }}
             >
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto">
-                <div className="rounded-xl bg-emerald-deep text-cream p-3.5 shadow-md border border-gold/40 flex flex-col justify-between min-h-[145px]">
+                <div className="rounded-xl bg-[#051121] text-cream p-3.5 shadow-lg border-2 border-gold/60 flex flex-col justify-between min-h-[145px]">
                   <span className="font-body text-[9px] uppercase tracking-[0.18em] text-gold font-bold">
                     REVIVE #3
                   </span>
                   <div>
                     <p className="font-display text-sm font-bold leading-snug">Business Guide</p>
-                    <p className="font-body text-[10px] italic text-gold/90 mt-1">
-                      Scale with soul
-                    </p>
+                    <p className="font-body text-[10px] italic text-gold mt-1">Scale with soul</p>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#f8f4ea] text-emerald-deep p-3.5 shadow-md border border-emerald-deep/15 flex flex-col justify-between min-h-[145px]">
+                <div className="rounded-xl bg-[#faf7ef] text-emerald-deep p-3.5 shadow-lg border-2 border-gold flex flex-col justify-between min-h-[145px]">
                   <div className="w-8 h-3 border-2 border-b-0 border-gold rounded-t-full mx-auto -mt-1" />
                   <div className="text-center">
-                    <p className="font-display text-sm font-bold tracking-wide">REVIVE</p>
+                    <p className="font-display text-sm font-extrabold tracking-wide">REVIVE</p>
                     <p className="font-body text-[9px] uppercase tracking-[0.16em] text-gold font-bold mt-1">
                       Goodie Bag
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-[#0e2747] text-cream p-3.5 shadow-md border border-gold/35 flex flex-col justify-between min-h-[145px]">
+                <div className="rounded-xl bg-gradient-to-b from-[#123159] to-[#081a33] text-cream p-3.5 shadow-lg border-2 border-gold/50 flex flex-col justify-between min-h-[145px]">
                   <BookOpen className="w-4 h-4 text-gold" />
                   <div>
                     <p className="font-display text-sm font-bold">REVIVE</p>
-                    <p className="font-body text-[9px] uppercase tracking-[0.16em] text-gold/90 mt-1">
+                    <p className="font-body text-[9px] uppercase tracking-[0.16em] text-gold font-bold mt-1">
                       Seminar Kit
                     </p>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-white text-emerald-deep p-3.5 shadow-md border-2 border-gold/60 flex flex-col justify-between min-h-[145px]">
+                <div className="rounded-xl bg-white text-emerald-deep p-3.5 shadow-lg border-2 border-gold flex flex-col justify-between min-h-[145px]">
                   <Award className="w-4 h-4 text-gold ml-auto" />
                   <div>
                     <p className="font-body text-[9px] uppercase tracking-[0.16em] text-gold font-bold">
                       REVIVE #3
                     </p>
-                    <p className="font-display text-sm font-bold mt-0.5">Sertifikat</p>
+                    <p className="font-display text-sm font-extrabold mt-0.5">Sertifikat</p>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-4 text-center font-body text-[11px] text-emerald-deep/70 italic">
+              <p className="mt-4 text-center font-body text-[11px] text-cream/70 italic">
                 Ilustrasi fasilitas · desain aktual mengikuti panitia
               </p>
             </div>
 
             {/* Right Checklist (~42%) */}
             <div className="lg:col-span-5">
-              <p className="font-body text-xs uppercase tracking-[0.2em] text-gold font-semibold mb-1.5">
+              <p className="font-body text-xs uppercase tracking-[0.22em] text-gold font-bold mb-1.5">
                 Bekal Peserta
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-emerald-deep mb-5">
+              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-emerald-deep mb-5">
                 Yang Anda bawa pulang.
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-3.5">
                 {TAKE_HOME_LIST.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-emerald-deep text-gold flex items-center justify-center shrink-0 mt-0.5">
+                    <span className="w-5 h-5 rounded-full bg-emerald-deep text-gold flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
                       <Check className="w-3 h-3" />
                     </span>
-                    <span className="font-body text-sm sm:text-base text-emerald-deep/85 font-medium">
+                    <span className="font-body text-sm sm:text-base text-emerald-deep font-semibold">
                       {item}
                     </span>
                   </li>
@@ -437,13 +445,13 @@ export function LandingAmbilKeputusanPage() {
       </section>
 
       {/* 3. VENUE & FACILITIES SECTION */}
-      <section className="relative py-20 bg-emerald-deep text-cream overflow-hidden">
+      <section className="relative py-20 bg-[#040d1b] text-cream overflow-hidden">
         <img
           src="/images/hero-bg.webp"
           alt=""
           loading="lazy"
           decoding="async"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-15"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
         />
         <BloomingCornerFloral position="top-right" tone="gold" />
         <BloomingCornerFloral position="bottom-left" tone="gold" />
@@ -451,7 +459,7 @@ export function LandingAmbilKeputusanPage() {
         <div className="relative z-10 container mx-auto max-w-6xl px-5">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden border border-gold/40 shadow-2xl bg-[#051121]">
+              <div className="rounded-2xl overflow-hidden border-2 border-gold/55 shadow-[0_24px_65px_rgba(0,0,0,0.65)] bg-[#051121]">
                 <img
                   src="/images/royal-ambarrukmo-ballroom.jpg"
                   alt="Ballroom Royal Ambarrukmo Hotel Yogyakarta"
@@ -465,7 +473,7 @@ export function LandingAmbilKeputusanPage() {
                   href="https://www.bridestory.com/royal-ambarrukmo-yogyakarta/projects/the-kasultanan-ballroom"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-body text-[11px] text-cream/60 hover:text-gold transition-colors"
+                  className="inline-flex items-center gap-1 font-body text-[11px] text-cream/65 hover:text-gold transition-colors"
                 >
                   <span>Foto ballroom Royal Ambarrukmo · penataan acara dapat berbeda</span>
                   <ArrowUpRight className="w-3 h-3" />
@@ -474,38 +482,44 @@ export function LandingAmbilKeputusanPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <p className="font-body text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+              <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
                 Tempat &amp; Fasilitas
               </p>
-              <h2 className="font-display text-3xl md:text-4xl font-bold text-cream mb-3">
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-cream mb-3">
                 Royal Ambarrukmo Yogyakarta.
               </h2>
-              <p className="font-body text-sm md:text-base text-cream/80 leading-relaxed mb-7">
+              <p className="font-body text-sm md:text-base text-cream/85 leading-relaxed mb-7">
                 Ruang nyaman untuk belajar, berdiskusi, dan membangun relasi bisnis.
               </p>
 
-              <div className="space-y-4">
-                <div className="flex items-start gap-3.5 rounded-xl bg-cream/[0.06] border border-gold/25 px-4 py-3.5">
-                  <Building2 className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+              <div className="space-y-3.5">
+                <div className="flex items-start gap-3.5 rounded-xl bg-white/[0.06] border border-gold/40 px-4 py-3.5">
+                  <div className="w-9 h-9 rounded-lg bg-gold text-[#051121] flex items-center justify-center shrink-0">
+                    <Building2 className="w-4 h-4" />
+                  </div>
                   <div>
                     <p className="font-display text-base font-bold text-cream">Ballroom</p>
-                    <p className="font-body text-xs text-cream/75">Venue hotel bintang lima</p>
+                    <p className="font-body text-xs text-cream/80">Venue hotel bintang lima</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3.5 rounded-xl bg-cream/[0.06] border border-gold/25 px-4 py-3.5">
-                  <Coffee className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3.5 rounded-xl bg-white/[0.06] border border-gold/40 px-4 py-3.5">
+                  <div className="w-9 h-9 rounded-lg bg-gold text-[#051121] flex items-center justify-center shrink-0">
+                    <Coffee className="w-4 h-4" />
+                  </div>
                   <div>
                     <p className="font-display text-base font-bold text-cream">
                       Coffee break &amp; lunch
                     </p>
-                    <p className="font-body text-xs text-cream/75">Termasuk fasilitas acara</p>
+                    <p className="font-body text-xs text-cream/80">Termasuk fasilitas acara</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3.5 rounded-xl bg-cream/[0.06] border border-gold/25 px-4 py-3.5">
-                  <Calendar className="w-5 h-5 text-gold shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3.5 rounded-xl bg-white/[0.06] border border-gold/40 px-4 py-3.5">
+                  <div className="w-9 h-9 rounded-lg bg-gold text-[#051121] flex items-center justify-center shrink-0">
+                    <Calendar className="w-4 h-4" />
+                  </div>
                   <div>
                     <p className="font-display text-base font-bold text-cream">30 Januari 2027</p>
-                    <p className="font-body text-xs text-cream/75">08.00–17.00 WIB</p>
+                    <p className="font-body text-xs text-cream/80">08.00–17.00 WIB</p>
                   </div>
                 </div>
               </div>
@@ -521,10 +535,10 @@ export function LandingAmbilKeputusanPage() {
 
         <div className="relative z-10 container mx-auto max-w-6xl px-5">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="font-body text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+            <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
               Pembicara Seminar
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-emerald-deep">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-deep">
               Belajar langsung dari para ahli.
             </h2>
           </div>
@@ -533,9 +547,9 @@ export function LandingAmbilKeputusanPage() {
             {LP_SPEAKERS.map((speaker) => (
               <div
                 key={speaker.name}
-                className="rounded-2xl overflow-hidden border-2 border-[#ded7ba] bg-emerald-deep text-cream shadow-sm flex flex-col"
+                className="rounded-2xl overflow-hidden border-2 border-emerald-deep/25 hover:border-gold bg-[#061427] text-cream shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col"
               >
-                <div className="aspect-square w-full overflow-hidden bg-cream">
+                <div className="aspect-square w-full overflow-hidden bg-cream border-b-2 border-gold/50">
                   <img
                     src={speaker.photo}
                     alt={speaker.name}
@@ -544,14 +558,14 @@ export function LandingAmbilKeputusanPage() {
                     className="w-full h-full object-cover object-top"
                   />
                 </div>
-                <div className="p-5 flex-1 flex flex-col">
-                  <p className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-gold mb-1.5">
+                <div className="p-6 flex-1 flex flex-col">
+                  <p className="font-body text-[10px] font-bold uppercase tracking-[0.18em] text-gold mb-1.5">
                     {speaker.topic}
                   </p>
-                  <h3 className="font-display text-lg font-bold text-cream mb-2">
+                  <h3 className="font-display text-xl font-bold text-cream mb-2">
                     {speaker.name}
                   </h3>
-                  <p className="font-body text-xs sm:text-sm text-cream/80 leading-relaxed">
+                  <p className="font-body text-xs sm:text-sm text-cream/85 leading-relaxed">
                     {speaker.desc}
                   </p>
                 </div>
@@ -560,27 +574,27 @@ export function LandingAmbilKeputusanPage() {
           </div>
 
           {/* Action Class Highlight */}
-          <div className="mt-8 rounded-2xl bg-card border-2 border-[#ded7ba] p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
+          <div className="mt-8 rounded-2xl bg-[#061427] text-cream border-2 border-gold/55 border-l-8 border-l-gold p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
             <div>
-              <p className="font-body text-xs uppercase tracking-[0.2em] text-gold font-bold mb-1">
+              <p className="font-body text-xs uppercase tracking-[0.22em] text-gold font-bold mb-1">
                 Action Class
               </p>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-emerald-deep mb-1">
+              <h3 className="font-display text-xl sm:text-2xl font-bold text-cream mb-1">
                 Peta Usaha &amp; 30-Day Action Plan
               </h3>
-              <p className="font-body text-sm text-emerald-deep/75">
+              <p className="font-body text-sm text-cream/85">
                 Susun rencana tindakan yang dapat mulai Anda jalankan setelah acara.
               </p>
             </div>
-            <div className="w-11 h-11 rounded-xl bg-emerald-deep text-gold flex items-center justify-center shrink-0">
-              <Compass className="w-5 h-5" />
+            <div className="w-12 h-12 rounded-xl bg-gold text-[#051121] flex items-center justify-center shrink-0 shadow-md">
+              <Compass className="w-6 h-6" />
             </div>
           </div>
         </div>
       </section>
 
       {/* 5. 30-DAY MENTORING SECTION */}
-      <section id="mentor" className="relative py-20 bg-emerald-deep text-cream overflow-hidden">
+      <section id="mentor" className="relative py-20 bg-[#040d1b] text-cream overflow-hidden">
         <img
           src="/images/hero-bg.webp"
           alt=""
@@ -588,19 +602,22 @@ export function LandingAmbilKeputusanPage() {
           decoding="async"
           className="pointer-events-none absolute inset-0 w-full h-full object-cover opacity-20"
         />
-        <div className="pointer-events-none absolute inset-0 bg-[#051121]/55" />
+        <div
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[380px] rounded-full opacity-25 blur-3xl"
+          style={{ background: 'radial-gradient(ellipse, rgba(221,176,66,0.35), transparent 70%)' }}
+        />
         <BloomingCornerFloral position="top-left" tone="gold" />
         <BloomingCornerFloral position="bottom-right" tone="gold" />
 
         <div className="relative z-10 container mx-auto max-w-6xl px-5">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="font-body text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+            <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
               30 Hari Pendampingan
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-cream mb-3">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-cream mb-3">
               Setelah seminar, Anda tidak berproses sendiri.
             </h2>
-            <p className="font-body text-sm md:text-base text-cream/80">
+            <p className="font-body text-sm md:text-base text-cream/85">
               Empat mentor. Empat pilar pendampingan untuk mengoptimalkan diri dan usaha Anda.
             </p>
           </div>
@@ -609,19 +626,21 @@ export function LandingAmbilKeputusanPage() {
             {LP_MENTORS.map((mentor) => (
               <div
                 key={mentor.num}
-                className="rounded-2xl bg-cream/[0.06] backdrop-blur-sm border border-gold/30 p-6 sm:p-7 flex flex-col"
+                className="rounded-2xl bg-gradient-to-b from-[#0d2749] to-[#061427] border-2 border-gold/45 hover:border-gold p-6 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.45)] hover:-translate-y-1 transition-all"
               >
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="font-display text-3xl font-bold text-gold leading-none">
+                  <span className="font-display text-4xl font-extrabold text-gold leading-none">
                     {mentor.num}
                   </span>
-                  <Sparkles className="w-4 h-4 text-gold/75" />
+                  <span className="w-8 h-8 rounded-lg bg-gold/15 border border-gold/40 flex items-center justify-center">
+                    <Sparkles className="w-4 h-4 text-gold" />
+                  </span>
                 </div>
-                <p className="font-body text-[10px] font-bold uppercase tracking-[0.16em] text-gold mb-2">
+                <span className="inline-block self-start px-2.5 py-1 rounded-md bg-gold/15 border border-gold/35 font-body text-[10px] font-bold uppercase tracking-[0.14em] text-gold mb-2.5">
                   {mentor.role}
-                </p>
-                <h3 className="font-display text-xl font-bold text-cream mb-2.5">{mentor.name}</h3>
-                <p className="font-body text-sm text-cream/80 leading-relaxed">{mentor.desc}</p>
+                </span>
+                <h3 className="font-display text-xl font-bold text-cream mb-2">{mentor.name}</h3>
+                <p className="font-body text-sm text-cream/85 leading-relaxed">{mentor.desc}</p>
               </div>
             ))}
           </div>
@@ -635,41 +654,51 @@ export function LandingAmbilKeputusanPage() {
 
         <div className="relative z-10 container mx-auto max-w-5xl px-5">
           <div className="text-center max-w-2xl mx-auto mb-12">
-            <p className="font-body text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-2">
+            <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
               Pilih Tiket Anda
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-emerald-deep mb-3">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-deep mb-3">
               Investasi untuk berbenah.
             </h2>
-            <p className="font-body text-sm md:text-base text-emerald-deep/75">
+            <p className="font-body text-sm md:text-base text-emerald-deep/80 font-medium">
               Kedua kategori mencakup agenda seminar dan program 30 hari pendampingan.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
             {/* Regular Ticket */}
-            <div className="rounded-3xl bg-card border-2 border-[#ded7ba] p-7 sm:p-8 shadow-sm flex flex-col justify-between">
+            <div className="rounded-3xl bg-white border-2 border-emerald-deep/30 p-7 sm:p-8 shadow-lg flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="font-body text-xs uppercase tracking-[0.2em] font-bold text-emerald-deep/65">
+                  <span className="px-3 py-1 rounded-full bg-emerald-deep/10 font-body text-[10px] uppercase tracking-[0.2em] font-bold text-emerald-deep">
                     REVIVE #3
                   </span>
                 </div>
-                <h3 className="font-display text-2xl font-bold text-emerald-deep mb-1">Regular</h3>
-                <p className="font-body text-xs text-emerald-deep/60 mb-4">Harga normal</p>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-emerald-deep mb-1">
+                  Regular
+                </h3>
+                <p className="font-body text-xs text-emerald-deep/65 font-medium mb-4">
+                  Harga normal
+                </p>
 
-                <div className="pb-5 mb-5 border-b border-border flex items-baseline gap-1.5">
-                  <span className="font-display text-3xl sm:text-4xl font-bold text-emerald-deep">
+                <div className="pb-5 mb-6 border-b-2 border-emerald-deep/10 flex items-baseline gap-1.5">
+                  <span className="font-display text-4xl sm:text-5xl font-extrabold text-emerald-deep">
                     Rp950.000
                   </span>
-                  <span className="font-body text-xs text-emerald-deep/65">/ peserta</span>
+                  <span className="font-body text-xs font-semibold text-emerald-deep/70">
+                    / peserta
+                  </span>
                 </div>
 
-                <ul className="space-y-3 mb-8">
+                <ul className="space-y-3.5 mb-8">
                   {REGULAR_FEATURES.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-emerald-deep shrink-0 mt-0.5" />
-                      <span className="font-body text-sm text-emerald-deep/85">{feat}</span>
+                      <span className="w-5 h-5 rounded-full bg-emerald-deep/10 text-emerald-deep flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3 h-3" />
+                      </span>
+                      <span className="font-body text-sm font-medium text-emerald-deep/90">
+                        {feat}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -681,7 +710,7 @@ export function LandingAmbilKeputusanPage() {
                 rel="noopener noreferrer"
                 data-pixel-name="Tiket Regular REVIVE #3"
                 data-pixel-value="950000"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-deep text-cream font-body text-sm font-bold uppercase tracking-wider px-6 py-4 hover:bg-emerald-dark transition-colors shadow-sm"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-deep text-cream font-body text-sm font-extrabold uppercase tracking-wider px-6 py-4 hover:bg-emerald-dark transition-all shadow-md"
               >
                 <span>Pilih Regular</span>
                 <ArrowUpRight className="w-4 h-4 text-gold" />
@@ -689,29 +718,37 @@ export function LandingAmbilKeputusanPage() {
             </div>
 
             {/* VIP Ticket */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#07162b] via-[#0c2342] to-[#051121] text-cream border-2 border-gold/65 p-7 sm:p-8 shadow-xl flex flex-col justify-between">
-              <div className="pointer-events-none absolute inset-2.5 rounded-2xl border border-gold/20" />
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#061427] via-[#0d2749] to-[#040d1b] text-cream border-2 border-gold p-7 sm:p-8 shadow-[0_28px_85px_rgba(10,27,51,0.45)] flex flex-col justify-between">
+              <div
+                className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full opacity-40 blur-2xl"
+                style={{ background: 'radial-gradient(circle, rgba(221,176,66,0.55), transparent 70%)' }}
+              />
+              <div className="pointer-events-none absolute inset-2.5 rounded-2xl border border-gold/25" />
               <div className="relative z-10">
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-gold/20 border border-gold/50 text-gold font-body text-[10px] font-bold uppercase tracking-[0.18em]">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-gradient-to-r from-[#f1ca63] to-[#ddb042] text-[#051121] font-body text-[10px] font-extrabold uppercase tracking-[0.18em] shadow-sm">
                     Extra Benefits
                   </span>
                 </div>
-                <h3 className="font-display text-2xl font-bold text-cream mb-1">VIP</h3>
-                <p className="font-body text-xs text-cream/70 mb-4">Harga normal</p>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-cream mb-1">
+                  VIP
+                </h3>
+                <p className="font-body text-xs text-cream/75 font-medium mb-4">Harga normal</p>
 
-                <div className="pb-5 mb-5 border-b border-gold/25 flex items-baseline gap-1.5">
-                  <span className="font-display text-3xl sm:text-4xl font-bold text-gold">
+                <div className="pb-5 mb-6 border-b border-gold/35 flex items-baseline gap-1.5">
+                  <span className="font-display text-4xl sm:text-5xl font-extrabold text-gold">
                     Rp1.100.000
                   </span>
-                  <span className="font-body text-xs text-cream/75">/ peserta</span>
+                  <span className="font-body text-xs font-semibold text-cream/80">/ peserta</span>
                 </div>
 
-                <ul className="space-y-3 mb-8">
+                <ul className="space-y-3.5 mb-8">
                   {VIP_FEATURES.map((feat) => (
                     <li key={feat} className="flex items-start gap-2.5">
-                      <Check className="w-4 h-4 text-gold shrink-0 mt-0.5" />
-                      <span className="font-body text-sm text-cream/90">{feat}</span>
+                      <span className="w-5 h-5 rounded-full bg-gold/20 border border-gold/50 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3 h-3" />
+                      </span>
+                      <span className="font-body text-sm font-medium text-cream/95">{feat}</span>
                     </li>
                   ))}
                 </ul>
@@ -723,7 +760,7 @@ export function LandingAmbilKeputusanPage() {
                 rel="noopener noreferrer"
                 data-pixel-name="Tiket VIP REVIVE #3"
                 data-pixel-value="1100000"
-                className="relative z-10 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gold text-emerald-deep font-body text-sm font-bold uppercase tracking-wider px-6 py-4 hover:bg-gold/90 transition-colors shadow-lg"
+                className="relative z-10 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f1ca63] via-[#ddb042] to-[#f4d47c] text-[#051121] font-body text-sm font-extrabold uppercase tracking-wider px-6 py-4 hover:brightness-105 transition-all shadow-[0_12px_36px_rgba(221,176,66,0.45)]"
               >
                 <span>Pilih VIP</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -731,13 +768,13 @@ export function LandingAmbilKeputusanPage() {
             </div>
           </div>
 
-          <p className="mt-8 text-center font-body text-xs sm:text-sm text-emerald-deep/70">
+          <p className="mt-8 text-center font-body text-xs sm:text-sm text-emerald-deep/75">
             Harga dan ketersediaan terkini mengikuti halaman pendaftaran resmi.{' '}
             <a
               href={SITE_CONFIG.contactWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-semibold text-emerald-deep underline underline-offset-4 hover:text-gold transition-colors"
+              className="inline-flex items-center gap-1 font-bold text-emerald-deep underline underline-offset-4 hover:text-gold transition-colors"
             >
               <span>Tanya admin</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -747,7 +784,7 @@ export function LandingAmbilKeputusanPage() {
       </section>
 
       {/* 7. CLOSING CTA SECTION */}
-      <section className="relative py-20 bg-emerald-deep text-cream text-center overflow-hidden">
+      <section className="relative py-24 bg-[#030a15] text-cream text-center overflow-hidden">
         <picture className="pointer-events-none absolute inset-0 w-full h-full">
           <source media="(max-width: 767px)" srcSet="/images/hero-bg-mobile.webp" type="image/webp" />
           <img
@@ -755,27 +792,33 @@ export function LandingAmbilKeputusanPage() {
             alt=""
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover opacity-20"
+            className="w-full h-full object-cover opacity-25"
           />
         </picture>
-        <div className="pointer-events-none absolute inset-0 bg-[#051121]/70" />
+        <div
+          className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[320px] rounded-full opacity-35 blur-3xl"
+          style={{ background: 'radial-gradient(ellipse, rgba(221,176,66,0.45), transparent 70%)' }}
+        />
+        <div className="pointer-events-none absolute inset-0 bg-[#040d1b]/60" />
         <BloomingCornerFloral position="top-left" tone="gold" />
         <BloomingCornerFloral position="bottom-right" tone="gold" />
 
         <div className="relative z-10 container mx-auto max-w-3xl px-5">
-          <p className="font-body text-xs uppercase tracking-[0.26em] text-gold font-semibold mb-3">
+          <p className="font-body text-xs uppercase tracking-[0.26em] text-gold font-bold mb-3">
             REVIVE #3 · SCALE WITH SOUL
           </p>
-          <h2 className="font-display text-3xl sm:text-5xl font-bold text-cream mb-4 leading-tight">
+          <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-cream mb-4 leading-tight">
             Kalau bukan sekarang,{' '}
-            <span className="italic font-serif-accent text-gold font-semibold">kapan lagi?</span>
+            <span className="italic font-serif-accent bg-gradient-to-r from-[#f3d078] via-[#ddb042] to-[#fbe49b] bg-clip-text text-transparent font-bold">
+              kapan lagi?
+            </span>
           </h2>
-          <p className="font-body text-sm sm:text-base text-cream/80 mb-8">
+          <p className="font-body text-sm sm:text-lg text-cream/85 mb-9">
             Mari berbenah bersama pengusaha Muslim lainnya.
           </p>
           <a
             href="#tiket"
-            className="inline-flex items-center gap-2 rounded-xl bg-gold text-emerald-deep font-body text-sm font-bold uppercase tracking-wider px-8 py-4 hover:bg-gold/90 transition-colors shadow-lg"
+            className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#f1ca63] via-[#ddb042] to-[#f4d47c] text-[#051121] font-body text-sm font-extrabold uppercase tracking-wider px-9 py-4 hover:brightness-105 hover:-translate-y-0.5 transition-all shadow-[0_14px_40px_rgba(221,176,66,0.45)]"
           >
             <span>Amankan tiket saya</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -784,7 +827,7 @@ export function LandingAmbilKeputusanPage() {
       </section>
 
       {/* Standalone LP Footer */}
-      <footer className="bg-[#051121] border-t border-gold/20 text-cream py-8 px-5">
+      <footer className="bg-[#030a15] border-t border-gold/25 text-cream pt-8 pb-24 sm:pb-8 px-5">
         <div className="container mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
           <img
             src="/images/logo-shafiyah-preneur-gold.webp"
@@ -793,16 +836,37 @@ export function LandingAmbilKeputusanPage() {
             decoding="async"
             className="h-9 w-auto object-contain"
           />
-          <p className="font-body text-xs text-cream/70">REVIVE #3 — 30 Januari 2027</p>
+          <p className="font-body text-xs text-cream/75 font-medium">
+            REVIVE #3 — 30 Januari 2027
+          </p>
           <Link
             to="/"
-            className="inline-flex items-center gap-1.5 font-body text-xs font-semibold text-gold hover:text-gold/80 transition-colors"
+            className="inline-flex items-center gap-1.5 font-body text-xs font-bold text-gold hover:text-gold/80 transition-colors"
           >
             <span>Website resmi</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       </footer>
+
+      {/* Sticky Mobile Closing Bar */}
+      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#040d1b]/95 backdrop-blur-md border-t-2 border-gold/50 px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
+        <div className="min-w-0">
+          <p className="font-display text-xs font-bold text-cream truncate">
+            REVIVE #3 · 30 Jan 2027
+          </p>
+          <p className="font-body text-[10px] text-gold font-semibold">
+            Regular Rp950rb · VIP Rp1,1jt
+          </p>
+        </div>
+        <a
+          href="#tiket"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#f1ca63] to-[#ddb042] text-[#051121] font-body text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 shrink-0 shadow-md"
+        >
+          <span>Pilih Tiket</span>
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
+      </div>
     </div>
   )
 }

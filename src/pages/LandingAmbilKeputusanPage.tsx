@@ -3,8 +3,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Award,
-  BookOpen,
   Building2,
   Calendar,
   Check,
@@ -19,6 +17,9 @@ import { BloomingCornerFloral } from '../components/BloomingBotanicals'
 import { SeoHead } from '../components/SeoHead'
 import { buildEventSchema } from '../data/seoSchemas'
 import { SITE_CONFIG } from '../data/siteConfig'
+
+const REVEAL_VIEWPORT = { once: true, amount: 0.15 } as const
+const REVEAL_EASE = [0.22, 1, 0.36, 1] as const
 
 const LP_BENEFITS = [
   {
@@ -326,7 +327,13 @@ export function LandingAmbilKeputusanPage() {
         <BloomingCornerFloral position="bottom-right" tone="gold" />
 
         <div className="relative z-10 container mx-auto max-w-6xl px-5">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={{ duration: 0.5, ease: REVEAL_EASE }}
+            className="text-center max-w-2xl mx-auto mb-12"
+          >
             <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
               Apa yang Anda Dapatkan
             </p>
@@ -336,14 +343,18 @@ export function LandingAmbilKeputusanPage() {
             <p className="font-body text-sm md:text-base text-emerald-deep/80 font-medium">
               Satu hari belajar. Satu bulan berproses. Banyak bekal untuk dibawa pulang.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-            {LP_BENEFITS.map((item) => {
+            {LP_BENEFITS.map((item, idx) => {
               const Icon = item.icon
               return (
-                <div
+                <motion.div
                   key={item.title}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={REVEAL_VIEWPORT}
+                  transition={{ duration: 0.5, delay: idx * 0.08, ease: REVEAL_EASE }}
                   className="bg-white rounded-2xl p-6 border-2 border-emerald-deep/15 border-t-4 border-t-gold shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col"
                 >
                   <div className="w-11 h-11 rounded-xl bg-emerald-deep text-gold flex items-center justify-center mb-4 shadow-sm">
@@ -355,68 +366,37 @@ export function LandingAmbilKeputusanPage() {
                   <p className="font-body text-sm text-emerald-deep/80 leading-relaxed">
                     {item.desc}
                   </p>
-                </div>
+                </motion.div>
               )
             })}
           </div>
 
           {/* Take-Home Kit Two-Column Card */}
-          <div className="rounded-3xl bg-white border-2 border-emerald-deep/20 p-5 sm:p-8 shadow-lg grid lg:grid-cols-12 gap-7 items-center">
-            {/* Left HTML/CSS Visual Mockup (~58%) */}
-            <div
-              role="img"
-              aria-label="Ilustrasi booklet, goodie bag, seminar kit dan sertifikat REVIVE"
-              className="lg:col-span-7 relative rounded-2xl overflow-hidden min-h-[300px] p-5 sm:p-6 flex flex-col justify-between border-2 border-gold/50 shadow-inner"
-              style={{
-                background:
-                  'radial-gradient(ellipse at 45% 35%, #122d52 0%, #071529 70%, #040d1b 100%)',
-              }}
-            >
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 my-auto">
-                <div className="rounded-xl bg-[#051121] text-cream p-3.5 shadow-lg border-2 border-gold/60 flex flex-col justify-between min-h-[145px]">
-                  <span className="font-body text-[9px] uppercase tracking-[0.18em] text-gold font-bold">
-                    REVIVE #3
-                  </span>
-                  <div>
-                    <p className="font-display text-sm font-bold leading-snug">Business Guide</p>
-                    <p className="font-body text-[10px] italic text-gold mt-1">Scale with soul</p>
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-[#faf7ef] text-emerald-deep p-3.5 shadow-lg border-2 border-gold flex flex-col justify-between min-h-[145px]">
-                  <div className="w-8 h-3 border-2 border-b-0 border-gold rounded-t-full mx-auto -mt-1" />
-                  <div className="text-center">
-                    <p className="font-display text-sm font-extrabold tracking-wide">REVIVE</p>
-                    <p className="font-body text-[9px] uppercase tracking-[0.16em] text-gold font-bold mt-1">
-                      Goodie Bag
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-gradient-to-b from-[#123159] to-[#081a33] text-cream p-3.5 shadow-lg border-2 border-gold/50 flex flex-col justify-between min-h-[145px]">
-                  <BookOpen className="w-4 h-4 text-gold" />
-                  <div>
-                    <p className="font-display text-sm font-bold">REVIVE</p>
-                    <p className="font-body text-[9px] uppercase tracking-[0.16em] text-gold font-bold mt-1">
-                      Seminar Kit
-                    </p>
-                  </div>
-                </div>
-
-                <div className="rounded-xl bg-white text-emerald-deep p-3.5 shadow-lg border-2 border-gold flex flex-col justify-between min-h-[145px]">
-                  <Award className="w-4 h-4 text-gold ml-auto" />
-                  <div>
-                    <p className="font-body text-[9px] uppercase tracking-[0.16em] text-gold font-bold">
-                      REVIVE #3
-                    </p>
-                    <p className="font-display text-sm font-extrabold mt-0.5">Sertifikat</p>
-                  </div>
-                </div>
+          <motion.div
+            initial={{ opacity: 0, y: 32 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={{ duration: 0.6, ease: REVEAL_EASE }}
+            className="rounded-3xl bg-white border-2 border-emerald-deep/20 p-5 sm:p-8 shadow-lg grid lg:grid-cols-12 gap-7 items-center"
+          >
+            {/* Left Executive Kit Showcase Photo (~58%) */}
+            <div className="lg:col-span-7 relative rounded-2xl overflow-hidden border-2 border-gold/60 shadow-[0_18px_50px_rgba(4,13,27,0.35)] bg-[#040d1b] group">
+              <img
+                src="/images/revive-participant-kit.jpg"
+                alt="REVIVE #3 Participant Kit: Business Guide, Goodie Bag, Seminar Kit, dan Sertifikat"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-[270px] sm:h-[340px] lg:h-[380px] object-cover block group-hover:scale-[1.03] transition-transform duration-700"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#040d1b]/90 via-[#040d1b]/40 to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold text-[#051121] font-body text-[10px] uppercase tracking-[0.16em] font-extrabold shadow-md">
+                  Exclusive Participant Kit
+                </span>
+                <span className="font-body text-xs text-cream/90 font-semibold">
+                  Termasuk untuk seluruh peserta
+                </span>
               </div>
-
-              <p className="mt-4 text-center font-body text-[11px] text-cream/70 italic">
-                Ilustrasi fasilitas · desain aktual mengikuti panitia
-              </p>
             </div>
 
             {/* Right Checklist (~42%) */}
@@ -440,7 +420,7 @@ export function LandingAmbilKeputusanPage() {
                 ))}
               </ul>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -458,14 +438,20 @@ export function LandingAmbilKeputusanPage() {
 
         <div className="relative z-10 container mx-auto max-w-6xl px-5">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden border-2 border-gold/55 shadow-[0_24px_65px_rgba(0,0,0,0.65)] bg-[#051121]">
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={{ duration: 0.55, ease: REVEAL_EASE }}
+              className="lg:col-span-6"
+            >
+              <div className="rounded-2xl overflow-hidden border-2 border-gold/55 shadow-[0_24px_65px_rgba(0,0,0,0.65)] bg-[#051121] group">
                 <img
                   src="/images/royal-ambarrukmo-ballroom.jpg"
                   alt="Ballroom Royal Ambarrukmo Hotel Yogyakarta"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-[260px] sm:h-[323px] object-cover block"
+                  className="w-full h-[260px] sm:h-[323px] object-cover block group-hover:scale-[1.03] transition-transform duration-700"
                 />
               </div>
               <div className="mt-2.5">
@@ -479,9 +465,15 @@ export function LandingAmbilKeputusanPage() {
                   <ArrowUpRight className="w-3 h-3" />
                 </a>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-6">
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={{ duration: 0.55, delay: 0.1, ease: REVEAL_EASE }}
+              className="lg:col-span-6"
+            >
               <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
                 Tempat &amp; Fasilitas
               </p>
@@ -523,7 +515,7 @@ export function LandingAmbilKeputusanPage() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -534,19 +526,29 @@ export function LandingAmbilKeputusanPage() {
         <BloomingCornerFloral position="bottom-right" tone="gold" />
 
         <div className="relative z-10 container mx-auto max-w-6xl px-5">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={{ duration: 0.5, ease: REVEAL_EASE }}
+            className="text-center max-w-2xl mx-auto mb-12"
+          >
             <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
               Pembicara Seminar
             </p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-deep">
               Belajar langsung dari para ahli.
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {LP_SPEAKERS.map((speaker) => (
-              <div
+            {LP_SPEAKERS.map((speaker, idx) => (
+              <motion.div
                 key={speaker.name}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={REVEAL_VIEWPORT}
+                transition={{ duration: 0.55, delay: idx * 0.1, ease: REVEAL_EASE }}
                 className="rounded-2xl overflow-hidden border-2 border-emerald-deep/25 hover:border-gold bg-[#061427] text-cream shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all flex flex-col"
               >
                 <div className="aspect-square w-full overflow-hidden bg-cream border-b-2 border-gold/50">
@@ -569,12 +571,18 @@ export function LandingAmbilKeputusanPage() {
                     {speaker.desc}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Action Class Highlight */}
-          <div className="mt-8 rounded-2xl bg-[#061427] text-cream border-2 border-gold/55 border-l-8 border-l-gold p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={{ duration: 0.55, delay: 0.08, ease: REVEAL_EASE }}
+            className="mt-8 rounded-2xl bg-[#061427] text-cream border-2 border-gold/55 border-l-8 border-l-gold p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl"
+          >
             <div>
               <p className="font-body text-xs uppercase tracking-[0.22em] text-gold font-bold mb-1">
                 Action Class
@@ -589,7 +597,7 @@ export function LandingAmbilKeputusanPage() {
             <div className="w-12 h-12 rounded-xl bg-gold text-[#051121] flex items-center justify-center shrink-0 shadow-md">
               <Compass className="w-6 h-6" />
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -610,7 +618,13 @@ export function LandingAmbilKeputusanPage() {
         <BloomingCornerFloral position="bottom-right" tone="gold" />
 
         <div className="relative z-10 container mx-auto max-w-6xl px-5">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={{ duration: 0.5, ease: REVEAL_EASE }}
+            className="text-center max-w-2xl mx-auto mb-12"
+          >
             <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
               30 Hari Pendampingan
             </p>
@@ -620,12 +634,16 @@ export function LandingAmbilKeputusanPage() {
             <p className="font-body text-sm md:text-base text-cream/85">
               Empat mentor. Empat pilar pendampingan untuk mengoptimalkan diri dan usaha Anda.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {LP_MENTORS.map((mentor) => (
-              <div
+            {LP_MENTORS.map((mentor, idx) => (
+              <motion.div
                 key={mentor.num}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={REVEAL_VIEWPORT}
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: REVEAL_EASE }}
                 className="rounded-2xl bg-gradient-to-b from-[#0d2749] to-[#061427] border-2 border-gold/45 hover:border-gold p-6 flex flex-col shadow-[0_18px_50px_rgba(0,0,0,0.45)] hover:-translate-y-1 transition-all"
               >
                 <div className="flex items-center justify-between gap-2 mb-4">
@@ -641,7 +659,7 @@ export function LandingAmbilKeputusanPage() {
                 </span>
                 <h3 className="font-display text-xl font-bold text-cream mb-2">{mentor.name}</h3>
                 <p className="font-body text-sm text-cream/85 leading-relaxed">{mentor.desc}</p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -653,7 +671,13 @@ export function LandingAmbilKeputusanPage() {
         <BloomingCornerFloral position="bottom-left" tone="gold" />
 
         <div className="relative z-10 container mx-auto max-w-5xl px-5">
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={{ duration: 0.5, ease: REVEAL_EASE }}
+            className="text-center max-w-2xl mx-auto mb-12"
+          >
             <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
               Pilih Tiket Anda
             </p>
@@ -663,11 +687,17 @@ export function LandingAmbilKeputusanPage() {
             <p className="font-body text-sm md:text-base text-emerald-deep/80 font-medium">
               Kedua kategori mencakup agenda seminar dan program 30 hari pendampingan.
             </p>
-          </div>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
             {/* Regular Ticket */}
-            <div className="rounded-3xl bg-white border-2 border-emerald-deep/30 p-7 sm:p-8 shadow-lg flex flex-col justify-between">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={{ duration: 0.55, ease: REVEAL_EASE }}
+              className="rounded-3xl bg-white border-2 border-emerald-deep/30 p-7 sm:p-8 shadow-lg hover:-translate-y-1 transition-transform flex flex-col justify-between"
+            >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="px-3 py-1 rounded-full bg-emerald-deep/10 font-body text-[10px] uppercase tracking-[0.2em] font-bold text-emerald-deep">
@@ -715,10 +745,16 @@ export function LandingAmbilKeputusanPage() {
                 <span>Pilih Regular</span>
                 <ArrowUpRight className="w-4 h-4 text-gold" />
               </a>
-            </div>
+            </motion.div>
 
             {/* VIP Ticket */}
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#061427] via-[#0d2749] to-[#040d1b] text-cream border-2 border-gold p-7 sm:p-8 shadow-[0_28px_85px_rgba(10,27,51,0.45)] flex flex-col justify-between">
+            <motion.div
+              initial={{ opacity: 0, y: 34, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={REVEAL_VIEWPORT}
+              transition={{ duration: 0.6, delay: 0.1, ease: REVEAL_EASE }}
+              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#061427] via-[#0d2749] to-[#040d1b] text-cream border-2 border-gold p-7 sm:p-8 shadow-[0_28px_85px_rgba(10,27,51,0.45)] hover:-translate-y-1 transition-transform flex flex-col justify-between"
+            >
               <div
                 className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full opacity-40 blur-2xl"
                 style={{ background: 'radial-gradient(circle, rgba(221,176,66,0.55), transparent 70%)' }}
@@ -765,7 +801,7 @@ export function LandingAmbilKeputusanPage() {
                 <span>Pilih VIP</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
-            </div>
+            </motion.div>
           </div>
 
           <p className="mt-8 text-center font-body text-xs sm:text-sm text-emerald-deep/75">
@@ -803,7 +839,13 @@ export function LandingAmbilKeputusanPage() {
         <BloomingCornerFloral position="top-left" tone="gold" />
         <BloomingCornerFloral position="bottom-right" tone="gold" />
 
-        <div className="relative z-10 container mx-auto max-w-3xl px-5">
+        <motion.div
+          initial={{ opacity: 0, y: 28, scale: 0.97 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={REVEAL_VIEWPORT}
+          transition={{ duration: 0.6, ease: REVEAL_EASE }}
+          className="relative z-10 container mx-auto max-w-3xl px-5"
+        >
           <p className="font-body text-xs uppercase tracking-[0.26em] text-gold font-bold mb-3">
             REVIVE #3 · SCALE WITH SOUL
           </p>
@@ -823,7 +865,7 @@ export function LandingAmbilKeputusanPage() {
             <span>Amankan tiket saya</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
-        </div>
+        </motion.div>
       </section>
 
       {/* Standalone LP Footer */}

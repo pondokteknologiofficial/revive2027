@@ -29,7 +29,7 @@ const LP_BENEFITS = [
   {
     icon: Target,
     title: '30 hari pendampingan',
-    desc: 'Didampingi tiga mentor untuk membantu menjalankan rencana aksi.',
+    desc: 'Didampingi empat mentor untuk membantu menjalankan rencana aksi.',
   },
   {
     icon: Users,
@@ -75,21 +75,27 @@ const LP_SPEAKERS = [
 const LP_MENTORS = [
   {
     num: '01',
-    role: 'BUSINESS & PERSONALITY DEVELOPMENT',
-    name: 'Coach Wulan',
-    desc: 'Pengembangan bisnis dan kepribadian pengusaha, serta arah prioritas perbaikan usaha.',
+    role: 'PONDASI KEUANGAN',
+    name: 'Coach Arifin',
+    desc: 'Ahli pondasi keuangan: membantu membenahi pengelolaan kas, pencatatan, dan keputusan finansial usaha.',
   },
   {
     num: '02',
-    role: 'FINANCIAL MANAGEMENT',
-    name: 'Coach Arifin',
-    desc: 'Membantu mengevaluasi pengelolaan keuangan, arus kas dan keputusan finansial usaha.',
+    role: 'PERSONALITY & DIAGNOSA LIFE',
+    name: 'Coach Wulan',
+    desc: 'Ahli personality & diagnosa life: mendampingi penguatan karakter pengusaha dan memetakan prioritas hidup serta bisnis.',
   },
   {
     num: '03',
-    role: 'BRANDING & MARKETING OPTIMIZATION',
-    name: 'Muhammad Rizky',
-    desc: 'Membantu mengoptimalkan strategi brand, pemasaran dan relevansi bisnis dengan target pasar.',
+    role: 'DIGITAL & BRANDING',
+    name: 'Mas Rizky',
+    desc: 'Ahli digital & branding: mengoptimalkan positioning brand, pemasaran digital, dan daya saing bisnis di pasar.',
+  },
+  {
+    num: '04',
+    role: 'SURVIVOR DALAM BISNIS',
+    name: 'Coach Ella',
+    desc: 'Business survivor: mendampingi strategi bertahan melewati masa krisis hingga usaha kembali bangkit dan kokoh.',
   },
 ] as const
 
@@ -114,7 +120,7 @@ export function LandingAmbilKeputusanPage() {
     <div id="awal" className="min-h-screen bg-cream text-emerald-deep">
       <SeoHead
         title="REVIVE #3 — Belajar 1 Hari, Optimasi 30 Hari | Shafiyah Preneur"
-        description="Belajar 1 hari, optimasi 30 hari di REVIVE #3 — Scale with Soul. Sabtu, 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Seminar pengusaha Muslim & program 30 hari pendampingan bersama 3 mentor."
+        description="Belajar 1 hari, optimasi 30 hari di REVIVE #3 — Scale with Soul. Sabtu, 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Seminar pengusaha Muslim & program 30 hari pendampingan bersama 4 mentor."
         path="/landingpage"
         image="/images/hero-bg.jpg"
         structuredData={[buildEventSchema()]}
@@ -289,7 +295,8 @@ export function LandingAmbilKeputusanPage() {
                         Bergerak &amp; mengoptimalkan
                       </h2>
                       <p className="font-body text-xs sm:text-sm text-cream/80 leading-relaxed">
-                        Bersama mentor bisnis, keuangan, serta branding &amp; marketing.
+                        Bersama 4 mentor: pondasi keuangan, personality &amp; diagnosa life, digital
+                        &amp; branding, serta survivor bisnis.
                       </p>
                     </div>
                   </div>
@@ -594,11 +601,11 @@ export function LandingAmbilKeputusanPage() {
               Setelah seminar, Anda tidak berproses sendiri.
             </h2>
             <p className="font-body text-sm md:text-base text-cream/80">
-              Tiga mentor. Tiga fokus penting untuk mengoptimalkan usaha Anda.
+              Empat mentor. Empat pilar pendampingan untuk mengoptimalkan diri dan usaha Anda.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {LP_MENTORS.map((mentor) => (
               <div
                 key={mentor.num}

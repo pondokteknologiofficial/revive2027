@@ -129,22 +129,6 @@ const LP_MENTORS = [
   },
 ] as const
 
-const REGULAR_FEATURES = [
-  'Seluruh sesi seminar & action class',
-  '30 hari pendampingan bersama mentor',
-  'Buku panduan & fasilitas peserta',
-  'Akses konsultasi & benefit partner',
-  'Coffee break & lunch',
-]
-
-const VIP_FEATURES = [
-  'Seluruh benefit Regular',
-  'Tempat duduk baris depan',
-  'Q&A eksklusif & notulensi studi kasus',
-  'Kuota konsultasi 2×',
-  'Extra cashback & akses kolaborasi eksklusif',
-]
-
 export function LandingAmbilKeputusanPage() {
   return (
     <div id="awal" className="min-h-screen bg-cream text-emerald-deep">
@@ -716,7 +700,7 @@ export function LandingAmbilKeputusanPage() {
         </div>
       </section>
 
-      {/* 6. TICKET & PRICING SECTION (SPECIAL PRICE AWAL TAHUN + NORMAL PRICE) */}
+      {/* 6. TICKET & PRICING SECTION (SPECIAL PRICE AWAL TAHUN 2027 ONLY) */}
       <section id="tiket" className="relative py-20 bg-cream overflow-hidden">
         <BloomingCornerFloral position="top-right" tone="navy" />
         <BloomingCornerFloral position="bottom-left" tone="gold" />
@@ -730,23 +714,23 @@ export function LandingAmbilKeputusanPage() {
             className="text-center max-w-2xl mx-auto mb-10"
           >
             <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
-              Pilih Tiket Anda
+              Penawaran Khusus Awal Tahun
             </p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-emerald-deep mb-3">
               Investasi untuk berbenah.
             </h2>
             <p className="font-body text-sm md:text-base text-emerald-deep/80 font-medium">
-              Tersedia promo khusus Awal Tahun 2027 untuk kelas Regular, maupun pilihan VIP.
+              Amankan kursi Special Price Regular khusus 25 tiket pertama.
             </p>
           </motion.div>
 
-          {/* Featured Ticket Promo: SPECIAL PRICE AWAL TAHUN 2027 (REGULAR ONLY) */}
+          {/* Single Focused Ticket Card: SPECIAL PRICE AWAL TAHUN 2027 */}
           <motion.div
             initial={{ opacity: 0, y: 28, scale: 0.98 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.6, ease: REVEAL_EASE }}
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#061427] via-[#0d2749] to-[#040d1b] text-cream border-2 border-gold p-6 sm:p-9 shadow-[0_28px_85px_rgba(10,27,51,0.4)] mb-10 max-w-4xl mx-auto"
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#061427] via-[#0d2749] to-[#040d1b] text-cream border-2 border-gold p-6 sm:p-9 shadow-[0_28px_85px_rgba(10,27,51,0.4)] max-w-4xl mx-auto"
           >
             <div
               className="pointer-events-none absolute -top-24 right-1/4 w-96 h-48 rounded-full opacity-35 blur-3xl"
@@ -835,121 +819,6 @@ export function LandingAmbilKeputusanPage() {
               </div>
             </div>
           </motion.div>
-
-          <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
-            {/* Regular Ticket */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={REVEAL_VIEWPORT}
-              transition={{ duration: 0.55, ease: REVEAL_EASE }}
-              className="rounded-3xl bg-white border-2 border-emerald-deep/30 p-7 sm:p-8 shadow-lg hover:-translate-y-1 transition-transform flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-emerald-deep/10 font-body text-[10px] uppercase tracking-[0.2em] font-bold text-emerald-deep">
-                    REVIVE #3
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-emerald-deep mb-1">
-                  Regular
-                </h3>
-                <p className="font-body text-xs text-emerald-deep/65 font-medium mb-4">
-                  Harga normal reguler
-                </p>
-
-                <div className="pb-5 mb-6 border-b-2 border-emerald-deep/10 flex items-baseline gap-1.5">
-                  <span className="font-display text-4xl sm:text-5xl font-extrabold text-emerald-deep">
-                    Rp950.000
-                  </span>
-                  <span className="font-body text-xs font-semibold text-emerald-deep/70">
-                    / peserta
-                  </span>
-                </div>
-
-                <ul className="space-y-3.5 mb-8">
-                  {REGULAR_FEATURES.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5">
-                      <span className="w-5 h-5 rounded-full bg-emerald-deep/10 text-emerald-deep flex items-center justify-center shrink-0 mt-0.5">
-                        <Check className="w-3 h-3" />
-                      </span>
-                      <span className="font-body text-sm font-medium text-emerald-deep/90">
-                        {feat}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <a
-                href={SITE_CONFIG.ticketRegulerUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-pixel-name="Tiket Regular REVIVE #3"
-                data-pixel-value="950000"
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-deep text-cream font-body text-sm font-extrabold uppercase tracking-wider px-6 py-4 hover:bg-emerald-dark transition-all shadow-md"
-              >
-                <span>Pilih Regular</span>
-                <ArrowUpRight className="w-4 h-4 text-gold" />
-              </a>
-            </motion.div>
-
-            {/* VIP Ticket */}
-            <motion.div
-              initial={{ opacity: 0, y: 34, scale: 0.97 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={REVEAL_VIEWPORT}
-              transition={{ duration: 0.6, delay: 0.1, ease: REVEAL_EASE }}
-              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#061427] via-[#0d2749] to-[#040d1b] text-cream border-2 border-gold p-7 sm:p-8 shadow-[0_28px_85px_rgba(10,27,51,0.45)] hover:-translate-y-1 transition-transform flex flex-col justify-between"
-            >
-              <div
-                className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full opacity-40 blur-2xl"
-                style={{ background: 'radial-gradient(circle, rgba(221,176,66,0.55), transparent 70%)' }}
-              />
-              <div className="pointer-events-none absolute inset-2.5 rounded-2xl border border-gold/25" />
-              <div className="relative z-10">
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-gradient-to-r from-[#f1ca63] to-[#ddb042] text-[#051121] font-body text-[10px] font-extrabold uppercase tracking-[0.18em] shadow-sm">
-                    Extra Benefits
-                  </span>
-                </div>
-                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-cream mb-1">
-                  VIP
-                </h3>
-                <p className="font-body text-xs text-cream/75 font-medium mb-4">Harga normal</p>
-
-                <div className="pb-5 mb-6 border-b border-gold/35 flex items-baseline gap-1.5">
-                  <span className="font-display text-4xl sm:text-5xl font-extrabold text-gold">
-                    Rp1.100.000
-                  </span>
-                  <span className="font-body text-xs font-semibold text-cream/80">/ peserta</span>
-                </div>
-
-                <ul className="space-y-3.5 mb-8">
-                  {VIP_FEATURES.map((feat) => (
-                    <li key={feat} className="flex items-start gap-2.5">
-                      <span className="w-5 h-5 rounded-full bg-gold/20 border border-gold/50 text-gold flex items-center justify-center shrink-0 mt-0.5">
-                        <Check className="w-3 h-3" />
-                      </span>
-                      <span className="font-body text-sm font-medium text-cream/95">{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <a
-                href={SITE_CONFIG.ticketVipUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-pixel-name="Tiket VIP REVIVE #3"
-                data-pixel-value="1100000"
-                className="relative z-10 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f1ca63] via-[#ddb042] to-[#f4d47c] text-[#051121] font-body text-sm font-extrabold uppercase tracking-wider px-6 py-4 hover:brightness-105 transition-all shadow-[0_12px_36px_rgba(221,176,66,0.45)]"
-              >
-                <span>Pilih VIP</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </motion.div>
-          </div>
 
           <p className="mt-8 text-center font-body text-xs sm:text-sm text-emerald-deep/75">
             Harga dan ketersediaan terkini mengikuti halaman pendaftaran resmi.{' '}
@@ -1045,14 +914,14 @@ export function LandingAmbilKeputusanPage() {
             Special Awal Tahun · 25 Tiket
           </p>
           <p className="font-body text-[10px] text-gold font-semibold">
-            Regular Rp500rb · Normal VIP Rp1,1jt
+            Special Price Regular · Rp500.000
           </p>
         </div>
         <a
           href="#tiket"
           className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#f1ca63] to-[#ddb042] text-[#051121] font-body text-xs font-extrabold uppercase tracking-wider px-4 py-2.5 shrink-0 shadow-md"
         >
-          <span>Pilih Tiket</span>
+          <span>Ambil Tiket</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </div>

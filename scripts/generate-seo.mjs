@@ -504,7 +504,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     const lpBody = `<main class="revive-ssr-page">
       <h1>REVIVE #3 — Belajar 1 hari. Optimasi 30 hari.</h1>
       <p>Sabtu, 30 Januari 2027 (08.00–17.00 WIB) di Royal Ambarrukmo Hotel, Yogyakarta. Seminar pengusaha Muslim &amp; 30 hari pendampingan bersama Coach Arifin, Coach Wulan, Mas Rizky, dan Coach Ella.</p>
-      <p>Special Price Regular (Special Awal Tahun 2027): Rp500.000 untuk 25 tiket pertama | Harga Normal: Regular Rp950.000 / peserta | VIP Rp1.100.000 / peserta.</p>
+      <p>Special Price Regular (Special Awal Tahun 2027): Rp500.000 / peserta (khusus 25 tiket pertama).</p>
     </main>`
 
     const lpHtml = injectRootSnapshot(

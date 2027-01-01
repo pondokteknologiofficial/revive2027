@@ -172,14 +172,6 @@ export function LandingAmbilKeputusanPage() {
               Mentor
             </a>
           </nav>
-
-          <a
-            href="#tiket"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#f1ca63] via-[#ddb042] to-[#f4d47c] text-[#051121] font-body text-xs font-extrabold uppercase tracking-wider px-4 sm:px-5 py-2.5 hover:brightness-105 transition-all shadow-[0_6px_22px_rgba(221,176,66,0.38)]"
-          >
-            <span>Pilih Tiket</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
         </div>
       </header>
 
@@ -875,7 +867,11 @@ export function LandingAmbilKeputusanPage() {
             Mari berbenah bersama pengusaha Muslim lainnya.
           </p>
           <a
-            href="#tiket"
+            href={SITE_CONFIG.ticketSpecialPriceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-pixel-name="Tiket Regular Special Price Awal Tahun 2027 REVIVE #3"
+            data-pixel-value="500000"
             className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#f1ca63] via-[#ddb042] to-[#f4d47c] text-[#051121] font-body text-sm font-extrabold uppercase tracking-wider px-9 py-4 hover:brightness-105 hover:-translate-y-0.5 transition-all shadow-[0_14px_40px_rgba(221,176,66,0.45)]"
           >
             <span>Amankan tiket saya</span>

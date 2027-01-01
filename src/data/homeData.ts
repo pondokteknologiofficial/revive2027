@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from './siteConfig'
+
 export interface PhilosophyPillar {
   number: string
   english: string
@@ -219,9 +221,8 @@ export interface TicketTier {
   id: 'reguler' | 'vip'
   name: string
   badge: string
-  normalPrice: string
-  specialPrice: string
-  savingsLabel: string
+  price: string
+  priceLabel: string
   purchaseUrl: string
   note: string
   features: string[]
@@ -232,13 +233,11 @@ export const TICKET_TIERS: TicketTier[] = [
   {
     id: 'reguler',
     name: 'REGULER',
-    badge: 'Early Bird · Terbatas',
-    normalPrice: 'Rp950.000',
-    specialPrice: 'Rp749.000',
-    savingsLabel: 'Hemat Rp201.000',
-    purchaseUrl:
-      'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=fb34bdfb-1036-4618-967c-e6828959b2f7',
-    note: 'Harga Early Bird terbatas s.d. 25 Desember 2026 — pilihan ideal untuk mengikuti seluruh rangkaian seminar & workshop.',
+    badge: 'REVIVE #3',
+    price: 'Rp950.000',
+    priceLabel: 'Harga Normal',
+    purchaseUrl: SITE_CONFIG.ticketRegulerUrl,
+    note: 'Harga normal — pilihan ideal untuk mengikuti seluruh rangkaian seminar, workshop & pendampingan.',
     features: [
       'Booklet Lengkap (Roadshow, Webinar, Sharing Session & Hari-H)',
       'Sesi Konsultasi Bisnis',
@@ -249,13 +248,11 @@ export const TICKET_TIERS: TicketTier[] = [
   {
     id: 'vip',
     name: 'VIP',
-    badge: 'VIP Early Bird · Terbatas',
-    normalPrice: 'Rp1.100.000',
-    specialPrice: 'Rp899.000',
-    savingsLabel: 'Hemat Rp201.000',
-    purchaseUrl:
-      'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=4748baad-719f-48d0-9e97-6a181ecce67e',
-    note: 'Harga Early Bird terbatas s.d. 25 Desember 2026 — kursi terdepan, konsultasi 2x lipat & fitur eksklusif kolaborator.',
+    badge: 'Front Row & Eksklusif',
+    price: 'Rp1.100.000',
+    priceLabel: 'Harga Normal',
+    purchaseUrl: SITE_CONFIG.ticketVipUrl,
+    note: 'Harga normal — kursi prioritas barisan depan, konsultasi 2x lipat & fitur eksklusif kolaborator.',
     features: [
       'Semua Benefit Tiket Reguler',
       'Tempat Duduk Prioritas Barisan Depan (Front Row)',

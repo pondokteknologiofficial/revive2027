@@ -21,8 +21,8 @@ export function ReviveLogo({ variant = 'light', className = '' }: BrandMarkProps
         <span className={`block font-display text-base md:text-lg font-bold tracking-wide ${mainColor}`}>
           REVIVE <span className="text-gold">#3</span>
         </span>
-        <span className={`block font-body text-[9px] md:text-[10px] tracking-[0.22em] uppercase mt-0.5 ${subColor}`}>
-          Scale with Soul
+        <span className={`block font-body text-[9px] md:text-[10px] tracking-[0.14em] uppercase mt-0.5 ${subColor}`}>
+          Bertahan · Berbenah · Bertumbuh
         </span>
       </div>
     </div>

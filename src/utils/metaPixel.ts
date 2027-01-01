@@ -34,11 +34,18 @@ export function handlePublicAnchorPixelClick(target: EventTarget | null) {
     const customValueAttr = anchor.getAttribute('data-pixel-value')
     const customValue = customValueAttr ? Number(customValueAttr) : Number.NaN
 
+    const contentId =
+      href.includes('3416af81') || href.includes('4748baad')
+        ? 'revive-3-vip'
+        : href.includes('1786698e')
+          ? 'revive-3-reguler-special'
+          : 'revive-3-reguler'
+
     if (customName && Number.isFinite(customValue)) {
       trackMetaEvent('AddToCart', {
         content_name: customName,
         content_category: 'Event Ticket',
-        content_ids: [href.includes('4748baad') ? 'revive-3-vip' : 'revive-3-reguler'],
+        content_ids: [contentId],
         content_type: 'product',
         currency: 'IDR',
         value: customValue,
@@ -46,32 +53,41 @@ export function handlePublicAnchorPixelClick(target: EventTarget | null) {
       return
     }
 
-    if (href.includes('4748baad-719f-48d0-9e97-6a181ecce67e')) {
+    if (href.includes('3416af81-7072-4ec3-8573-79df7b896eda') || href.includes('4748baad-719f-48d0-9e97-6a181ecce67e')) {
       trackMetaEvent('AddToCart', {
-        content_name: 'Tiket VIP Early Bird REVIVE #3',
+        content_name: 'Tiket VIP REVIVE #3',
         content_category: 'Event Ticket',
         content_ids: ['revive-3-vip'],
         content_type: 'product',
         currency: 'IDR',
-        value: 899000,
+        value: 1100000,
       })
-    } else if (href.includes('fb34bdfb-1036-4618-967c-e6828959b2f7')) {
+    } else if (href.includes('1786698e-332e-4e5f-8102-fe06d536b623')) {
       trackMetaEvent('AddToCart', {
-        content_name: 'Tiket Reguler Early Bird REVIVE #3',
+        content_name: 'Tiket Regular Special Price Awal Tahun 2027 REVIVE #3',
+        content_category: 'Event Ticket',
+        content_ids: ['revive-3-reguler-special'],
+        content_type: 'product',
+        currency: 'IDR',
+        value: 500000,
+      })
+    } else if (href.includes('60e9a51a-7056-4e3a-b40b-a2317992e3a6') || href.includes('fb34bdfb-1036-4618-967c-e6828959b2f7')) {
+      trackMetaEvent('AddToCart', {
+        content_name: 'Tiket Reguler REVIVE #3',
         content_category: 'Event Ticket',
         content_ids: ['revive-3-reguler'],
         content_type: 'product',
         currency: 'IDR',
-        value: 749000,
+        value: 950000,
       })
     } else {
       trackMetaEvent('AddToCart', {
-        content_name: 'Tiket REVIVE #3 — Scale with Soul',
+        content_name: 'Tiket REVIVE #3',
         content_category: 'Event Ticket',
         content_ids: ['revive-3-ticket'],
         content_type: 'product',
         currency: 'IDR',
-        value: 749000,
+        value: 950000,
       })
     }
     return

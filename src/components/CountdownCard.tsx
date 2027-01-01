@@ -71,7 +71,7 @@ export function CountdownCard() {
           <div className="flex items-center justify-center gap-2 sm:gap-3 mb-2">
             <span className="text-primary/50 text-xs">◆</span>
             <p className="font-display text-base sm:text-lg md:text-2xl font-bold text-primary text-center">
-              REVIVE #3 — Scale with Soul
+              REVIVE #3 — Bertahan, Berbenah, Bertumbuh
             </p>
             <span className="text-primary/50 text-xs">◆</span>
           </div>

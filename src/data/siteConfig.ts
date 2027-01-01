@@ -1,7 +1,7 @@
 export const SITE_CONFIG = {
   siteUrl: 'https://shafiyahpreneur.com',
   eventName: 'REVIVE #3',
-  tagline: 'SCALE WITH SOUL',
+  tagline: 'BERTAHAN, BERBENAH, BERTUMBUH',
   pillarsLine: 'Bertahan, Berbenah, Bertumbuh',
   subtitle: 'Workshop Pengusaha Muslim & Muslimah',
   eventDateISO: '2027-01-30T08:00:00+07:00',
@@ -17,10 +17,12 @@ export const SITE_CONFIG = {
   phase: 'Open Registration — Pendaftaran & Penjualan Tiket Resmi Dibuka',
 
   ticketSalesUrl: 'https://berbagi.link/shafiyahpreneur/event/detail/revive',
+  ticketSpecialPriceUrl:
+    'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=1786698e-332e-4e5f-8102-fe06d536b623',
   ticketRegulerUrl:
-    'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=fb34bdfb-1036-4618-967c-e6828959b2f7',
+    'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=60e9a51a-7056-4e3a-b40b-a2317992e3a6',
   ticketVipUrl:
-    'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=4748baad-719f-48d0-9e97-6a181ecce67e',
+    'https://berbagi.link/shafiyahpreneur/event/detail/revive?ticket_id=3416af81-7072-4ec3-8573-79df7b896eda',
   earlyBirdDeadlineISO: '2026-12-25T23:59:59+07:00',
   earlyBirdDeadlineDisplay: '25 Desember 2026',
 

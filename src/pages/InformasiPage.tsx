@@ -24,7 +24,7 @@ export function InformasiPage() {
     <div className="relative min-h-screen bg-cream overflow-hidden">
       <SeoHead
         title="Informasi & Edukasi — REVIVE #3 | Shafiyah Preneur"
-        description="Kumpulan artikel edukasi bisnis, prinsip muamalah, keuangan syariah, open call partner, serta pengumuman resmi menjelang REVIVE #3 — Scale with Soul."
+        description="Kumpulan artikel edukasi bisnis, prinsip muamalah, keuangan syariah, open call partner, serta pengumuman resmi menjelang REVIVE #3."
         path="/informasi"
         image={ARTICLES[0]?.image ?? '/images/hero-bg.jpg'}
         structuredData={[

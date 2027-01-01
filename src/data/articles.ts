@@ -57,7 +57,7 @@ export const ARTICLES: Article[] = [
       'Visi bisnis yang besar sering kali membuat kita sibuk mengejar angka pertumbuhan—target omzet, ekspansi cabang, hingga padatnya jadwal operasional—sampai lupa berhenti sejenak dan melihat kembali: apakah arah langkahnya masih sama?',
       'Di tengah persaingan pasar yang semakin ketat, tidak sedikit pengusaha yang merasa lelah di tengah kesibukan. Usaha terlihat ramai, tetapi hati belum kunjung tenang karena masih ada keraguan dalam akad transaksi, arus kas yang bocor, atau arah pertumbuhan yang terasa kehilangan kompas.',
       'Dalam muamalah, keberkahan bukanlah sekadar seberapa cepat usaha membesar, melainkan seberapa bersih akad yang dijalankan, seberapa jujur amanah yang dijaga, dan seberapa kokoh fondasi usaha tetap bertahan saat badai datang menguji.',
-      'Di REVIVE #3 — Scale with Soul, Anda tidak hanya mendengar teori motivasi. Anda akan duduk bersama para ulama muamalah, praktisi keuangan syariah, dan business coach berpengalaman untuk membenahi usaha dari hulu ke hilir—memastikan bisnis bertumbuh sehat secara angka sekaligus selamat dan penuh keberkahan.',
+      'Di REVIVE #3 — Bertahan, Berbenah, Bertumbuh, Anda tidak hanya mendengar teori motivasi. Anda akan duduk bersama para ulama muamalah, praktisi keuangan syariah, dan business coach berpengalaman untuk membenahi usaha dari hulu ke hilir—memastikan bisnis bertumbuh sehat secara angka sekaligus selamat dan penuh keberkahan.',
       'Kabar baiknya, penawaran Harga Early Bird masih terbuka hingga 25 Desember 2026 (Tiket Reguler Rp749.000 dari normal Rp950.000, serta VIP Rp899.000 dari normal Rp1.100.000). Jangan tunggu usaha menabrak masalah baru mencari kompasnya—amankan kursi Anda sekarang dan bertumbuh bersama ekosistem pengusaha Muslim di Yogyakarta.',
     ],
     highlights: {
@@ -131,7 +131,7 @@ export const ARTICLES: Article[] = [
       'Connected to Grow: Saatnya Asosiasi dan Komunitasmu Melangkah Lebih Jauh!',
       'Dalam perjalanan Bertahan, Berbenah, dan Bertumbuh, kolaborasi adalah kepingan puzzle yang menyempurnakan langkah kita.',
       'REVIVE membuka pintu sinergi seluas-luasnya melalui Open Call for Association & Community Partner! Kami mengundang komunitas bisnis, asosiasi profesi, himpunan pengusaha, maupun komunitas muslimah untuk bertumbuh bersama dan memperluas kebermanfaatan ekosistem usaha.',
-      'Mari jadikan komunitas Anda bagian dari gerakan kebangkitan dan pertumbuhan bisnis yang berkah bersama REVIVE #3 — Scale with Soul.',
+      'Mari jadikan komunitas Anda bagian dari gerakan kebangkitan dan pertumbuhan bisnis yang berkah bersama REVIVE #3.',
     ],
     highlights: {
       title: 'Benefit & Harga Khusus Partner',
@@ -213,8 +213,8 @@ export const ARTICLES: Article[] = [
   },
   {
     id: 1,
-    slug: 'introducing-revive-3-scale-with-soul',
-    title: 'Introducing REVIVE #3 – Scale with Soul',
+    slug: 'introducing-revive-3',
+    title: 'Introducing REVIVE #3 – Bertahan, Berbenah, Bertumbuh',
     category: 'REVIVE Updates',
     date: '15 November 2026',
     readTime: '4 menit baca',
@@ -229,7 +229,7 @@ export const ARTICLES: Article[] = [
       'Dalam kondisi tersebut, pengusaha sering kali dihadapkan pada pertanyaan: Apa yang harus dilakukan agar usaha tetap berjalan dan dapat berkembang?',
       'Jawabannya tidak selalu dengan meningkatkan penjualan atau menambah modal. Terkadang, yang paling dibutuhkan adalah berhenti sejenak untuk membaca kondisi usaha, menemukan akar masalah, dan menentukan prioritas pembenahan.',
       'REVIVE hadir sebagai ruang pembelajaran bagi pengusaha Muslim dan Muslimah untuk mengevaluasi kondisi usaha, memahami prinsip muamalah, mengenali pilihan keuangan syariah, dan menyusun rencana tindakan yang dapat diterapkan.',
-      'Melalui tema Scale with Soul, REVIVE mengajak pengusaha untuk tidak hanya mengejar pertumbuhan bisnis, tetapi juga menjaga nilai dan prinsip dalam setiap prosesnya.',
+      'Melalui semangat Bertahan, Berbenah, Bertumbuh, REVIVE mengajak pengusaha untuk tidak hanya mengejar pertumbuhan bisnis, tetapi juga menjaga nilai dan prinsip dalam setiap prosesnya.',
       'SAVE THE DATE: 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, by Shafiyah Shalehah — Presented with Bank Syariah Indonesia.',
     ],
     highlights: {
@@ -450,7 +450,7 @@ export const ARTICLES: Article[] = [
     ctaLabel: 'Beli Tiket Sekarang',
     paragraphs: [
       'Catat agenda awal tahun Anda bersama ekosistem pengusaha Muslim dan Muslimah di Yogyakarta.',
-      'Workshop REVIVE #3 — Scale with Soul akan dilaksanakan pada hari Sabtu, 30 Januari 2027, pukul 08.00–17.00 WIB bertempat di Hotel Royal Ambarrukmo, Yogyakarta dengan kapasitas terbatas 300 peserta.',
+      'Workshop REVIVE #3 — Bertahan, Berbenah, Bertumbuh akan dilaksanakan pada hari Sabtu, 30 Januari 2027, pukul 08.00–17.00 WIB bertempat di Hotel Royal Ambarrukmo, Yogyakarta dengan kapasitas terbatas 300 peserta.',
       'Pendaftaran dan penjualan tiket resmi REVIVE #3 kini telah dibuka untuk kategori Reguler maupun VIP. Amankan kursi Anda sekarang sebelum kuota terpenuhi.',
     ],
   },

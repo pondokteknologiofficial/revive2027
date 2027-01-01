@@ -12,7 +12,7 @@ export const TERMS_SECTIONS: TermSection[] = [
     title: '1. Ketentuan Umum',
     iconKey: 'file',
     items: [
-      'Website ini merupakan pusat informasi resmi REVIVE #3 – Scale with Soul.',
+      'Website ini merupakan pusat informasi resmi REVIVE #3 – Bertahan, Berbenah, Bertumbuh.',
       'Informasi yang disajikan mencakup pengenalan acara, materi, narasumber, publikasi, dan pengumuman kegiatan.',
       'Penyelenggara adalah Shafiyah Preneur, by Shafiyah Shalehah.',
       'Informasi yang tercantum dapat diperbarui sesuai perkembangan persiapan acara.',

@@ -10,9 +10,12 @@ import {
   Check,
   Coffee,
   Compass,
+  Flame,
+  MapPin,
   ShoppingBag,
   Sparkles,
   Target,
+  Ticket,
   Users,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -147,7 +150,7 @@ export function LandingAmbilKeputusanPage() {
     <div id="awal" className="min-h-screen bg-cream text-emerald-deep">
       <SeoHead
         title="REVIVE #3 — Belajar 1 Hari, Optimasi 30 Hari | Shafiyah Preneur"
-        description="Belajar 1 hari, optimasi 30 hari di REVIVE #3 — Scale with Soul. Sabtu, 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Seminar pengusaha Muslim & program 30 hari pendampingan bersama 4 mentor."
+        description="Belajar 1 hari, optimasi 30 hari di REVIVE #3 — Bertahan, Berbenah, Bertumbuh. Sabtu, 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Seminar pengusaha Muslim & program 30 hari pendampingan bersama 4 mentor."
         path="/landingpage"
         image="/images/hero-bg.jpg"
         structuredData={[buildEventSchema()]}
@@ -160,8 +163,8 @@ export function LandingAmbilKeputusanPage() {
             <span className="font-display text-lg font-extrabold tracking-wide text-cream">
               REVIVE <span className="text-gold">#3</span>
             </span>
-            <span className="font-body text-[9px] font-semibold tracking-[0.26em] uppercase text-gold mt-0.5">
-              Scale with Soul
+            <span className="font-body text-[9px] font-semibold tracking-[0.16em] uppercase text-gold mt-0.5">
+              Bertahan · Berbenah · Bertumbuh
             </span>
           </a>
 
@@ -227,8 +230,8 @@ export function LandingAmbilKeputusanPage() {
             >
               <div className="inline-flex items-center gap-2 rounded-full bg-gold/15 border border-gold/55 px-4 py-1.5 mb-5">
                 <span className="w-2 h-2 rounded-full bg-gold animate-pulse" />
-                <span className="font-body text-[11px] uppercase tracking-[0.24em] text-gold font-bold">
-                  REVIVE #3 · SCALE WITH SOUL
+                <span className="font-body text-[11px] uppercase tracking-[0.2em] text-gold font-bold">
+                  REVIVE #3 · BERTAHAN, BERBENAH, BERTUMBUH
                 </span>
               </div>
 
@@ -713,7 +716,7 @@ export function LandingAmbilKeputusanPage() {
         </div>
       </section>
 
-      {/* 6. TICKET & PRICING SECTION (NORMAL PRICE) */}
+      {/* 6. TICKET & PRICING SECTION (SPECIAL PRICE AWAL TAHUN + NORMAL PRICE) */}
       <section id="tiket" className="relative py-20 bg-cream overflow-hidden">
         <BloomingCornerFloral position="top-right" tone="navy" />
         <BloomingCornerFloral position="bottom-left" tone="gold" />
@@ -724,7 +727,7 @@ export function LandingAmbilKeputusanPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={REVEAL_VIEWPORT}
             transition={{ duration: 0.5, ease: REVEAL_EASE }}
-            className="text-center max-w-2xl mx-auto mb-12"
+            className="text-center max-w-2xl mx-auto mb-10"
           >
             <p className="font-body text-xs uppercase tracking-[0.24em] text-gold font-bold mb-2">
               Pilih Tiket Anda
@@ -733,8 +736,104 @@ export function LandingAmbilKeputusanPage() {
               Investasi untuk berbenah.
             </h2>
             <p className="font-body text-sm md:text-base text-emerald-deep/80 font-medium">
-              Kedua kategori mencakup agenda seminar dan program 30 hari pendampingan.
+              Tersedia promo khusus Awal Tahun 2027 untuk kelas Regular, maupun pilihan VIP.
             </p>
+          </motion.div>
+
+          {/* Featured Ticket Promo: SPECIAL PRICE AWAL TAHUN 2027 (REGULAR ONLY) */}
+          <motion.div
+            initial={{ opacity: 0, y: 28, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={REVEAL_VIEWPORT}
+            transition={{ duration: 0.6, ease: REVEAL_EASE }}
+            className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#061427] via-[#0d2749] to-[#040d1b] text-cream border-2 border-gold p-6 sm:p-9 shadow-[0_28px_85px_rgba(10,27,51,0.4)] mb-10 max-w-4xl mx-auto"
+          >
+            <div
+              className="pointer-events-none absolute -top-24 right-1/4 w-96 h-48 rounded-full opacity-35 blur-3xl"
+              style={{ background: 'radial-gradient(circle, rgba(221,176,66,0.55), transparent 70%)' }}
+            />
+            <div className="pointer-events-none absolute inset-2.5 rounded-2xl border border-gold/25" />
+
+            <div className="relative z-10 grid lg:grid-cols-12 gap-7 items-center">
+              <div className="lg:col-span-7">
+                <div className="flex flex-wrap items-center gap-2 mb-3.5">
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-[#f1ca63] to-[#ddb042] text-[#051121] font-body text-[10px] font-extrabold uppercase tracking-[0.18em] shadow-sm">
+                    <Flame className="w-3.5 h-3.5" />
+                    Khusus 25 Tiket Pertama
+                  </span>
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 border border-gold/45 text-gold font-body text-[10px] font-bold uppercase tracking-[0.16em]">
+                    Special Price Regular
+                  </span>
+                </div>
+
+                <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-cream leading-tight mb-3">
+                  <span className="text-gold">SPECIAL PRICE</span> AWAL TAHUN 2027!
+                </h3>
+
+                <p className="font-body text-sm text-cream/90 leading-relaxed mb-3">
+                  Awali tahun dengan langkah baru untuk bisnis yang lebih baik. Nikmati harga spesial
+                  untuk mengikuti seluruh rangkaian Seminar &amp; Workshop{' '}
+                  <strong className="text-gold">REVIVE #3 – Bertahan, Berbenah, Bertumbuh</strong>.
+                </p>
+
+                <p className="font-body text-sm text-cream/85 leading-relaxed mb-4">
+                  Dapatkan akses seluruh sesi, konsultasi bisnis, networking, mentoring 30 hari,
+                  evaluasi 90 hari, seminar kit, sertifikat, hingga coffee break &amp; lunch di
+                  hotel bintang 5.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-body text-gold font-semibold">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5" />
+                    30 Januari 2027 · Royal Ambarrukmo Hotel, Yogyakarta
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-2xl bg-[#faf7ef] text-emerald-deep border-2 border-gold p-5 sm:p-6 shadow-xl">
+                <p className="font-body text-[10px] uppercase tracking-[0.2em] text-gold font-extrabold mb-0.5">
+                  Special Awal Tahun 2027
+                </p>
+                <p className="font-display text-xl font-extrabold text-emerald-deep mb-2">
+                  Special Price Regular
+                </p>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="font-body text-sm text-emerald-deep/45 line-through font-semibold">
+                    Rp950.000
+                  </span>
+                  <span className="px-2 py-0.5 rounded bg-emerald-deep text-gold font-body text-[10px] font-bold uppercase tracking-wider">
+                    Hemat Rp450rb
+                  </span>
+                </div>
+
+                <div className="flex items-baseline gap-1.5 pb-4 mb-4 border-b border-emerald-deep/15">
+                  <span className="font-display text-4xl sm:text-5xl font-extrabold text-emerald-deep">
+                    Rp500.000
+                  </span>
+                  <span className="font-body text-xs font-bold text-emerald-deep/70">
+                    / peserta
+                  </span>
+                </div>
+
+                <p className="font-body text-xs font-bold text-emerald-deep mb-4 flex items-start gap-2">
+                  <Flame className="w-4 h-4 text-gold shrink-0 mt-0.5" />
+                  <span>Khusus 25 tiket pertama! Jangan lewatkan kesempatan spesial ini.</span>
+                </p>
+
+                <a
+                  href={SITE_CONFIG.ticketSpecialPriceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-pixel-name="Tiket Regular Special Price Awal Tahun 2027 REVIVE #3"
+                  data-pixel-value="500000"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f1ca63] via-[#ddb042] to-[#f4d47c] text-[#051121] font-body text-xs sm:text-sm font-extrabold uppercase tracking-wider px-5 py-4 hover:brightness-105 transition-all shadow-[0_10px_28px_rgba(221,176,66,0.45)]"
+                >
+                  <Ticket className="w-4 h-4" />
+                  <span>Ambil Special Price Regular</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
@@ -756,7 +855,7 @@ export function LandingAmbilKeputusanPage() {
                   Regular
                 </h3>
                 <p className="font-body text-xs text-emerald-deep/65 font-medium mb-4">
-                  Harga normal
+                  Harga normal reguler
                 </p>
 
                 <div className="pb-5 mb-6 border-b-2 border-emerald-deep/10 flex items-baseline gap-1.5">
@@ -894,8 +993,8 @@ export function LandingAmbilKeputusanPage() {
           transition={{ duration: 0.6, ease: REVEAL_EASE }}
           className="relative z-10 container mx-auto max-w-3xl px-5"
         >
-          <p className="font-body text-xs uppercase tracking-[0.26em] text-gold font-bold mb-3">
-            REVIVE #3 · SCALE WITH SOUL
+          <p className="font-body text-xs uppercase tracking-[0.22em] text-gold font-bold mb-3">
+            REVIVE #3 · BERTAHAN, BERBENAH, BERTUMBUH
           </p>
           <h2 className="font-display text-4xl sm:text-6xl font-extrabold text-cream mb-4 leading-tight">
             Kalau bukan sekarang,{' '}
@@ -943,10 +1042,10 @@ export function LandingAmbilKeputusanPage() {
       <div className="sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#040d1b]/95 backdrop-blur-md border-t-2 border-gold/50 px-4 py-3 flex items-center justify-between gap-3 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]">
         <div className="min-w-0">
           <p className="font-display text-xs font-bold text-cream truncate">
-            REVIVE #3 · 30 Jan 2027
+            Special Awal Tahun · 25 Tiket
           </p>
           <p className="font-body text-[10px] text-gold font-semibold">
-            Regular Rp950rb · VIP Rp1,1jt
+            Regular Rp500rb · Normal VIP Rp1,1jt
           </p>
         </div>
         <a

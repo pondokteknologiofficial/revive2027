@@ -348,9 +348,9 @@ ${[...staticUrls, ...articleUrls]
 - **Lokasi:** ${SITE_CONFIG.fullVenue}
 - **Target Peserta:** ${SITE_CONFIG.targetParticipants}
 - **Status Website:** ${SITE_CONFIG.phase}
-- **Periode Early Bird (Terbatas):** Berlaku hingga ${SITE_CONFIG.earlyBirdDeadlineDisplay}
-- **Link Pembelian Tiket Reguler Early Bird (Rp749.000 · Normal Rp950.000):** ${SITE_CONFIG.ticketRegulerUrl}
-- **Link Pembelian Tiket VIP Early Bird (Rp899.000 · Normal Rp1.100.000):** ${SITE_CONFIG.ticketVipUrl}
+- **Special Price Regular (Special Awal Tahun 2027 · Khusus 25 Tiket Pertama · Rp500.000):** ${SITE_CONFIG.ticketSpecialPriceUrl}
+- **Link Pembelian Tiket Regular (Harga Normal Rp950.000):** ${SITE_CONFIG.ticketRegulerUrl}
+- **Link Pembelian Tiket VIP (Harga Normal Rp1.100.000):** ${SITE_CONFIG.ticketVipUrl}
 - **Kontak Reservasi & Admin:** ${SITE_CONFIG.contactPhoneDisplay}
 - **Instagram & Facebook:** ${SITE_CONFIG.instagramUrl} (${SITE_CONFIG.instagramHandle}) / FB: ${SITE_CONFIG.facebookHandle}
 - **Program Community Partner:** Open Call for Association & Community Partner (Connected to Grow) — Reguler Special Price Rp749.000, VIP Special Price Rp899.000 (Admin WhatsApp: +62 857-2522-6455)
@@ -430,9 +430,9 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
 
     const homeHtml = injectRootSnapshot(
       replaceOrInsertHeadMeta(templateHtml, {
-        title: 'REVIVE #3 — Scale with Soul | Shafiyah Preneur',
+        title: 'REVIVE #3 — Bertahan, Berbenah, Bertumbuh | Shafiyah Preneur',
         description:
-          'REVIVE #3 — Scale with Soul: Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Bank Syariah Indonesia.',
+          'REVIVE #3 — Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Bank Syariah Indonesia.',
         canonicalUrl: absoluteUrl('/'),
         ogType: 'website',
         ogImageUrl: absoluteUrl('/images/hero-bg.jpg'),
@@ -450,7 +450,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     // Informasi list page snapshot
     const infoBody = `<main class="revive-ssr-page">
       <h1>REVIVE Insights &amp; Updates</h1>
-      <p>Kumpulan artikel edukasi bisnis, prinsip muamalah, keuangan syariah, serta pengumuman resmi menjelang REVIVE #3 — Scale with Soul.</p>
+      <p>Kumpulan artikel edukasi bisnis, prinsip muamalah, keuangan syariah, serta pengumuman resmi menjelang REVIVE #3.</p>
       <ul>${ARTICLES.map((a) => `<li><a href="/informasi/${escapeHtml(a.slug)}">${escapeHtml(a.title)}</a> — ${escapeHtml(a.category)} (${escapeHtml(a.date)}): ${escapeHtml(a.excerpt)}</li>`).join('')}</ul>
     </main>`
 
@@ -458,7 +458,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
       replaceOrInsertHeadMeta(templateHtml, {
         title: 'Informasi & Edukasi — REVIVE #3 | Shafiyah Preneur',
         description:
-          'Kumpulan artikel edukasi bisnis, prinsip muamalah, keuangan syariah, open call partner, serta pengumuman resmi menjelang REVIVE #3 — Scale with Soul.',
+          'Kumpulan artikel edukasi bisnis, prinsip muamalah, keuangan syariah, open call partner, serta pengumuman resmi menjelang REVIVE #3.',
         canonicalUrl: absoluteUrl('/informasi'),
         ogType: 'website',
         ogImageUrl: absoluteUrl(ARTICLES[0]?.image ?? '/images/hero-bg.jpg'),
@@ -477,7 +477,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     // Syarat & Ketentuan page snapshot
     const termsBody = `<main class="revive-ssr-page">
       <h1>Syarat &amp; Ketentuan REVIVE Community</h1>
-      <p>Ketentuan penggunaan website resmi dan interaksi komunitas REVIVE #3 — Scale with Soul oleh Shafiyah Preneur.</p>
+      <p>Ketentuan penggunaan website resmi dan interaksi komunitas REVIVE #3 oleh Shafiyah Preneur.</p>
       ${TERMS_SECTIONS.map((sec) => `<section><h2>${escapeHtml(sec.title)}</h2><ul>${sec.items.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ul></section>`).join('')}
     </main>`
 
@@ -485,7 +485,7 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
       replaceOrInsertHeadMeta(templateHtml, {
         title: 'Syarat & Ketentuan — REVIVE #3 | Shafiyah Preneur',
         description:
-          'Syarat dan ketentuan penggunaan website resmi serta aturan interaksi komunitas REVIVE #3 — Scale with Soul oleh Shafiyah Preneur.',
+          'Syarat dan ketentuan penggunaan website resmi serta aturan interaksi komunitas REVIVE #3 oleh Shafiyah Preneur.',
         canonicalUrl: absoluteUrl('/syarat-ketentuan'),
         ogType: 'website',
         ogImageUrl: absoluteUrl('/images/hero-bg.jpg'),
@@ -504,14 +504,14 @@ ${ARTICLES.map((a) => `- [${a.title}](${baseUrl}/informasi/${a.slug}) (${a.categ
     const lpBody = `<main class="revive-ssr-page">
       <h1>REVIVE #3 — Belajar 1 hari. Optimasi 30 hari.</h1>
       <p>Sabtu, 30 Januari 2027 (08.00–17.00 WIB) di Royal Ambarrukmo Hotel, Yogyakarta. Seminar pengusaha Muslim &amp; 30 hari pendampingan bersama Coach Arifin, Coach Wulan, Mas Rizky, dan Coach Ella.</p>
-      <p>Harga Normal: Regular Rp950.000 / peserta | VIP Rp1.100.000 / peserta.</p>
+      <p>Special Price Regular (Special Awal Tahun 2027): Rp500.000 untuk 25 tiket pertama | Harga Normal: Regular Rp950.000 / peserta | VIP Rp1.100.000 / peserta.</p>
     </main>`
 
     const lpHtml = injectRootSnapshot(
       replaceOrInsertHeadMeta(templateHtml, {
         title: 'REVIVE #3 — Belajar 1 Hari, Optimasi 30 Hari | Shafiyah Preneur',
         description:
-          'Belajar 1 hari, optimasi 30 hari di REVIVE #3 — Scale with Soul. Sabtu, 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta.',
+          'Belajar 1 hari, optimasi 30 hari di REVIVE #3 — Bertahan, Berbenah, Bertumbuh. Sabtu, 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta.',
         canonicalUrl: absoluteUrl('/landingpage'),
         ogType: 'website',
         ogImageUrl: absoluteUrl('/images/hero-bg.jpg'),

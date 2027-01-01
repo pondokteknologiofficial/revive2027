@@ -31,7 +31,7 @@ export function buildWebsiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'REVIVE #3 — Scale with Soul | Shafiyah Preneur',
+    name: 'REVIVE #3 — Bertahan, Berbenah, Bertumbuh | Shafiyah Preneur',
     url: SITE_CONFIG.siteUrl,
     inLanguage: 'id-ID',
     publisher: {
@@ -45,7 +45,7 @@ export function buildEventSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'BusinessEvent',
-    name: 'REVIVE #3 — Scale with Soul (Bertahan, Berbenah, Bertumbuh)',
+    name: 'REVIVE #3 — Bertahan, Berbenah, Bertumbuh',
     description:
       'Workshop Pengusaha Muslim & Muslimah: Strategi Pengusaha Muslim Menghadapi Tekanan Ekonomi dan Menguatkan Usaha melalui evaluasi kondisi usaha, prinsip muamalah, literasi keuangan syariah, dan penyusunan 30-Day Action Plan.',
     startDate: '2027-01-30T08:00:00+07:00',
@@ -58,19 +58,25 @@ export function buildEventSchema() {
     offers: [
       {
         '@type': 'Offer',
-        name: 'Tiket Reguler Early Bird REVIVE #3 (s.d. 25 Desember 2026)',
-        price: '749000',
+        name: 'Special Price Awal Tahun 2027 — Tiket Regular REVIVE #3 (25 Tiket Pertama)',
+        price: '500000',
         priceCurrency: 'IDR',
-        priceValidUntil: '2026-12-25T23:59:59+07:00',
+        availability: 'https://schema.org/InStock',
+        url: SITE_CONFIG.ticketSpecialPriceUrl,
+      },
+      {
+        '@type': 'Offer',
+        name: 'Tiket Regular REVIVE #3 (Harga Normal)',
+        price: '950000',
+        priceCurrency: 'IDR',
         availability: 'https://schema.org/InStock',
         url: SITE_CONFIG.ticketRegulerUrl,
       },
       {
         '@type': 'Offer',
-        name: 'Tiket VIP Early Bird REVIVE #3 (s.d. 25 Desember 2026)',
-        price: '899000',
+        name: 'Tiket VIP REVIVE #3 (Harga Normal)',
+        price: '1100000',
         priceCurrency: 'IDR',
-        priceValidUntil: '2026-12-25T23:59:59+07:00',
         availability: 'https://schema.org/InStock',
         url: SITE_CONFIG.ticketVipUrl,
       },

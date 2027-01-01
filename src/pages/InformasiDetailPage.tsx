@@ -35,7 +35,7 @@ export function InformasiDetailPage() {
 
   const relatedArticles = getRelatedArticles(article, 3)
   const shareText = encodeURIComponent(
-    `${article.title} — REVIVE #3: Scale with Soul\nBaca selengkapnya di: ${window.location.href}`,
+    `${article.title} — REVIVE #3\nBaca selengkapnya di: ${window.location.href}`,
   )
   const whatsappShareUrl = `https://wa.me/?text=${shareText}`
 
@@ -253,7 +253,7 @@ export function InformasiDetailPage() {
               Amankan Kursi REVIVE #3 Sekarang
             </h2>
             <p className="font-body text-sm md:text-base text-cream/80 max-w-md mx-auto mb-6">
-              Pilih kategori tiket Reguler atau VIP untuk mengikuti REVIVE #3 — Scale with Soul di
+              Pilih kategori tiket Reguler atau VIP untuk mengikuti REVIVE #3 di
               Hotel Royal Ambarrukmo, Yogyakarta.
             </p>
             <a

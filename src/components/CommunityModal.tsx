@@ -73,7 +73,7 @@ export function CommunityModalProvider({ children }: { children: ReactNode }) {
               </h3>
               <p className="font-body text-sm text-emerald-deep/75 leading-relaxed mb-5">
                 Terhubung bersama pengusaha Muslim &amp; Muslimah dalam ekosistem pembelajaran{' '}
-                <strong className="text-emerald-deep">REVIVE #3 — Scale with Soul</strong>.
+                <strong className="text-emerald-deep">REVIVE #3 — Bertahan, Berbenah, Bertumbuh</strong>.
               </p>
 
               <div className="rounded-xl bg-white/70 border border-emerald-deep/10 p-4 text-left space-y-2.5 mb-6">

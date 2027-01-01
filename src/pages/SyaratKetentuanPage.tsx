@@ -20,7 +20,7 @@ export function SyaratKetentuanPage() {
     <div className="relative min-h-screen bg-cream overflow-hidden">
       <SeoHead
         title="Syarat & Ketentuan — REVIVE #3 | Shafiyah Preneur"
-        description="Syarat dan ketentuan penggunaan website resmi serta aturan interaksi komunitas REVIVE #3 — Scale with Soul oleh Shafiyah Preneur."
+        description="Syarat dan ketentuan penggunaan website resmi serta aturan interaksi komunitas REVIVE #3 oleh Shafiyah Preneur."
         path="/syarat-ketentuan"
         structuredData={buildBreadcrumbSchema([
           { name: 'Beranda', path: '/' },
@@ -52,7 +52,7 @@ export function SyaratKetentuanPage() {
               Syarat &amp; Ketentuan REVIVE Community
             </p>
             <p className="font-sans text-emerald-deep/65 max-w-xl mx-auto leading-relaxed text-sm md:text-base">
-              Selamat datang di website resmi REVIVE #3 – Scale with Soul. Dengan mengakses website
+              Selamat datang di website resmi REVIVE #3 – Bertahan, Berbenah, Bertumbuh. Dengan mengakses website
               dan bergabung ke komunitas REVIVE, pengguna diharapkan memahami dan mengikuti
               ketentuan berikut.
             </p>
@@ -149,7 +149,7 @@ export function SyaratKetentuanPage() {
               resmi penyelenggara.
             </p>
             <p className="font-display font-bold text-emerald-deep text-base">
-              REVIVE #3 – SCALE WITH SOUL
+              REVIVE #3 – BERTAHAN, BERBENAH, BERTUMBUH
             </p>
             <p className="font-sans text-xs text-emerald-deep/65 mt-1">
               {SITE_CONFIG.pillarsLine}. · {SITE_CONFIG.organizer}

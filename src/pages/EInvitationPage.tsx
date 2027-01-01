@@ -566,7 +566,7 @@ export function EInvitationPage() {
                     Inti Pertemuan · Road to REVIVE
                   </p>
                   <h2 className="font-display text-2xl sm:text-3xl font-bold text-cream mb-3">
-                    Menuju REVIVE #3 — Scale with Soul
+                    Menuju REVIVE #3 — Bertahan, Berbenah, Bertumbuh
                   </h2>
                   <p className="font-body text-xs sm:text-sm text-cream/80 max-w-lg mx-auto leading-relaxed mb-7">
                     Pertemuan ini merupakan bagian dari rangkaian persiapan dan silaturahmi menuju

@@ -8,7 +8,6 @@ import {
   Clock,
   Compass,
   Crown,
-  Flame,
   HelpCircle,
   Landmark,
   MapPin,
@@ -46,7 +45,7 @@ import {
 import { SITE_CONFIG } from '../data/siteConfig'
 
 const MARQUEE_SEGMENT =
-  "BERTAHAN, BERBENAH, BERTUMBUH — REVIVE #3: SCALE WITH SOUL ✦ 30 JANUARI 2027 · ROYAL AMBARRUKMO HOTEL YOGYAKARTA ✦ "
+  "BERTAHAN, BERBENAH, BERTUMBUH — REVIVE #3 ✦ 30 JANUARI 2027 · ROYAL AMBARRUKMO HOTEL YOGYAKARTA ✦ "
 
 export function HomePage() {
   const [expandedSpeakers, setExpandedSpeakers] = useState<Record<string, boolean>>({})
@@ -64,8 +63,8 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-cream">
       <SeoHead
-        title="REVIVE #3 — Scale with Soul | Shafiyah Preneur"
-        description="REVIVE #3 — Scale with Soul: Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Bank Syariah Indonesia."
+        title="REVIVE #3 — Bertahan, Berbenah, Bertumbuh | Shafiyah Preneur"
+        description="REVIVE #3 — Bertahan, Berbenah, Bertumbuh. Workshop Pengusaha Muslim & Muslimah pada 30 Januari 2027 di Royal Ambarrukmo Hotel, Yogyakarta. Diselenggarakan oleh Shafiyah Preneur, presented with Bank Syariah Indonesia."
         path="/"
         image="/images/hero-bg.jpg"
         structuredData={[
@@ -82,7 +81,7 @@ export function HomePage() {
             <source media="(max-width: 767px)" srcSet="/images/hero-bg-mobile.webp" type="image/webp" />
             <motion.img
               src="/images/hero-bg.webp"
-              alt="REVIVE #3 — Scale with Soul"
+              alt="REVIVE #3 — Bertahan, Berbenah, Bertumbuh"
               fetchPriority="high"
               decoding="sync"
               initial={{ scale: 1.04, opacity: 1 }}
@@ -134,7 +133,7 @@ export function HomePage() {
             </p>
 
             {/* Date & Venue Pill */}
-            <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl bg-emerald-deep/75 backdrop-blur-md border border-cream/15 px-5 py-3 text-cream text-xs sm:text-sm font-body mb-4">
+            <div className="inline-flex flex-wrap items-center justify-center gap-x-5 gap-y-2 rounded-2xl bg-emerald-deep/75 backdrop-blur-md border border-cream/15 px-5 py-3 text-cream text-xs sm:text-sm font-body mb-8">
               <span className="inline-flex items-center gap-2 font-semibold">
                 <Calendar className="w-4 h-4 text-gold" />
                 {SITE_CONFIG.dateDisplay}
@@ -144,17 +143,6 @@ export function HomePage() {
                 <MapPin className="w-4 h-4 text-gold" />
                 {SITE_CONFIG.fullVenue}
               </span>
-            </div>
-
-            {/* Early Bird Urgency Strip */}
-            <div className="mb-8 flex justify-center">
-              <div className="inline-flex items-center gap-2 rounded-full bg-gold/20 border border-gold/55 px-4 py-1.5 text-xs sm:text-sm font-body font-semibold text-gold backdrop-blur-sm">
-                <Flame className="w-3.5 h-3.5 shrink-0" />
-                <span>
-                  Early Bird Terbatas (Hemat Rp201.000) · Berlaku s.d.{' '}
-                  {SITE_CONFIG.earlyBirdDeadlineDisplay}
-                </span>
-              </div>
             </div>
 
             {/* Primary CTA */}
@@ -290,7 +278,7 @@ export function HomePage() {
                 Save the Date
               </h3>
               <p className="font-body text-sm text-emerald-deep/70 mb-6">
-                REVIVE #3 — Scale with Soul · Bertahan, Berbenah, Bertumbuh
+                REVIVE #3 · Bertahan, Berbenah, Bertumbuh
               </p>
 
               <div className="space-y-4">
@@ -714,9 +702,9 @@ export function HomePage() {
             className="text-center max-w-3xl mx-auto mb-12"
           >
             <div className="inline-flex items-center gap-2 bg-emerald-deep text-gold border border-gold/45 px-4 py-1.5 rounded-full mb-4 shadow-sm">
-              <Flame className="w-3.5 h-3.5" />
+              <Ticket className="w-3.5 h-3.5" />
               <span className="font-body text-xs uppercase tracking-[0.18em] font-bold">
-                Early Bird Terbatas · Berlaku s.d. {SITE_CONFIG.earlyBirdDeadlineDisplay}
+                Pendaftaran Resmi Dibuka · Kuota Terbatas
               </span>
             </div>
             <h2 className="font-display text-3xl md:text-5xl font-bold text-emerald-deep mb-4 leading-tight">
@@ -780,22 +768,6 @@ export function HomePage() {
             </div>
           </motion.div>
 
-          {/* Early Bird Scarcity Banner */}
-          <div className="max-w-4xl mx-auto mb-6 rounded-2xl bg-gradient-to-r from-[#071529] via-[#0e2747] to-[#071529] text-cream border border-gold/45 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left shadow-sm">
-            <div className="flex items-center gap-2.5">
-              <Flame className="w-5 h-5 text-gold shrink-0 hidden sm:block" />
-              <p className="font-body text-xs sm:text-sm text-cream/90 leading-snug">
-                <strong className="text-gold">Penawaran Early Bird (Kuota Terbatas):</strong>{' '}
-                Berlaku hanya hingga{' '}
-                <strong className="text-gold">{SITE_CONFIG.earlyBirdDeadlineDisplay}</strong>{' '}
-                sebelum harga kembali normal.
-              </p>
-            </div>
-            <span className="px-3.5 py-1 rounded-full bg-gold text-emerald-deep font-body text-[11px] font-bold uppercase tracking-wider shrink-0">
-              Hemat Rp201.000
-            </span>
-          </div>
-
           {/* 2 Luxury Ticket Passes: REGULER & VIP */}
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8 max-w-4xl mx-auto items-stretch">
             {TICKET_TIERS.map((tier, idx) => (
@@ -854,31 +826,20 @@ export function HomePage() {
                     }`}
                   />
 
-                  <div className="flex items-center gap-2.5 mb-1">
-                    <p
-                      className={`font-body text-sm line-through ${
-                        tier.featured ? 'text-cream/50' : 'text-emerald-deep/45'
-                      }`}
-                    >
-                      Harga Normal {tier.normalPrice}
-                    </p>
-                    <span
-                      className={`px-2 py-0.5 rounded font-body text-[10px] font-bold uppercase tracking-wider ${
-                        tier.featured
-                          ? 'bg-gold/20 text-gold border border-gold/35'
-                          : 'bg-gold/25 text-emerald-deep'
-                      }`}
-                    >
-                      {tier.savingsLabel}
-                    </span>
-                  </div>
+                  <p
+                    className={`font-body text-xs font-semibold uppercase tracking-[0.16em] mb-1 ${
+                      tier.featured ? 'text-gold' : 'text-emerald-deep/65'
+                    }`}
+                  >
+                    {tier.priceLabel}
+                  </p>
                   <div className="flex items-baseline gap-2 mb-4">
                     <span
                       className={`font-display text-4xl md:text-5xl font-bold tracking-tight ${
                         tier.featured ? 'text-cream' : 'text-emerald-deep'
                       }`}
                     >
-                      {tier.specialPrice}
+                      {tier.price}
                     </span>
                     <span className="font-body text-xs font-semibold uppercase tracking-wider text-gold">
                       / Peserta
@@ -1217,7 +1178,7 @@ export function HomePage() {
             </h2>
             <p className="font-body text-sm md:text-base text-emerald-deep/70 max-w-xl mx-auto mt-3">
               Ringkasan jawaban penting mengenai konsep acara, jadwal, narasumber, komunitas, dan
-              peluang kemitraan REVIVE #3 — Scale with Soul.
+              peluang kemitraan REVIVE #3.
             </p>
           </motion.div>
 
@@ -1299,9 +1260,7 @@ export function HomePage() {
               ekosistem pengusaha Muslim.
             </p>
             <p className="font-body text-cream/75 text-sm md:text-base max-w-xl mx-auto leading-relaxed mb-6">
-              Manfaatkan harga <strong className="text-gold">Early Bird</strong> terbatas hingga{' '}
-              <strong className="text-gold">{SITE_CONFIG.earlyBirdDeadlineDisplay}</strong> sebelum
-              kembali ke harga normal.
+              Amankan kursi Anda sekarang sebelum kuota peserta terpenuhi.
             </p>
 
             <p className="font-body text-xs md:text-sm tracking-[0.25em] uppercase text-gold font-semibold mb-7">
@@ -1321,7 +1280,7 @@ export function HomePage() {
             </div>
 
             <p className="font-body text-xs text-cream/55 mt-5">
-              REVIVE #3 — Scale with Soul
+              REVIVE #3 — Shafiyah Preneur
             </p>
             </div>
           </motion.div>

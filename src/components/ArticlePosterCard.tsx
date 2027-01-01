@@ -69,7 +69,7 @@ export function ArticlePosterCard({
           {article.title}
         </p>
         <div className="mt-3 flex items-center gap-2 text-cream/70 font-body text-[11px]">
-          <span>Scale with Soul</span>
+          <span>Bertahan · Berbenah · Bertumbuh</span>
           <span className="text-gold">✦</span>
           <span>30 Jan 2027</span>
         </div>

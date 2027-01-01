@@ -5,9 +5,9 @@ export interface FaqItem {
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'Apa itu REVIVE #3 — Scale with Soul?',
+    question: 'Apa itu REVIVE #3?',
     answer:
-      'REVIVE #3 — Scale with Soul adalah workshop pengusaha Muslim dan Muslimah yang mengangkat tema "Bertahan, Berbenah, Bertumbuh". Acara ini menjadi ruang pembelajaran untuk mengevaluasi kondisi usaha, membenahi persoalan bisnis (penjualan, biaya, stok, piutang, dan arus kas), memahami prinsip muamalah, mengenal layanan keuangan syariah, serta menyusun 30-Day Action Plan yang realistis.',
+      'REVIVE #3 adalah workshop pengusaha Muslim dan Muslimah yang mengangkat tema "Bertahan, Berbenah, Bertumbuh". Acara ini menjadi ruang pembelajaran untuk mengevaluasi kondisi usaha, membenahi persoalan bisnis (penjualan, biaya, stok, piutang, dan arus kas), memahami prinsip muamalah, mengenal layanan keuangan syariah, serta menyusun 30-Day Action Plan yang realistis.',
   },
   {
     question: 'Kapan dan di mana REVIVE #3 dilaksanakan?',
@@ -25,14 +25,14 @@ export const FAQ_ITEMS: FaqItem[] = [
       'REVIVE #3 ditujukan bagi pengusaha Muslim dan Muslimah yang telah memiliki usaha berjalan dan ingin bertumbuh dengan prinsip muamalah yang benar—termasuk pemilik UMKM, pedagang yang menghadapi tantangan penjualan, penyedia jasa yang ingin memperbaiki tata kelola, serta pelaku usaha dengan kendala arus kas, stok, dan piutang.',
   },
   {
-    question: 'Bagaimana cara mendaftar dan berapa harga tiket Early Bird REVIVE #3?',
+    question: 'Bagaimana cara mendaftar dan berapa harga tiket REVIVE #3?',
     answer:
-      'Penjualan tiket Early Bird REVIVE #3 telah resmi dibuka dengan kuota terbatas dan hanya berlaku hingga 25 Desember 2026! Anda bisa memilih tiket Reguler Early Bird (Rp749.000 dari harga normal Rp950.000) atau VIP Early Bird (Rp899.000 dari harga normal Rp1.100.000) langsung melalui tombol pembelian di halaman utama website, atau menghubungi Admin WhatsApp (0857-2522-6455).',
+      'Pendaftaran resmi REVIVE #3 telah dibuka dengan harga normal Tiket Regular Rp950.000 dan Tiket VIP Rp1.100.000. Tersedia juga penawaran Special Price Regular seharga Rp500.000 (Special Awal Tahun 2027, khusus 25 tiket pertama). Pembelian dapat dilakukan langsung melalui tombol pendaftaran di website/landing page atau menghubungi Admin WhatsApp (0857-2522-6455).',
   },
   {
     question: 'Apa perbedaan tiket Reguler dan VIP REVIVE #3?',
     answer:
-      'Tiket Reguler Early Bird (Rp749.000, normal Rp950.000) mencakup Booklet Lengkap (Roadshow, Webinar, Sharing Session & Hari-H), Sesi Konsultasi Bisnis, Promo & Benefit dari Business Partner, serta Akses Seluruh Sesi Seminar & Workshop. Sementara Tiket VIP Early Bird (Rp899.000, normal Rp1.100.000) mendapatkan seluruh benefit Reguler ditambah Tempat Duduk Prioritas Barisan Depan (Front Row), Notulensi Eksklusif Tanya Jawab & Studi Kasus Pemateri, Kuota Konsultasi Bisnis 2x Lipat, serta Extra Cashback & Fitur Eksklusif Kolaborator. Harga Early Bird berlaku terbatas hingga 25 Desember 2026.',
+      'Tiket Reguler (Rp950.000 normal / promo Special Price Awal Tahun 2027 Rp500.000 untuk 25 tiket pertama) mencakup Booklet Lengkap (Roadshow, Webinar, Sharing Session & Hari-H), Sesi Konsultasi Bisnis, Promo & Benefit dari Business Partner, Mentoring 30 Hari, Evaluasi 90 Hari, Seminar Kit, Sertifikat, serta Coffee Break & Lunch. Sementara Tiket VIP (Rp1.100.000) mendapatkan seluruh benefit Reguler ditambah Tempat Duduk Prioritas Barisan Depan (Front Row), Notulensi Eksklusif Tanya Jawab & Studi Kasus Pemateri, Kuota Konsultasi Bisnis 2x Lipat, serta Extra Cashback & Fitur Eksklusif Kolaborator.',
   },
   {
     question: 'Apa saja benefit dan fasilitas yang didapat peserta?',

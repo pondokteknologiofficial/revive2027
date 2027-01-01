@@ -34,7 +34,7 @@ export function CaraBergabungPage() {
     <div className="relative min-h-screen bg-cream overflow-hidden">
       <SeoHead
         title="Cara Bergabung Komunitas — REVIVE #3 | Shafiyah Preneur"
-        description="Panduan resmi bergabung ke WhatsApp Channel komunitas REVIVE #3 — Scale with Soul untuk mendapatkan edukasi bisnis, update narasumber, dan info pembukaan pendaftaran."
+        description="Panduan resmi bergabung ke WhatsApp Channel komunitas REVIVE #3 untuk mendapatkan edukasi bisnis, update narasumber, dan info pembukaan pendaftaran."
         path="/cara-bergabung"
         structuredData={buildBreadcrumbSchema([
           { name: 'Beranda', path: '/' },
@@ -69,7 +69,7 @@ export function CaraBergabungPage() {
                 Karena itu, penting bagi pengusaha untuk memiliki ruang untuk saling terhubung,
                 berbagi wawasan, dan mendapatkan informasi yang bermanfaat. Melalui komunitas REVIVE,
                 kami mengajak para pengusaha Muslim dan Muslimah untuk menjadi bagian dari ekosistem
-                pembelajaran dan kolaborasi menuju REVIVE #3 – Scale with Soul.
+                pembelajaran dan kolaborasi menuju REVIVE #3.
               </p>
             </div>
           </motion.div>
@@ -211,7 +211,7 @@ export function CaraBergabungPage() {
               belajar, dan bertumbuh bersama.
             </p>
             <p className="font-body text-xs tracking-[0.2em] uppercase text-gold font-semibold mb-5">
-              REVIVE #3 — SCALE WITH SOUL · Bertahan • Berbenah • Bertumbuh
+              REVIVE #3 · Bertahan • Berbenah • Bertumbuh
             </p>
             <button
               type="button"

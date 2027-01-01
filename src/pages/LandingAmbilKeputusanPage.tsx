@@ -117,9 +117,9 @@ const LP_MENTORS = [
   },
   {
     num: '03',
-    role: 'DIGITAL & BRANDING',
+    role: 'BRAND STRATEGIST',
     name: 'Mas Rizky',
-    desc: 'Ahli digital & branding: mengoptimalkan positioning brand, pemasaran digital, dan daya saing bisnis di pasar.',
+    desc: 'Brand Strategist: mengoptimalkan positioning brand, pemasaran digital, dan daya saing bisnis di pasar.',
   },
   {
     num: '04',
@@ -318,8 +318,8 @@ export function LandingAmbilKeputusanPage() {
                         Bergerak &amp; mengoptimalkan
                       </h2>
                       <p className="font-body text-xs sm:text-sm text-cream/85 leading-relaxed">
-                        Bersama 4 mentor: pondasi keuangan, personality &amp; diagnosa life, digital
-                        &amp; branding, serta survivor bisnis.
+                        Bersama 4 mentor: pondasi keuangan, personality &amp; diagnosa life, brand
+                        strategist, serta survivor bisnis.
                       </p>
                     </div>
                   </div>
